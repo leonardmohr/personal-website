@@ -226,8 +226,48 @@ description: Exercises related to Vector Spaces
    original condition is replaced with the new condition.)
    
    :::note
-   The additive inverse:
-   For every $v \in V$, there exists $w \in V$ such that $v + w = 0$.
-   :::
+   Proof: We first assume the additive inverse: For every $v \in V$, there exists $w \in V$ such that $v + w = 0$ and show that this implies that $0v = 0$ for all $v \in V$.  To see this note that
    
- 
+   $$
+   \begin{align*}
+   v + w &= 0 && \textit{\textcolor{blue}{Assumption}}\\
+   1v + w &= 0 && \textit{\textcolor{blue}{$1v = v$}}\\
+   1v + (-v) &= 0 && \textit{\textcolor{blue}{A.I. unique.}}\\
+   1v + (-1)v &= 0 && \textit{\textcolor{blue}{$(-1)v = -v$}}\\
+   (1 + (-1))v &= 0 && \textit{\textcolor{blue}{Distributive Property}}\\
+   (0)v &= 0.
+    \end{align*}
+   $$
+   
+   We now show that $0v = 0$ for every $v \in V$ implies the additive inverse:
+   $$
+   \begin{align*}
+   0v &= 0 && \textit{\textcolor{blue}{Assumption}}\\
+   (1 + (-1))v &= 0 && \textit{\textcolor{blue}{1 + (-1) = 0}}\\
+   1v + (-1)v &= 0 && \textit{\textcolor{blue}{Distributive Property}}\\
+   v + (-v) &= 0 && \textit{\textcolor{blue}{$1v = v, -1v = -v$}}
+    \end{align*}
+   $$
+   Thus the two statements are equivalent, and we can replace the additive inverse in the definition.
+   :::
+
+6. Let $\infty$ and $-\infty$ denote two distinct objects, neither of which is in $\mathbb{R}$.
+   Define an addition and scalar multiplication on $\mathbb{R} \cup \{\infty\} \cup \{-\infty\}$ as you could
+   guess from the notation.  Specifically, the sum and product of two real numbers is as usual,
+   and for $t \in \mathbb{R}$ define
+   $$
+   t\infty = \begin{cases} -\infty & \text{if } t < 0,\\ 0 & \text{if } t = 0,\\ \infty & \text{if } t > 0, \end{cases}
+   \qquad
+   t(-\infty) = \begin{cases} \infty & \text{if } t < 0,\\ 0 & \text{if } t = 0,\\ -\infty & \text{if } t > 0, \end{cases}
+   $$
+   $$
+   t + \infty = \infty + t = \infty, \quad t + (-\infty) = (-\infty) + t = -\infty,
+   $$
+   $$
+   \infty + \infty = \infty, \quad (-\infty) + (-\infty) = -\infty, \quad \infty + (-\infty) = 0.
+   $$
+   Is $\mathbb{R} \cup \{\infty\} \cup \{-\infty\}$ a vector space over $\mathbb{R}$?  Explain.
+
+   :::note
+   Proof: We first assume the 
+   :::

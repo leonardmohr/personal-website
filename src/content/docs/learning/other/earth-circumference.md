@@ -13,7 +13,7 @@ cities (relative to the center of the earth) then we can figure out the earth's 
 
 <div style="text-align: center;">
   <figure style="display: inline-block; margin: 0;">
-    <img src="/src/content/docs/learning/other/two-cities.png" alt="Earth with two cities and central angle theta" width="500" />
+    <img src="/learning/other/two-cities.png" alt="Earth with two cities and central angle theta" width="500" />
     <figcaption>Figure 1: The central angle θ between the two cities.</figcaption>
   </figure>
 </div>
@@ -22,7 +22,7 @@ cities (relative to the center of the earth) then we can figure out the earth's 
 Due to the immense distance between the sun and the earth, the sun rays can be treated as parallel.  This means that at two different places on earth, the rays of the sun are the same at those two places.  Thus we can draw the following diagram, where $z_1$ is the solar zenith at City A, and $z_2$ is the solar zenith at City B. 
 <div style="text-align: center;">
   <figure style="display: inline-block; margin: 0;">
-    <img src="/src/content/docs/learning/other/solar-triangle.png" alt="Two Cities Angle" width="500" />
+    <img src="/learning/other/solar-triangle.png" alt="Two Cities Angle" width="500" />
     <figcaption>The sun, the solar zenith at two points on earth, and theta.</figcaption>
   </figure>
 </div>
@@ -41,7 +41,7 @@ $$
 But how can we figure out the solar zenith? We need a stick of known length, and a way to measure it's shadow length. Placing the stick parallel to the earth, we are simply extending the imaginary line to the center of the earth, and thus get the following diagram:
 <div style="text-align: center;">
   <figure style="display: inline-block; margin: 0;">
-    <img src="/src/content/docs/learning/other/solar-zenith.png" alt="Solar Zenith" width="300" />
+    <img src="/learning/other/solar-zenith.png" alt="Solar Zenith" width="300" />
     <figcaption>Height of stick h, length of shadow s, and angle of solar zenith z.</figcaption>
   </figure>
 </div>

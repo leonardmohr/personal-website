@@ -279,28 +279,72 @@ How many kittens did the traveler meet?
 16. A student has to sell 2 books from a collection of 6 math, 7 science, and 4 economics books.  How many choices are possible if
     - both books are to be on the same subject?
         :::note
+        There are 
+        $$
+        \binom{6}{2} + \binom{7}{2} + \binom{4}{2} = 176
+        $$
+        different possibilities.
         :::
     - the books are to be on different subjects?
         :::note
+        There are three different options, a math and science book, a math and economics book, or a science and economics book. Since these are seperate cases, we add them together.  Thust there are 
+        in total
+        $$
+        6 \cdot 7 + 6 \cdot 4 + 7 \cdot 4 = 94
+        $$
+        different options.
         :::
 
 17. Seven different gifts are to be distributed among 10 children.  How many distinct results are possible if no child is to receive more than one gift?
     :::note
+    There are $ \binom{10}{7}$ ways to choose the $7$ children, and 
+    $7!$ different ways to distribute the gifts.  In total there are
+    
+    $$
+    \binom{10}{7} \cdot 7! = 539,280
+    $$
+    different possibilities.
     :::
 
 18. A committee of 7, consisting of 2 Republicans, 2 Democrats, and 3 Independents, is to be chosen from a group of 5 Republicans, 6 Democrats, and 4 Independents.  How many committees are possible?
     :::note
+    These are successive independent cases, and so we multiply
+    the different possibilitites.  Thus, there are a total of
+    $$
+    \binom{5}{2} \cdot \binom{6}{2} \cdot \binom{4}{3}
+    $$
+    different possibilities.
     :::
 
 19. From a group of 8 women and 6 men, a committee consisting of 3 men and 3 women is to be formed.  How many different committees are possible if
     - 2 of the men refuse to serve together?
         :::note
+        For the men, there are two different possibilities: neither of the incompatible men serve, or one of them does.  If one of them does, there are two different options.  Thus in total there are
+        $$
+        \left( \binom{4}{3} + 2\cdot \binom{4}{2}\right) \cdot \binom{8}{3}
+        $$
+        different possibilities. 
         :::
     - 2 of the women refuse to serve together?
         :::note
+        Here the logic is the same as above. So there are
+        $$
+        \left( \binom{6}{3} + 2 \cdot \binom{6}{2}\right) \cdot \binom{6}{3}
+        $$
+        different possibilities.
         :::
     - 1 man and 1 woman refuse to serve together?
         :::note
+        The different possibilities are
+          - Neither of them serve
+          - The man serves, the woman doesn't
+          - The woman serves, the man doesn't.
+        Thus there are
+        $$
+        \underbrace{\binom{7}{3} \cdot \binom{5}{3}}_{\text{neither serve}}
+        + \underbrace{\binom{7}{2} \cdot \binom{5}{3}}_{\text{woman serves}} + \underbrace{\binom{7}{3} \cdot \binom{5}{2}}_{\text{man serves}}
+        $$
+        different possibilities.
         :::
 
 20. A person has 8 friends, of whom 5 will be invited to a party.
