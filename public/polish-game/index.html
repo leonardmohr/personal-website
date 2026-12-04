@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Słowostwory: Polska Przygoda</title>
+<style>
+/* VOICE: playful retro handheld, a toy you hold — not a web page
+   IDEA: a purple handheld console with the game running on its screen
+   PICTURE: the 240x160 game screen itself, scaled with crisp pixels, framed by the console shell
+   COLOUR and TYPE: indigo console plastic on a deep plum night; screen bezel charcoal; pixel font lives inside the game
+   LAYOUT: console centered; wide screens get side wings (d-pad / buttons), narrow screens stack controls under the screen */
+:root{color-scheme:dark;--bg:#1b1430;--shell:#5546c4;--shell-hi:#7564ee;--shell-lo:#3a2e93;--bezel:#26253a;--ink:#e9e6ff;--muted:#a9a3d6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#3a2a66 0%,var(--bg) 60%) fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:14px 10px 18px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.console{position:relative;display:grid;grid-template-columns:150px auto 150px;align-items:center;gap:6px;padding:22px 26px;
+  background:linear-gradient(180deg,var(--shell-hi),var(--shell) 30%,var(--shell-lo));border-radius:46px 46px 70px 70px/46px 46px 90px 90px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -6px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.5)}
+.bezel{background:var(--bezel);border-radius:14px 14px 34px 14px;padding:14px 18px 10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
+.bezel-top{display:flex;align-items:center;gap:8px;color:#8f8cb8;font:italic 700 11px/1 system-ui,sans-serif;letter-spacing:.06em;margin:-4px 0 8px 2px}
+.led{width:8px;height:8px;border-radius:50%;background:#ff4a5a;box-shadow:0 0 8px #ff4a5a}
+.screen-wrap{position:relative;width:min(720px,calc((100vh - 200px)*1.5),calc(100vw - 400px));aspect-ratio:3/2;background:#000;border-radius:3px;overflow:hidden}
+#screen{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
+#typein{position:absolute;display:none;background:transparent;border:0;outline:0;color:transparent;caret-color:transparent;font-size:16px;padding:0 0 0 12%;z-index:2;cursor:text}
+.brand{text-align:center;margin-top:8px;font:italic 900 15px/1 "Arial Black",system-ui,sans-serif;letter-spacing:.04em;color:#c9c3ff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.brand b{color:#ffd84a}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
+.letters button{font:700 16px/1 system-ui,sans-serif;width:36px;height:30px;border-radius:9px;border:0;color:#f4f2ff;background:#2f2a52;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12);cursor:pointer;opacity:.55;transition:opacity .15s,transform .05s}
+body.typing .letters button{opacity:1;background:#433a86}
+.letters button:active{transform:translateY(2px)}
+.letters .lbl{width:100%;text-align:center;font-size:11px;color:var(--muted);margin-bottom:-2px}
+.wing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.dpad{position:relative;width:120px;height:120px}
+.dpad button{position:absolute;width:40px;height:40px;border:0;background:#2a2740;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4);cursor:pointer;touch-action:none}
+.dpad [data-btn=up]{left:40px;top:0;border-radius:8px 8px 0 0}.dpad [data-btn=down]{left:40px;bottom:0;border-radius:0 0 8px 8px}
+.dpad [data-btn=left]{left:0;top:40px;border-radius:8px 0 0 8px}.dpad [data-btn=right]{right:0;top:40px;border-radius:0 8px 8px 0}
+.dpad .mid{position:absolute;left:40px;top:40px;width:40px;height:40px;background:#2a2740}
+.dpad button.on,.ab button.on,.pill.on{filter:brightness(1.5)}
+.ab{position:relative;width:130px;height:110px}
+.ab button{position:absolute;width:56px;height:56px;border-radius:50%;border:0;background:#2b2846;color:#bdb6f5;font:900 18px/1 system-ui,sans-serif;
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.12);cursor:pointer;touch-action:none}
+.ab [data-btn=a]{right:0;top:0}.ab [data-btn=b]{left:0;bottom:0}
+.pill{width:64px;height:20px;border-radius:12px;border:0;background:#2b2846;color:#bdb6f5;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.4);cursor:pointer;touch-action:none;transform:rotate(-18deg)}
+.pills{display:flex;gap:14px}
+.help{max-width:820px;margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
+.help kbd{font:600 12px/1 ui-monospace,monospace;background:#2d2650;color:#e7e3ff;border-radius:5px;padding:2px 6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.4)}
+@media (max-width:820px){
+  .console{grid-template-columns:1fr 1fr;grid-template-areas:"screen screen" "left right";padding:16px 14px 22px;border-radius:26px 26px 60px 26px}
+  .center{grid-area:screen}.wing.left{grid-area:left}.wing.right{grid-area:right}
+  .screen-wrap{width:min(calc(100vw - 64px),calc((100vh - 330px)*1.5),720px)}
+  .bezel{padding:10px 10px 8px}
+  .wing{gap:14px;margin-top:8px}
+  .dpad{transform:scale(.9)}.ab{transform:scale(.9)}
+  .help{display:none}
+}
+@media (max-width:420px){ .letters button{width:30px;height:28px;font-size:15px} }
+@media (prefers-reduced-motion:reduce){ .letters button{transition:none} }
+</style>
+</head>
+<body>
+<div class="console">
+  <div class="wing left">
+    <div class="dpad"><div class="mid"></div>
+      <button data-btn="up" aria-label="Up"></button><button data-btn="down" aria-label="Down"></button>
+      <button data-btn="left" aria-label="Left"></button><button data-btn="right" aria-label="Right"></button></div>
+  </div>
+  <div class="center">
+    <div class="bezel">
+      <div class="bezel-top"><span class="led"></span>POWER · STEREO ♪</div>
+      <div class="screen-wrap">
+        <canvas id="screen" width="240" height="160"></canvas>
+        <input id="typein" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="pl" enterkeyhint="send" aria-label="Type your answer in Polish">
+      </div>
+    </div>
+    <div class="brand">SŁOWO<b>STWORY</b> · polska przygoda</div>
+    <div class="letters">
+      <button data-ch="ą">ą</button><button data-ch="ć">ć</button><button data-ch="ę">ę</button><button data-ch="ł">ł</button><button data-ch="ń">ń</button>
+      <button data-ch="ó">ó</button><button data-ch="ś">ś</button><button data-ch="ź">ź</button><button data-ch="ż">ż</button>
+    </div>
+  </div>
+  <div class="wing right">
+    <div class="ab"><button data-btn="b" aria-label="B">B</button><button data-btn="a" aria-label="A">A</button></div>
+    <div class="pills"><button class="pill" data-btn="start" aria-label="Start / menu">START</button></div>
+  </div>
+</div>
+<p class="help"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>Z</kbd>/<kbd>Enter</kbd> talk · <kbd>Tab</kbd> menu · <kbd>M</kbd> music ·
+  type answers when asked · <kbd>Alt</kbd>+<kbd>a c e l n o s z x</kbd> = ą ć ę ł ń ó ś ż ź · <kbd>?</kbd> hint</p>
+<script src="./lessons.js"></script>
+<script>
+(function(){
+"use strict";
+// ===== Bitmap pixel font with Polish diacritics =====
+// Glyph spec: "startRow:row/row/..." rows 0..8 (0-6 cap height, 7-8 descender). Accents drawn in rows -2..-1.
+const GLYPH_SRC = {
+  'A':'0:.###./#...#/#...#/#####/#...#/#...#/#...#',
+  'B':'0:####./#...#/#...#/####./#...#/#...#/####.',
+  'C':'0:.###./#...#/#..../#..../#..../#...#/.###.',
+  'D':'0:####./#...#/#...#/#...#/#...#/#...#/####.',
+  'E':'0:#####/#..../#..../####./#..../#..../#####',
+  'F':'0:#####/#..../#..../####./#..../#..../#....',
+  'G':'0:.###./#...#/#..../#.###/#...#/#...#/.####',
+  'H':'0:#...#/#...#/#...#/#####/#...#/#...#/#...#',
+  'I':'0:###/.#./.#./.#./.#./.#./###',
+  'J':'0:..###/...#./...#./...#./#..#./#..#./.##..',
+  'K':'0:#...#/#..#./#.#../##.../#.#../#..#./#...#',
+  'L':'0:#..../#..../#..../#..../#..../#..../#####',
+  'M':'0:#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#',
+  'N':'0:#...#/##..#/##..#/#.#.#/#..##/#..##/#...#',
+  'O':'0:.###./#...#/#...#/#...#/#...#/#...#/.###.',
+  'P':'0:####./#...#/#...#/####./#..../#..../#....',
+  'Q':'0:.###./#...#/#...#/#...#/#.#.#/#..#./.##.#',
+  'R':'0:####./#...#/#...#/####./#.#../#..#./#...#',
+  'S':'0:.####/#..../#..../.###./....#/....#/####.',
+  'T':'0:#####/..#../..#../..#../..#../..#../..#..',
+  'U':'0:#...#/#...#/#...#/#...#/#...#/#...#/.###.',
+  'V':'0:#...#/#...#/#...#/#...#/#...#/.#.#./..#..',
+  'W':'0:#...#/#...#/#...#/#.#.#/#.#.#/#.#.#/.#.#.',
+  'X':'0:#...#/#...#/.#.#./..#../.#.#./#...#/#...#',
+  'Y':'0:#...#/#...#/.#.#./..#../..#../..#../..#..',
+  'Z':'0:#####/....#/...#./..#../.#.../#..../#####',
+  'Ł':'0:.#.../.#.../.##../##.../.#.../.#.../.####',
+  'a':'2:.###./....#/.####/#...#/.####',
+  'b':'0:#..../#..../####./#...#/#...#/#...#/####.',
+  'c':'2:.###/#.../#.../#.../.###',
+  'd':'0:....#/....#/.####/#...#/#...#/#...#/.####',
+  'e':'2:.###./#...#/#####/#..../.###.',
+  'f':'0:..##/.#../####/.#../.#../.#../.#..',
+  'g':'2:.####/#...#/#...#/#...#/.####/....#/.###.',
+  'h':'0:#..../#..../####./#...#/#...#/#...#/#...#',
+  'i':'0:#/./#/#/#/#/#',
+  'j':'0:..#/.../..#/..#/..#/..#/..#/#.#/.#.',
+  'k':'0:#.../#.../#..#/#.#./##../#.#./#..#',
+  'l':'0:#/#/#/#/#/#/#',
+  'ł':'0:.#./.#./.##/##./.#./.#./.#.',
+  'm':'2:##.#./#.#.#/#.#.#/#.#.#/#.#.#',
+  'n':'2:###./#..#/#..#/#..#/#..#',
+  'o':'2:.##./#..#/#..#/#..#/.##.',
+  'p':'2:###./#..#/#..#/#..#/###./#.../#...',
+  'q':'2:.###/#..#/#..#/#..#/.###/...#/...#',
+  'r':'2:#.##/##../#.../#.../#...',
+  's':'2:.###/#.../.##./...#/###.',
+  't':'0:.#./.#./###/.#./.#./.#./..#',
+  'u':'2:#..#/#..#/#..#/#..#/.###',
+  'v':'2:#...#/#...#/#...#/.#.#./..#..',
+  'w':'2:#...#/#...#/#.#.#/#.#.#/.#.#.',
+  'x':'2:#...#/.#.#./..#../.#.#./#...#',
+  'y':'2:#..#/#..#/#..#/#..#/.###/...#/.##.',
+  'z':'2:####/..#./.#../#.../####',
+  '0':'0:.###./#...#/#..##/#.#.#/##..#/#...#/.###.',
+  '1':'0:..#../.##../..#../..#../..#../..#../.###.',
+  '2':'0:.###./#...#/....#/...#./..#../.#.../#####',
+  '3':'0:#####/...#./..#../...#./....#/#...#/.###.',
+  '4':'0:...#./..##./.#.#./#..#./#####/...#./...#.',
+  '5':'0:#####/#..../####./....#/....#/#...#/.###.',
+  '6':'0:..##./.#.../#..../####./#...#/#...#/.###.',
+  '7':'0:#####/....#/...#./..#../.#.../.#.../.#...',
+  '8':'0:.###./#...#/#...#/.###./#...#/#...#/.###.',
+  '9':'0:.###./#...#/#...#/.####/....#/...#./.##..',
+  '.':'6:#', ',':'6:.#/#.', '!':'0:#/#/#/#/#/./#', '?':'0:.###./#...#/....#/...#./..#../...../..#..',
+  ':':'3:#/././#', ';':'3:.#/../../.#/#.', '-':'3:###', "'":'0:#/#', '"':'0:#.#/#.#',
+  '„':'6:#.#/#.#', '”':'0:#.#/#.#', '“':'0:#.#/#.#', '’':'0:#/#', '‘':'0:#/#',
+  '(':'0:.#/#./#./#./#./#./.#', ')':'0:#./.#/.#/.#/.#/.#/#.', '/':'0:..#/..#/.#./.#./.#./#../#..',
+  '+':'2:.#./###/.#.', '=':'2:###/.../###', '*':'1:#.#/.#./#.#', '_':'7:####', '%':'0:##..#/##.#./...#./..#../.#.../.#.##/#..##',
+  '►':'0:#.../##../###./####/###./##../#...', '◄':'0:...#/..##/.###/####/.###/..##/...#', '…':'6:#.#.#', '▼':'2:#####/.###./..#..', '▲':'2:..#../.###./#####',
+  '★':'1:..#../.###./#####/.###./.#.#.', '·':'3:#', '×':'2:#.#/.#./#.#', '–':'3:####', '—':'3:#####',
+  '<':'1:..#/.#./#../.#./..#', '>':'1:#../.#./..#/.#./#..', '#':'1:.#.#./#####/.#.#./#####/.#.#.',
+  '♥':'1:.#.#./#####/#####/.###./..#..', '♪':'0:..##/..#./..#./..#./###./##..',
+  '↵':'2:....#/....#/.#..#/#####/.#...',
+};
+const COMPOSE = {
+  'ą':['a','og'],'ę':['e','og'],'ć':['c','ac'],'ń':['n','ac'],'ó':['o','ac'],'ś':['s','ac'],'ź':['z','ac'],'ż':['z','dot'],
+  'Ą':['A','og'],'Ę':['E','og'],'Ć':['C','ac'],'Ń':['N','ac'],'Ó':['O','ac'],'Ś':['S','ac'],'Ź':['Z','ac'],'Ż':['Z','dot'],
+  'é':['e','ac'],'á':['a','ac'],'í':['i','ac'],'ú':['u','ac'],'É':['E','ac'],'ñ':['n','dot'],
+};
+const FONT = {};
+(function buildFont(){
+  function parse(spec){
+    const [start, rest] = spec.split(':');
+    const rows = rest.split('/');
+    const w = Math.max(...rows.map(r=>r.length));
+    const px = [];
+    rows.forEach((r,i)=>{ for(let x=0;x<r.length;x++) if(r[x]==='#') px.push([x, +start+i]); });
+    return {w, px, top:+start};
+  }
+  for(const ch in GLYPH_SRC) FONT[ch] = parse(GLYPH_SRC[ch]);
+  for(const ch in COMPOSE){
+    const [base, mark] = COMPOSE[ch];
+    const b = FONT[base]; if(!b) continue;
+    const g = {w:b.w, px:b.px.slice(), top:b.top};
+    const t = b.top; // 0 for caps/ascenders, 2 for x-height
+    if(mark==='ac'){ const cx=Math.floor((b.w-1)/2); g.px.push([cx+1,t-2],[cx,t-1]); }
+    if(mark==='dot'){ const cx=Math.floor(b.w/2); g.px.push([cx,t-2]); }
+    if(mark==='og'){ g.px.push([b.w-2,7],[b.w-1,8]); }
+    FONT[ch] = g;
+  }
+  FONT[' '] = {w:3, px:[], top:0};
+})();
+const LINE_H = 13;
+const glyphCache = new Map();
+function glyphCanvas(ch, color){
+  const key = ch+'|'+color;
+  let c = glyphCache.get(key);
+  if(c) return c;
+  const g = FONT[ch] || FONT['?'];
+  c = document.createElement('canvas'); c.width = Math.max(1,g.w); c.height = 11;
+  const x = c.getContext('2d'); x.fillStyle = color;
+  for(const [px,py] of g.px) x.fillRect(px, py+2, 1, 1);
+  glyphCache.set(key, c);
+  return c;
+}
+const TEXT_COLORS = {
+  n:['#404048','#d0d0c8'],  // normal dark grey with light shadow
+  r:['#e03838','#f8c0b0'],  // red highlight
+  b:['#3058c8','#b8c8f0'],  // blue
+  g:['#287838','#b0e0b0'],  // green
+  h:['#7080a8','#dde2ee'],  // hint (english)
+  w:['#f8f8f8','#606070'],  // white text
+  y:['#f8d838','#705810'],  // yellow
+  k:['#202028','#a0a0a8'],
+};
+// Tokenize "{r}text{n}" color markup
+function tokens(str){
+  const out=[]; let col=null; let i=0;
+  while(i<str.length){
+    if(str[i]==='{' && str[i+2]==='}' && TEXT_COLORS[str[i+1]]){ out.push({c:str[i+1]}); i+=3; continue; }
+    out.push({ch:str[i]}); i++;
+  }
+  return out;
+}
+function charW(ch){ const g = FONT[ch]||FONT['?']; return g.w+1; }
+function measure(str){ let w=0; for(const t of tokens(str)) if(t.ch) w+=charW(t.ch); return Math.max(0,w-1); }
+function stripTags(str){ return str.replace(/\{[a-z]\}/g,''); }
+// Draw text; base color key; returns end x
+function drawText(ctx, str, x, y, colKey='n', opts={}){
+  let cx = x; let col = colKey; const shadow = opts.shadow!==false;
+  const scale = opts.scale||1;
+  let count = 0; const limit = opts.limit ?? Infinity;
+  for(const t of tokens(str)){
+    if(t.c){ col = (t.c==='n') ? colKey : t.c; continue; }
+    if(count>=limit) break;
+    const [fg,sh] = TEXT_COLORS[col] || TEXT_COLORS.n;
+    const ch = t.ch;
+    if(ch!==' '){
+      const gfg = glyphCanvas(ch, opts.color||fg);
+      if(shadow){ const gsh = glyphCanvas(ch, opts.shadowColor||sh);
+        ctx.drawImage(gsh, cx+scale, y+scale-2*scale, gsh.width*scale, gsh.height*scale); }
+      ctx.drawImage(gfg, cx, y-2*scale, gfg.width*scale, gfg.height*scale);
+    }
+    cx += charW(ch)*scale; count++;
+  }
+  return cx;
+}
+// Word wrap preserving color tags across lines
+function wrapText(str, maxW){
+  const lines=[]; const paras = str.split('\n');
+  for(const p of paras){
+    const words = p.split(' ');
+    let line=''; let lineW=0; let curCol='n';
+    let carry='';
+    for(const w of words){
+      const ww = measure(w);
+      const add = line ? 4 + ww : ww; // space width 3 + spacing 1
+      if(line && lineW + add > maxW){
+        lines.push(line);
+        line = (curCol!=='n'?'{'+curCol+'}':'') + w; lineW = ww;
+      } else { line = line ? line+' '+w : w; lineW += add; }
+      const m = w.match(/\{([a-z])\}(?!.*\{[a-z]\})/);
+      if(m) curCol = m[1];
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function visibleLen(str){ return tokens(str).filter(t=>t.ch).length; }
+
+// ===== Chiptune audio: synthesized SFX + music sequencer =====
+const SND = {
+  ctx:null, master:null, sfxBus:null, musBus:null, waves:{}, noiseBuf:null,
+  musicOn:true, sfxOn:true, track:null, trackName:null, timer:null,
+  init(){
+    if(this.ctx) { if(this.ctx.state==='suspended') this.ctx.resume(); return; }
+    const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    try{ this.ctx = new AC(); }catch(e){ return; }
+    const c = this.ctx;
+    this.master = c.createGain(); this.master.gain.value = 0.55; this.master.connect(c.destination);
+    this.sfxBus = c.createGain(); this.sfxBus.gain.value = 0.9; this.sfxBus.connect(this.master);
+    this.musBus = c.createGain(); this.musBus.gain.value = 0.42; this.musBus.connect(this.master);
+    for(const d of [0.125,0.25,0.5]) this.waves[d] = this.pulse(d);
+    const len = c.sampleRate*1; const b = c.createBuffer(1,len,c.sampleRate); const data=b.getChannelData(0);
+    for(let i=0;i<len;i++) data[i]=Math.random()*2-1;
+    this.noiseBuf = b;
+    if(this.pendingTrack) { const t=this.pendingTrack; this.pendingTrack=null; this.music(t); }
+  },
+  pulse(d){
+    const n=48, re=new Float32Array(n), im=new Float32Array(n);
+    for(let k=1;k<n;k++){ re[k]=Math.sin(2*Math.PI*k*d)/(k*Math.PI); im[k]=(1-Math.cos(2*Math.PI*k*d))/(k*Math.PI); }
+    return this.ctx.createPeriodicWave(re, im);
+  },
+  hz(n){ if(typeof n==='number') return n; const m=n.match(/^([A-G])(#|b)?(\d)$/); if(!m) return 0;
+    const base={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[m[1]] + (m[2]==='#'?1:m[2]==='b'?-1:0) + (m[3]-4)*12;
+    return 440*Math.pow(2, base/12); },
+  // core tone
+  tone(freq, dur, o={}){
+    if(!this.ctx) return; const c=this.ctx; const t0 = (o.at ?? c.currentTime) + (o.delay||0);
+    const osc = c.createOscillator(); const g = c.createGain();
+    const w = o.wave ?? 0.25;
+    if(typeof w==='number') osc.setPeriodicWave(this.waves[w]); else osc.type = w;
+    const f = this.hz(freq); osc.frequency.setValueAtTime(f, t0);
+    if(o.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(20,this.hz(o.slide)), t0+dur);
+    if(o.vib){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=o.vib; lg.gain.value=f*(o.vibDepth||0.03); l.connect(lg); lg.connect(osc.frequency); l.start(t0); l.stop(t0+dur+0.05); }
+    const v = o.vol ?? 0.2; const a = o.attack ?? 0.004; const r = o.release ?? Math.min(0.06, dur*0.5);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0+a);
+    g.gain.setValueAtTime(v, t0+Math.max(a, dur-r)); g.gain.linearRampToValueAtTime(0.0001, t0+dur);
+    osc.connect(g); g.connect(o.bus||this.sfxBus); osc.start(t0); osc.stop(t0+dur+0.02);
+  },
+  noise(dur, o={}){
+    if(!this.ctx) return; const c=this.ctx; const t0=(o.at ?? c.currentTime)+(o.delay||0);
+    const s=c.createBufferSource(); s.buffer=this.noiseBuf; s.playbackRate.value=o.rate||1;
+    const f=c.createBiquadFilter(); f.type=o.type||'bandpass'; f.frequency.setValueAtTime(o.freq||2000,t0);
+    if(o.sweep) f.frequency.exponentialRampToValueAtTime(o.sweep, t0+dur);
+    f.Q.value=o.q||0.8;
+    const g=c.createGain(); const v=o.vol??0.2;
+    g.gain.setValueAtTime(v,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    s.connect(f); f.connect(g); g.connect(o.bus||this.sfxBus); s.start(t0, Math.random()*0.5); s.stop(t0+dur+0.02);
+  },
+  seq(notes, step, o={}){ // notes: array of note names or null; plays in sequence
+    if(!this.ctx||!this.sfxOn) return; let t=0;
+    for(const n of notes){ if(n) this.tone(n, step*(o.len||0.95), {...o, delay:(o.delay||0)+t}); t+=step; }
+  },
+  sfx(name, arg){
+    if(!this.ctx||!this.sfxOn) return;
+    const S = SFX[name]; if(S) try{ S.call(this, arg); }catch(e){}
+  },
+  // ---- music ----
+  music(name){
+    if(this.trackName===name) return;
+    this.stopMusic(); this.trackName = name;
+    if(!name) return;
+    if(!this.ctx){ this.pendingTrack=name; return; }
+    const T = MUSIC[name]; if(!T) return;
+    const c=this.ctx;
+    const stepDur = 60/T.bpm/4;
+    const chans = T.channels.map(ch=>({...ch, i:0, t:c.currentTime+0.08}));
+    this.track = {T, chans, stepDur, startedAt:c.currentTime};
+    const tick=()=>{
+      if(!this.track || !this.ctx) return;
+      const now=this.ctx.currentTime;
+      for(const ch of this.track.chans){
+        while(ch.t < now + 0.25){
+          const ev = ch.notes[ch.i];
+          const [n, len] = ev; const d = len*stepDur;
+          if(this.musicOn && n && n!=='R'){
+            const list = Array.isArray(n)?n:[n];
+            for(const nn of list){
+              if(ch.drum){ DRUMS[nn] && DRUMS[nn].call(this, ch.t); }
+              else this.tone(nn, d*(ch.gate||0.9), {wave:ch.wave, vol:ch.vol, at:ch.t, bus:this.musBus, release:ch.release??0.03, attack:0.005, vib:ch.vib, vibDepth:0.012});
+            }
+          }
+          ch.t += d; ch.i = (ch.i+1)%ch.notes.length;
+        }
+      }
+    };
+    tick(); this.timer = setInterval(tick, 40);
+  },
+  stopMusic(){ if(this.timer) clearInterval(this.timer); this.timer=null; this.track=null; this.trackName=null; },
+  setMusic(on){ this.musicOn=on; if(this.musBus) this.musBus.gain.value = on?0.42:0; },
+};
+const DRUMS = {
+  k(t){ SND.tone(150, 0.09, {wave:'triangle', slide:40, vol:0.5, at:t, bus:SND.musBus}); },
+  s(t){ SND.noise(0.1, {freq:1800, vol:0.22, at:t, bus:SND.musBus, q:0.6}); },
+  h(t){ SND.noise(0.03, {freq:8000, type:'highpass', vol:0.09, at:t, bus:SND.musBus}); },
+};
+const SFX = {
+  blip(){ this.tone(1200+Math.random()*120, 0.022, {wave:0.25, vol:0.035, release:0.01}); },
+  key(){ this.noise(0.018, {freq:5000, type:'highpass', vol:0.07}); this.tone(1800, 0.012, {wave:0.125, vol:0.025}); },
+  advance(){ this.tone(880, 0.035, {wave:0.5, vol:0.08}); },
+  select(){ this.seq(['A5','E6'], 0.04, {wave:0.25, vol:0.1}); },
+  cursor(){ this.tone(1320, 0.025, {wave:0.125, vol:0.07}); },
+  menu(){ this.seq(['E5','A5','C#6'], 0.035, {wave:0.25, vol:0.1}); },
+  close(){ this.seq(['C#6','A5'], 0.035, {wave:0.25, vol:0.08}); },
+  bump(){ this.tone(110, 0.09, {wave:0.5, slide:70, vol:0.16}); },
+  door(){ this.noise(0.25, {freq:600, sweep:150, vol:0.25, type:'lowpass'}); this.seq(['C5','G4','C4'],0.05,{wave:0.25,vol:0.08,delay:0.05}); },
+  grass(){ this.noise(0.06, {freq:3500, vol:0.08}); },
+  encounter(){ for(let i=0;i<3;i++) this.seq(['C5','E5','G5','C6'], 0.035, {wave:0.125, vol:0.11, delay:i*0.16});
+    this.noise(0.5, {freq:400, sweep:6000, vol:0.12, delay:0.05}); },
+  hit(){ this.noise(0.16, {freq:1200, sweep:200, vol:0.4, q:0.5}); this.tone(420, 0.14, {wave:0.5, slide:70, vol:0.16}); },
+  crit(){ this.noise(0.25, {freq:3000, sweep:150, vol:0.45, q:0.4}); this.tone(1600, 0.08, {wave:0.125, vol:0.12}); this.tone(520, 0.2, {wave:0.5, slide:60, vol:0.18, delay:0.03}); },
+  hurt(){ this.noise(0.18, {freq:700, sweep:120, vol:0.4, q:0.6}); this.tone(300, 0.18, {wave:'sawtooth', slide:60, vol:0.1}); },
+  correct(){ this.seq(['C6','E6','G6','C7'], 0.05, {wave:0.25, vol:0.12}); },
+  almost(){ this.seq(['G5','E5','G5'], 0.07, {wave:0.25, vol:0.11}); },
+  wrong(){ this.tone(220, 0.14, {wave:'sawtooth', vol:0.09}); this.tone(165, 0.24, {wave:'sawtooth', vol:0.09, delay:0.15}); },
+  coin(){ this.seq(['B5','E6'], 0.06, {wave:0.5, vol:0.1, len:1.4}); },
+  heal(){ const n=['C5','E5','G5','C6','E6','G6','C7']; this.seq(n,0.07,{wave:0.125,vol:0.1}); this.seq(n,0.07,{wave:0.25,vol:0.05,delay:0.035}); },
+  faint(){ this.tone(900, 0.7, {wave:0.5, slide:60, vol:0.16}); },
+  levelup(){ this.seq(['C5','E5','G5','C6',null,'G5','C6'], 0.085, {wave:0.25, vol:0.12}); this.seq(['E4','G4','C5','E5',null,'E5','E5'],0.085,{wave:0.5,vol:0.06}); },
+  item(){ this.seq(['G5','G5','G5','C6',null,null,'A5','B5','C6'], 0.08, {wave:0.25, vol:0.12}); },
+  sticker(){ this.seq(['C5','E5','G5','C6','E6',null,'D6','E6',null,'G6'], 0.075, {wave:0.25, vol:0.12});
+    this.seq(['C4',null,'G4',null,'C5',null,'B4','C5',null,'E5'],0.075,{wave:'triangle',vol:0.2}); },
+  badge(){ const m=['G4','C5','E5','G5',null,'E5','G5',null,'C6','C6','C6',null,'B5','A5','B5','C6','C6','C6'];
+    this.seq(m,0.1,{wave:0.25,vol:0.13}); this.seq(['C4',null,'C4',null,'E4',null,'G4',null,'F4',null,'F4',null,'G4',null,'G4',null,'C4','C4'],0.1,{wave:'triangle',vol:0.22}); },
+  victory(){ this.seq(['G5','G5','G5','C6',null,'B5','C6','D6','E6',null,'C6'],0.09,{wave:0.25,vol:0.12});
+    this.seq(['E4',null,'G4',null,'C5',null,'G4',null,'C5',null,'C4'],0.09,{wave:'triangle',vol:0.2}); },
+  party(){ const m=['C6','E6','G6','E6','C6','E6','G6','C7']; this.seq(m,0.06,{wave:0.125,vol:0.1}); for(let i=0;i<5;i++) this.noise(0.06,{freq:6000,type:'highpass',vol:0.1,delay:0.5+i*0.07}); },
+  ring(){ for(let i=0;i<2;i++){ for(let j=0;j<8;j++) this.tone(j%2?1100:1300, 0.04, {wave:0.5, vol:0.07, delay:i*0.6+j*0.045}); } },
+  run(){ for(let i=0;i<4;i++) this.noise(0.04,{freq:1500,vol:0.12,delay:i*0.08}); },
+  chatter(){ for(let i=0;i<22;i++) this.tone(700+Math.random()*700, 0.03, {wave:0.25, vol:0.05, delay:i*0.035}); },
+  ball(){ this.tone(300,0.25,{wave:0.5,slide:1200,vol:0.1}); },
+  swap(){ this.seq(['E5','C5'],0.05,{wave:0.25,vol:0.1}); },
+  save(){ this.seq(['C6','G5','C6','E6'],0.07,{wave:0.25,vol:0.1}); },
+  sleep(){ this.seq(['G5','E5','C5','G4','E5','C5'],0.16,{wave:0.125,vol:0.09,len:1.3}); },
+  cry(sp){
+    const p = (CREATURE_CRY[sp]||{f:500,s:800,v:6});
+    this.tone(p.f, 0.12, {wave:0.25, slide:p.s, vol:0.13, vib:p.v, vibDepth:0.08});
+    this.tone(p.s, 0.25, {wave:0.125, slide:p.f*0.8, vol:0.11, delay:0.12, vib:p.v*1.5, vibDepth:0.06});
+  },
+  title(){ this.seq(['C5','G5','C6','E6','G6'],0.06,{wave:0.25,vol:0.11}); },
+};
+const CREATURE_CRY = {
+  pierozek:{f:520,s:760,v:9}, kropelka:{f:900,s:1300,v:12}, listek:{f:640,s:480,v:7},
+  kolorek:{f:700,s:1400,v:14}, dzionek:{f:820,s:1100,v:5}, cyferka:{f:1000,s:700,v:18},
+  slowko:{f:450,s:900,v:20}, bananek:{f:380,s:620,v:8}, smok:{f:180,s:90,v:6},
+};
+// ---- Music tracks (original compositions) ----
+function chordTones(root){ // root like 'G' 'D' 'Am' 'C' 'Dm' 'E' 'F' 'Bb'
+  const minor = root.endsWith('m'); const r = minor? root.slice(0,-1) : root;
+  return {r, third: minor?3:4};
+}
+function transpose(note, semis){
+  const f = SND.hz(note)*Math.pow(2,semis/12); return f;
+}
+function buildMusic(){
+  const T = {};
+  // TOWN: mazurka-flavoured 3/4 in G (12 sixteenths per bar)
+  const townLead = [
+    ['G4',3],['A4',1],['B4',4],['D5',4], ['C5',3],['B4',1],['A4',4],['F#4',4],
+    ['G4',3],['A4',1],['B4',4],['G4',2],['B4',2], ['A4',8],['R',4],
+    ['G4',3],['A4',1],['B4',4],['D5',4], ['E5',3],['D5',1],['C5',4],['A4',4],
+    ['D5',3],['C5',1],['B4',4],['A4',4], ['G4',8],['R',4],
+    ['D5',2],['E5',2],['F#5',4],['D5',4], ['E5',2],['D5',2],['C5',4],['A4',4],
+    ['B4',2],['C5',2],['D5',4],['B4',4], ['A4',2],['B4',2],['C5',4],['A4',4],
+    ['D5',2],['E5',2],['F#5',4],['A5',4], ['G5',3],['F#5',1],['E5',4],['C5',4],
+    ['B4',4],['A4',4],['F#4',4], ['G4',8],['R',4],
+  ];
+  const townChords = ['G','D','G','D','G','C','D','G','D','Am','G','D','D','C','D','G'];
+  const NOTE_ST = {C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,Bb:10,B:11};
+  const ST_NAME = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  const nm = (st, oct)=>{ const n=((st%12)+12)%12; const o=oct+Math.floor(st/12); return 440*Math.pow(2,((n-9)+(o-4)*12)/12); };
+  const bass=[], stab=[], drums=[];
+  for(const ch of townChords){
+    const {r, third} = chordTones(ch); const st=NOTE_ST[r];
+    bass.push([nm(st,2),2],['R',2],[nm(st+7,2),2],['R',2],[nm(st+7,2),2],['R',2]);
+    stab.push(['R',4],[[nm(st+third,4),nm(st+7,4)],2],['R',2],[[nm(st+third,4),nm(st+7,4)],2],['R',2]);
+    drums.push(['k',4],['h',4],['h',2],['h',2]);
+  }
+  T.town = {bpm:126, channels:[
+    {notes:townLead, wave:0.25, vol:0.11, vib:5},
+    {notes:bass, wave:'triangle', vol:0.3},
+    {notes:stab, wave:0.5, vol:0.035, gate:0.6},
+    {notes:drums, drum:true},
+  ]};
+  // BATTLE: driving A minor 4/4
+  const bl = [
+    ['A4',2],['C5',2],['E5',2],['A5',4],['G5',2],['E5',2],['C5',2],
+    ['D5',2],['F5',2],['A5',2],['D6',4],['C6',2],['A5',2],['F5',2],
+    ['E5',2],['G5',2],['B5',2],['E6',4],['D6',2],['B5',2],['G5',2],
+    ['A5',6],['G#5',2],['A5',4],['R',4],
+    ['C6',3],['B5',1],['A5',2],['E5',2],['F5',4],['E5',4],
+    ['D5',3],['E5',1],['F5',2],['A5',2],['G5',4],['F5',4],
+    ['E5',2],['F5',2],['G#5',2],['A5',2],['B5',2],['C6',2],['D6',2],['B5',2],
+    ['A5',8],['E5',4],['R',4],
+  ];
+  const bChords = ['Am','Dm','Em','Am','F','Dm','E','Am'];
+  const bb=[], bd=[], bh=[];
+  for(const ch of bChords){ const {r,third}=chordTones(ch); const st=NOTE_ST[r];
+    for(let i=0;i<8;i++) bb.push([nm(st+(i%2?12:0),2),2]);
+    bd.push(['k',2],['h',2],['s',2],['h',2],['k',2],['k',2],['s',2],['h',2]);
+    bh.push(['R',2],[[nm(st+third,4),nm(st+7,4)],2],['R',4],['R',2],[[nm(st+third,4),nm(st+7,4)],2],['R',4]);
+  }
+  T.battle = {bpm:164, channels:[
+    {notes:bl, wave:0.25, vol:0.1, vib:6},
+    {notes:bb, wave:'triangle', vol:0.3},
+    {notes:bh, wave:0.125, vol:0.04, gate:0.5},
+    {notes:bd, drum:true},
+  ]};
+  // BOSS: battle transposed up + faster with harder lead timbre
+  const up = (arr, s)=>arr.map(([n,l])=> n==='R'?[n,l]: Array.isArray(n)? [n.map(x=>transpose(x,s)),l] : [transpose(n,s),l]);
+  T.boss = {bpm:180, channels:[
+    {notes:up(bl,3), wave:0.125, vol:0.1, vib:7},
+    {notes:up(bb,3), wave:'triangle', vol:0.32},
+    {notes:up(bh,3), wave:0.5, vol:0.035, gate:0.5},
+    {notes:bd, drum:true},
+  ]};
+  // INDOOR: calm F major
+  const il = [
+    ['C5',4],['A4',4],['F4',4],['A4',4], ['Bb4',4],['G4',4],['E4',4],['G4',4],
+    ['A4',4],['F4',4],['C5',4],['F5',4], ['E5',8],['C5',8],
+    ['D5',4],['Bb4',4],['F4',4],['Bb4',4], ['C5',4],['A4',4],['F4',4],['A4',4],
+    ['G4',4],['Bb4',4],['E5',4],['D5',4], ['F5',12],['R',4],
+  ];
+  const iChords=['F','C','F','C','Bb','F','C','F']; const ib=[];
+  for(const ch of iChords){ const {r}=chordTones(ch); const st=NOTE_ST[r]; ib.push([nm(st,2),6],[nm(st+7,2),2],[nm(st+12,2),4],[nm(st+7,2),4]); }
+  T.indoor = {bpm:96, channels:[ {notes:il, wave:0.125, vol:0.09, vib:4}, {notes:ib, wave:'triangle', vol:0.25} ]};
+  // GYM indoor: punchy
+  const gl = [['E5',2],['R',2],['E5',2],['G5',2],['A5',4],['G5',2],['E5',2], ['D5',2],['R',2],['D5',2],['E5',2],['G5',4],['E5',4],
+              ['C5',2],['R',2],['C5',2],['D5',2],['E5',4],['D5',2],['C5',2], ['D5',8],['B4',8]];
+  const gb=[]; for(const r of ['A','G','F','G']){ const st=NOTE_ST[r]; for(let i=0;i<8;i++) gb.push([nm(st+(i%2?12:0),2),2]); }
+  const gd=[]; for(let i=0;i<4;i++) gd.push(['k',4],['s',4],['k',2],['k',2],['s',4]);
+  T.gym = {bpm:132, channels:[{notes:gl,wave:0.25,vol:0.09,vib:5},{notes:gb,wave:'triangle',vol:0.27},{notes:gd,drum:true}]};
+  return T;
+}
+let MUSIC = {};
+
+// ===== Graphics: character sprites, tiles, objects, creatures =====
+function mkCanvas(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.imageSmoothingEnabled=false; return [c,x]; }
+function hash2(x,y){ let h = (x*374761393 + y*668265263) ^ 0x5bd1e995; h = (h ^ (h>>>13))*1274126177; return ((h ^ (h>>>16))>>>0)/4294967296; }
+const R = (ctx,x,y,w,h,c)=>{ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); };
+const P = (ctx,x,y,c)=>{ ctx.fillStyle=c; ctx.fillRect(x,y,1,1); };
+
+// ---------- Characters ----------
+const CH_FRONT = [
+"................",
+"....oooooooo....",
+"...ohhhhhhhho...",
+"..ohhhhhhhhhho..",
+"..ohhhhhhhhhho..",
+"..ohhssssssHho..",
+"..ohsessssesho..",
+"..ohsessssesho..",
+"...osssssssso...",
+"....oossssoo....",
+"...occcssccco...",
+"..occcccccccco..",
+"..occcccccccco..",
+"..osccccccccso..",
+"..ooCCCCCCCCoo..",
+"...oppppppppo...",
+"...opppoopppo...",
+"...okkkookkko...",
+"...oooo..oooo...",
+"................"];
+const CH_FRONT_WA = ["...oppppppppo...","...opppoopppo...","...okkkoopppo...","...oooo.okkko...","........oooo...."];
+const CH_FRONT_WB = ["...oppppppppo...","...opppoopppo...","...opppookkko...","...okkko.oooo...","...oooo........."];
+const CH_BACK = CH_FRONT.map((r,i)=>{
+  if(i>=5&&i<=7) return "..ohhhhhhhhhho..";
+  if(i===8) return "...ohhhhhhhho...";
+  return r;
+});
+const CH_SIDE = [
+"................",
+".....ooooooo....",
+"....ohhhhhhho...",
+"...ohhhhhhhhho..",
+"...ohhhhhhhhho..",
+"...oshhhhhhhho..",
+"..osesshhhhhho..",
+"..osesshhhhhho..",
+"...ossssshhho...",
+"....oosssoo.....",
+"....occcccco....",
+"....occcccco....",
+"....occcccco....",
+"....occsccco....",
+"....oCCCCCCo....",
+".....oppppo.....",
+".....oppppo.....",
+"....okkkkko.....",
+"....ooooooo.....",
+"................"];
+const CH_SIDE_W = ["....opppppo.....","...opppopppo....","..okkko.okkko...","..ooooo.ooooo..."];
+const FEM = {
+  front:{8:"..ohssssssssho..",9:"..ohoossssooho..",10:"..ohcccsscccho.."},
+  back:{8:"..ohhhhhhhhhho..",9:"..ohhhhhhhhhho..",10:"..ohhhhhhhhhho..",11:"..occhhhhhhcco.."},
+  side:{8:"...osssshhhho...",9:"....oosssohho...",10:"....occccchho..."},
+};
+const BASEPAL = { o:'#303040', s:'#f8c8a0', S:'#d8a078', e:'#202028', w:'#f8f8f8', k:'#504048' };
+function shade(hex, f){ // f<1 darker, >1 lighter
+  const n=parseInt(hex.slice(1),16); let r=n>>16, g=(n>>8)&255, b=n&255;
+  if(f<1){ r=Math.round(r*f); g=Math.round(g*f); b=Math.round(b*f); }
+  else { r=Math.round(r+(255-r)*(f-1)); g=Math.round(g+(255-g)*(f-1)); b=Math.round(b+(255-b)*(f-1)); }
+  return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
+}
+const charCache = new Map();
+// def: {hair, shirt, pants, shoes, skin, fem, bun, cap, glasses, hat}
+function charSprite(def, dir, frame){
+  const key = JSON.stringify(def)+dir+frame;
+  if(charCache.has(key)) return charCache.get(key);
+  const view = dir==='down'?'front': dir==='up'?'back':'side';
+  let rows = (view==='front'?CH_FRONT: view==='back'?CH_BACK: CH_SIDE).slice();
+  if(def.fem){ const o=FEM[view]; for(const k in o) rows[+k]=o[k]; }
+  if(view==='front' && frame===1) rows.splice(15,5,...CH_FRONT_WA);
+  if(view==='front' && frame===3) rows.splice(15,5,...CH_FRONT_WB);
+  if(view==='back' && frame===1) rows.splice(15,5,...CH_FRONT_WB);
+  if(view==='back' && frame===3) rows.splice(15,5,...CH_FRONT_WA);
+  if(view==='side' && (frame===1||frame===3)) rows.splice(15,4,...CH_SIDE_W);
+  rows = rows.map(r=>r.padEnd(16,'.').slice(0,16));
+  if(def.bun){ rows[0]="......oooo......"; rows[1]="....oohhhhoo...."; }
+  if(def.cap){ for(const i of [2,3]) rows[i]=rows[i].replace(/h/g,'a'); if(view==='front') rows[4]=rows[4].replace(/h/g,'A');
+    if(view==='side') rows[4] = "..oAAAhhhhhho..".padEnd(16,'.'); }
+  if(def.hat){ rows[0]="....oooooooo...."; rows[1]="...oaaaaaaaao..."; rows[2]="..oaaaaaaaaaao.."; rows[3]=".oAAAAAAAAAAAAo."; }
+  const pal = {...BASEPAL, h:def.hair||'#704830', c:def.shirt||'#4878d8', p:def.pants||'#384060', k:def.shoes||BASEPAL.k, s:def.skin||BASEPAL.s};
+  pal.H = shade(pal.h,0.75); pal.C = shade(pal.c,0.78); pal.a = def.capColor||'#d84040'; pal.A = shade(pal.a,0.7);
+  const [c,x] = mkCanvas(16,20);
+  rows.forEach((r,yy)=>{ for(let xx=0;xx<16;xx++){ const ch=r[xx]; if(ch==='.'||!pal[ch]) continue; P(x,xx,yy,pal[ch]); } });
+  if(def.glasses){ x.fillStyle='#181820';
+    if(view==='front'){ x.fillRect(4,6,3,2); x.fillRect(9,6,3,2); x.fillRect(7,6,2,1); }
+    if(view==='side'){ x.fillRect(3,6,3,2); } }
+  if(def.beard && view!=='back'){ x.fillStyle=pal.h; if(view==='front'){ x.fillRect(5,8,6,1); x.fillRect(6,9,4,1);} else { x.fillRect(4,8,4,1);} }
+  let out = c;
+  if(dir==='right'){ const [c2,x2]=mkCanvas(16,20); x2.translate(16,0); x2.scale(-1,1); x2.drawImage(c,0,0); out=c2; }
+  charCache.set(key,out); return out;
+}
+
+// ---------- Tiles ----------
+const COL = {
+  grass:'#8cd070', grassB:'#6fbb57', grassD:'#58a048',
+  tall:'#5cb04c', tallD:'#2f7a2c', tallL:'#9ee07c',
+  path:'#e6d49c', pathD:'#cbb479', pathL:'#f4e8c0', pathE:'#b89c60',
+  stone:'#d6d0c4', stoneD:'#b0a898', stoneL:'#ece8de',
+  tree:'#2f8a3c', treeL:'#4cae4c', treeD:'#1f6a2c', treeO:'#163a22', trunk:'#7a5434',
+  water:'#4f90e0', waterL:'#90c8f8', waterD:'#3a74c4',
+  wood:'#e2b878', woodD:'#c49656', woodL:'#f0d098',
+};
+function drawGrass(x, ox, oy, tx, ty){
+  R(x,ox,oy,16,16,COL.grass);
+  for(let i=0;i<3;i++){ const h=hash2(tx*3+i,ty*7-i); if(h<0.55){ const bx=ox+Math.floor(hash2(tx+i,ty)*13)+1, by=oy+Math.floor(hash2(tx,ty+i)*12)+2;
+    P(x,bx,by,COL.grassB); P(x,bx+2,by,COL.grassB); P(x,bx+1,by+1,COL.grassB); } }
+}
+function drawTall(x, ox, oy, frame){
+  R(x,ox,oy,16,16,COL.tall);
+  for(const [bx,by] of [[0,1],[8,1],[4,8],[12,8]]){
+    const sx = ox+bx, sy=oy+by;
+    // tuft: dark V blades
+    const sway = frame? 1:0;
+    for(let i=0;i<6;i++){ P(x,sx+1+Math.floor(i/3)*0+ (i<3?0:0), sy+i, i<2?COL.tallL:COL.tallD); }
+    for(let i=0;i<7;i++){ P(x,sx+(i<3?sway:0)+0, sy+6-i, i>4?COL.tallL:COL.tallD); }
+    for(let i=0;i<6;i++){ P(x,sx+3+(i<2?sway:0), sy+6-i, i>3?COL.tallL:COL.tallD); }
+    for(let i=0;i<4;i++){ P(x,sx+5, sy+6-i, i>2?COL.tallL:COL.tallD); }
+    P(x,sx+2,sy+6,COL.tallD); P(x,sx+4,sy+6,COL.tallD);
+  }
+}
+function drawTallFront(x, ox, oy){ // lower part drawn over sprites
+  R(x,ox,oy+10,16,6,COL.tall);
+  for(const bx of [0,4,8,12]){ P(x,ox+bx+1,oy+9,COL.tallD); P(x,ox+bx+1,oy+10,COL.tallD); P(x,ox+bx+3,oy+8,COL.tallL); P(x,ox+bx+3,oy+9,COL.tallD); P(x,ox+bx+3,oy+10,COL.tallD);}
+  R(x,ox,oy+15,16,1,COL.tallD);
+}
+function drawFlowers(x, ox, oy, tx, ty, frame){
+  drawGrass(x,ox,oy,tx,ty);
+  const cols = [['#f05050','#f8e050'],['#f8f8f8','#f8c830'],['#f8a0c8','#f8f0a0']];
+  const ci = Math.floor(hash2(tx,ty*3)*3);
+  for(const [fx,fy] of [[3,3],[10,9]]){
+    const cx=ox+fx+(frame&&fx===3?1:0), cy=oy+fy;
+    const [pc,cc] = cols[(ci+fx)%3];
+    P(x,cx,cy-1,pc); P(x,cx-1,cy,pc); P(x,cx+1,cy,pc); P(x,cx,cy+1,pc); P(x,cx,cy,cc);
+    P(x,cx,cy+2,COL.grassD);
+  }
+}
+function drawPath(x, ox, oy, tx, ty, nb){
+  R(x,ox,oy,16,16,COL.path);
+  for(let i=0;i<5;i++){ const h=hash2(tx*11+i,ty*5+i*3); const px=ox+Math.floor(h*15), py=oy+Math.floor(hash2(tx+i*2,ty-i)*15);
+    P(x,px,py, i%2?COL.pathD:COL.pathL); }
+  // edges toward non-path
+  if(nb){ if(!nb.u) R(x,ox,oy,16,1,COL.pathE); if(!nb.d) R(x,ox,oy+15,16,1,COL.pathE);
+          if(!nb.l) R(x,ox,oy,1,16,COL.pathE); if(!nb.r) R(x,ox+15,oy,1,16,COL.pathE); }
+}
+function drawStone(x, ox, oy, tx, ty){
+  R(x,ox,oy,16,16,COL.stone);
+  const off = (ty%2)*4;
+  R(x,ox,oy+7,16,1,COL.stoneD); R(x,ox,oy+15,16,1,COL.stoneD);
+  for(const bx of [0,8]){ P(x,ox+((bx+off)%16),oy+1,COL.stoneD); for(let i=0;i<6;i++) P(x,ox+((bx+off)%16),oy+i,COL.stoneD);
+    for(let i=0;i<7;i++) P(x,ox+((bx+off+4)%16),oy+8+i,COL.stoneD); }
+  R(x,ox+1,oy,6,1,COL.stoneL);
+}
+function drawTree(x, ox, oy, tx, ty){
+  drawGrass(x,ox,oy,tx,ty);
+  // canopy
+  const c = (cx,cy,r,col)=>{ for(let yy=-r;yy<=r;yy++) for(let xx=-r;xx<=r;xx++) if(xx*xx+yy*yy<=r*r+r*0.8) P(x,ox+cx+xx,oy+cy+yy,col); };
+  R(x,ox+6,oy+11,4,5,COL.trunk); R(x,ox+6,oy+11,1,5,'#5a3a24');
+  c(7.5|0,6,7,COL.treeO); c(7,6,6,COL.treeD); c(7,5,5,COL.tree); c(5,3,2,COL.treeL); P(x,ox+4,oy+2,'#7ccc6c');
+  P(x,ox+10,oy+8,COL.treeD); P(x,ox+3,oy+8,COL.treeD);
+}
+function drawWater(x, ox, oy, tx, ty, frame, nb){
+  R(x,ox,oy,16,16,COL.water);
+  const s = frame?3:0;
+  for(const [wx,wy] of [[2,4],[9,11]]){ R(x,ox+((wx+s)%14),oy+wy,4,1,COL.waterL); P(x,ox+((wx+s)%14)+4,oy+wy-1,COL.waterL); }
+  if(nb){ if(!nb.u){ R(x,ox,oy,16,2,COL.waterD); R(x,ox,oy,16,1,'#e8e0b0'); } if(!nb.l) R(x,ox,oy,1,16,'#e8e0b0'); if(!nb.r) R(x,ox+15,oy,1,16,'#e8e0b0'); if(!nb.d) R(x,ox,oy+15,16,1,'#e8e0b0'); }
+}
+function drawFence(x, ox, oy, tx, ty){
+  drawGrass(x,ox,oy,tx,ty);
+  R(x,ox,oy+5,16,2,'#c89858'); R(x,ox,oy+10,16,2,'#c89858'); R(x,ox,oy+7,16,1,'#805030'); R(x,ox,oy+12,16,1,'#805030');
+  for(const px of [2,12]){ R(x,ox+px,oy+2,3,12,'#d8a868'); R(x,ox+px+2,oy+2,1,12,'#805030'); R(x,ox+px,oy+14,3,1,'#604020'); }
+}
+// ---- interior tiles ----
+function drawWallTop(x, ox, oy, theme){
+  const [b,s,d] = theme||['#f0dcb0','#e0c898','#806048'];
+  R(x,ox,oy,16,16,b); for(let i=1;i<16;i+=4) R(x,ox+i,oy,1,16,s);
+  R(x,ox,oy,16,2,d);
+}
+function drawWallLow(x, ox, oy, theme){
+  const [b,s,d] = theme||['#f0dcb0','#e0c898','#806048'];
+  R(x,ox,oy,16,16,b); for(let i=1;i<16;i+=4) R(x,ox+i,oy,1,9,s);
+  R(x,ox,oy+9,16,7,'#b08058'); R(x,ox,oy+9,16,1,'#d8a878'); R(x,ox,oy+15,16,1,'#704830');
+  for(let i=3;i<16;i+=5) R(x,ox+i,oy+10,1,5,'#906040');
+}
+function drawFloor(x, ox, oy, tx, ty, kind){
+  if(kind==='gym'){ R(x,ox,oy,16,16,'#9aa6bc'); R(x,ox,oy,16,1,'#8090a8'); R(x,ox,oy,1,16,'#8090a8'); P(x,ox+8,oy+8,'#b4c0d4'); return; }
+  if(kind==='tile'){ R(x,ox,oy,16,16,'#eae6dc'); R(x,ox,oy+15,16,1,'#c8c0b0'); R(x,ox+15,oy,1,16,'#c8c0b0'); if((tx+ty)%2) R(x,ox+1,oy+1,14,14,'#dcd6c8'); return; }
+  R(x,ox,oy,16,16,COL.wood);
+  const off = (tx%2)*8;
+  for(let i=3;i<16;i+=4) R(x,ox,oy+i,16,1,COL.woodD);
+  P(x,ox+((off+3)%16),oy+1,COL.woodD); P(x,ox+((off+11)%16),oy+5,COL.woodD); P(x,ox+((off+6)%16),oy+9,COL.woodD); P(x,ox+((off+13)%16),oy+13,COL.woodD);
+  R(x,ox,oy,16,1,COL.woodL);
+}
+function drawRug(x, ox, oy, nb, col){
+  const [a,b] = col||['#c85048','#f0c060'];
+  R(x,ox,oy,16,16,a);
+  if(!nb.u) R(x,ox,oy+1,16,1,b); if(!nb.d) R(x,ox,oy+14,16,1,b);
+  if(!nb.l) R(x,ox+1,oy,1,16,b); if(!nb.r) R(x,ox+14,oy,1,16,b);
+  for(let i=4;i<16;i+=8) for(let j=4;j<16;j+=8) P(x,ox+i,oy+j,b);
+}
+function drawMat(x, ox, oy){ R(x,ox,oy,16,16,COL.wood); R(x,ox+1,oy+3,14,12,'#b04838'); for(let i=0;i<3;i++) R(x,ox+2,oy+5+i*3,12,1,'#d86858'); }
+
+// ---------- Objects (multi-tile) ----------
+function frameBox(x,ox,oy,w,h,fill,edge){ R(x,ox,oy,w,h,edge); R(x,ox+1,oy+1,w-2,h-2,fill); }
+const OBJ = {
+  bed(x,ox,oy){ frameBox(x,ox+1,oy+1,14,30,'#f8f8f8','#404858'); R(x,ox+2,oy+2,12,7,'#f8f8f8'); R(x,ox+3,oy+3,10,5,'#e0e8f8');
+    R(x,ox+2,oy+11,12,19,'#5888d8'); R(x,ox+2,oy+11,12,2,'#88b0f0'); for(let i=15;i<30;i+=4) R(x,ox+2,oy+i,12,1,'#4870c0'); },
+  table(x,ox,oy,w){ R(x,ox+1,oy+2,w*16-2,10,'#a86838'); R(x,ox+1,oy+2,w*16-2,2,'#c88858'); R(x,ox+1,oy+12,w*16-2,2,'#704020');
+    R(x,ox+2,oy+14,2,2,'#704020'); R(x,ox+w*16-4,oy+14,2,2,'#704020'); },
+  bookshelf(x,ox,oy){ frameBox(x,ox,oy,16,32,'#8a5a30','#4a2a18'); for(let s=0;s<3;s++){ R(x,ox+1,oy+9+s*9,14,1,'#4a2a18');
+    for(let b=0;b<6;b++){ const cs=['#d04040','#4070d0','#40a050','#e0b030','#9050c0','#e07030']; R(x,ox+2+b*2,oy+2+s*9,2,7,cs[(b+s*2)%6]); } } },
+  tv(x,ox,oy){ R(x,ox+1,oy+10,14,6,'#7a5434'); frameBox(x,ox+1,oy+1,14,11,'#506878','#202830'); R(x,ox+3,oy+3,10,7,'#80c8e8'); R(x,ox+4,oy+4,3,2,'#c8f0ff'); },
+  stove(x,ox,oy){ frameBox(x,ox,oy-6,16,22,'#e8e8e8','#606870'); R(x,ox+1,oy-5,14,4,'#c8c8d0'); P(x,ox+4,oy-3,'#e04040'); P(x,ox+11,oy-3,'#e04040');
+    R(x,ox+2,oy+2,12,10,'#a0a8b0'); R(x,ox+3,oy+3,10,2,'#606870'); },
+  plant(x,ox,oy){ R(x,ox+4,oy+10,8,6,'#b86838'); R(x,ox+4,oy+10,8,1,'#d88858');
+    const L=(px,py)=>{ R(x,ox+px,oy+py,3,4,'#3a9a48'); P(x,ox+px,oy+py,'#68c868'); }; L(6,2); L(3,5); L(9,4); L(5,7); L(8,7); R(x,ox+7,oy+4,1,6,'#2a7038'); },
+  counter(x,ox,oy,w,h){ R(x,ox,oy+2,w*16,h*16-2,'#c87848'); R(x,ox,oy+2,w*16,3,'#e8a070'); R(x,ox,oy+h*16-3,w*16,3,'#8a4828');
+    for(let i=8;i<w*16;i+=16) R(x,ox+i,oy+5,1,h*16-8,'#a85a30'); },
+  shelf(x,ox,oy,w){ frameBox(x,ox,oy-12,w*16,28,'#e8e0d0','#7a6a58'); for(let s=0;s<2;s++){ R(x,ox+1,oy-1+s*12,w*16-2,1,'#7a6a58');
+    for(let i=0;i<w*4;i++){ const cs=['#e05050','#f0c040','#50a0e0','#60c060','#f08040','#c070d0']; R(x,ox+2+i*4,oy-10+s*12,3,8,cs[(i*7+s*3)%6]); R(x,ox+2+i*4,oy-10+s*12,3,1,'#f8f8f8'); } } },
+  blackboard(x,ox,oy,w){ frameBox(x,ox,oy+3,w*16,24,'#2e5a3e','#8a5a30'); R(x,ox+2,oy+5,w*16-4,20,'#2e5a3e');
+    drawText(x,'pon wt śr czw',ox+5,oy+7,'w',{shadow:false}); drawText(x,'pt sob nd',ox+5,oy+16,'w',{shadow:false}); R(x,ox+w*16-10,oy+24,6,2,'#f8f8f8'); },
+  desk(x,ox,oy,w){ R(x,ox,oy+2,w*16,12,'#9a6a40'); R(x,ox,oy+2,w*16,2,'#c08a58'); R(x,ox,oy+14,w*16,2,'#6a4020'); R(x,ox+6,oy-1,10,4,'#f8f8f0'); R(x,ox+20,oy-2,4,5,'#e05040'); },
+  window(x,ox,oy){ frameBox(x,ox+2,oy+2,12,11,'#a8d8f8','#f8f8f8'); R(x,ox+7,oy+3,1,9,'#f8f8f8'); R(x,ox+3,oy+7,10,1,'#f8f8f8'); P(x,ox+4,oy+4,'#e0f4ff'); R(x,ox+1,oy+13,14,2,'#c09868'); },
+  poster(x,ox,oy){ frameBox(x,ox+1,oy+1,14,24,'#f8f0d8','#806048'); const cs=['#f0d030','#40b050','#e04040','#4070e0','#8a5a30','#202020','#f8f8f8'];
+    cs.forEach((c,i)=>{ R(x,ox+3,oy+3+i*3,3,2,c); R(x,ox+7,oy+3+i*3,6,1,'#808070'); }); R(x,ox+3,oy+3+6*3,3,2,'#c0c0c0'); R(x,ox+4,oy+3+6*3,1,1,'#f8f8f8'); },
+  sign(x,ox,oy){ R(x,ox+7,oy+9,2,7,'#7a5434'); frameBox(x,ox+1,oy+2,14,9,'#d8a868','#704828'); R(x,ox+3,oy+4,10,1,'#9a6838'); R(x,ox+3,oy+7,8,1,'#9a6838'); },
+  cake(x,ox,oy,w){ OBJ.table(x,ox,oy,w); const cx=ox+Math.floor(w*8)-6; R(x,cx,oy-3,12,8,'#f8e8f0'); R(x,cx,oy-3,12,2,'#f088b0'); R(x,cx,oy+3,12,2,'#c06080');
+    for(let i=0;i<3;i++){ R(x,cx+2+i*4,oy-7,1,4,'#f8f8a0'); P(x,cx+2+i*4,oy-8,'#f8a020'); } },
+  pillar(x,ox,oy){ R(x,ox+2,oy,12,16,'#b8c0d0'); R(x,ox+2,oy,12,2,'#e0e4ec'); R(x,ox+2,oy+14,12,2,'#7880a0'); R(x,ox+2,oy,1,16,'#e0e4ec'); R(x,ox+13,oy,1,16,'#7880a0'); },
+  gate(x,ox,oy,w,h,o){ const c=o.color||'#e04040'; for(let i=0;i<w;i++){ const gx=ox+i*16; R(x,gx,oy+3,16,10,shade(c,0.75)); R(x,gx,oy+4,16,8,c); R(x,gx,oy+4,16,2,shade(c,1.3));
+      for(let k=2;k<16;k+=5) R(x,gx+k,oy+3,1,10,shade(c,0.55)); } R(x,ox,oy+13,w*16,2,'#404858'); },
+  weights(x,ox,oy){ R(x,ox+1,oy+6,14,8,'#606878'); R(x,ox+1,oy+6,14,1,'#8890a0'); for(const px of [3,8,12]){ R(x,ox+px-1,oy+2,3,6,'#303038'); R(x,ox+px,oy+1,1,4,'#a0a8b8'); } },
+  machine(x,ox,oy){ R(x,ox+2,oy+4,12,12,'#505868'); R(x,ox+3,oy+1,10,6,'#303038'); R(x,ox+4,oy+2,8,3,'#58d0f0'); R(x,ox+2,oy+14,12,2,'#303038'); },
+  banner(x,ox,oy,w){ for(let i=0;i<w*16;i+=2){ const yy=oy+4+Math.round(Math.sin(i/8)*2); P(x,ox+i,yy,'#806048'); }
+    const cs=['#e04040','#40a0e0','#f0c030','#40b050']; for(let i=0;i<w*2;i++){ const fx=ox+4+i*8; R(x,fx,oy+5,5,5,cs[i%4]); R(x,fx+1,oy+10,3,1,cs[i%4]); P(x,fx+2,oy+11,cs[i%4]); }
+    drawText(x,'STO LAT!',ox+Math.floor((w*16-measure('STO LAT!'))/2),oy+16,'r'); },
+  coffee(x,ox,oy){ R(x,ox+3,oy-4,10,14,'#404048'); R(x,ox+4,oy-3,8,4,'#a0a8b0'); R(x,ox+6,oy+3,4,4,'#f8f8f8'); R(x,ox+7,oy+4,2,2,'#7a4a2a'); },
+  pierogiTable(x,ox,oy,w){ OBJ.table(x,ox,oy,w); const cx=ox+Math.floor(w*8)-6; R(x,cx,oy+1,12,4,'#f8f8f8'); R(x,cx+1,oy+2,10,2,'#e8e8f0');
+    for(let i=0;i<3;i++){ R(x,cx+2+i*3,oy-1,3,3,'#f4dca0'); P(x,cx+2+i*3,oy-1,'#d8b070'); } },
+  rack(x,ox,oy){ frameBox(x,ox,oy-10,16,26,'#c8b898','#6a5a40'); for(let s=0;s<3;s++){ R(x,ox+1,oy-4+s*7,14,1,'#6a5a40'); for(let i=0;i<3;i++) R(x,ox+2+i*4,oy-8+s*7,3,4,['#e8c040','#d06040','#80c060'][(i+s)%3]); } },
+  easel(x,ox,oy){ R(x,ox+3,oy+2,1,14,'#8a5a30'); R(x,ox+12,oy+2,1,14,'#8a5a30'); R(x,ox+7,oy+6,1,10,'#6a4020');
+    frameBox(x,ox+1,oy-2,14,11,'#f8f8f0','#a07040'); R(x,ox+3,oy+1,4,3,'#f0d030'); R(x,ox+8,oy+3,4,3,'#e04040'); R(x,ox+4,oy+5,6,2,'#40b050'); },
+  booth(x,ox,oy){ R(x,ox+1,oy-6,14,38,'#c83838'); R(x,ox+1,oy-6,14,3,'#e85050'); R(x,ox+3,oy-1,10,22,'#a8d8f8'); R(x,ox+3,oy+10,10,1,'#c83838');
+    R(x,ox+1,oy+29,14,3,'#902828'); R(x,ox+3,oy-4,10,3,'#f8d838'); R(x,ox+6,oy+3,4,6,'#303038'); R(x,ox+7,oy+2,2,1,'#303038'); P(x,ox+4,oy+1,'#e8f8ff'); },
+  bench(x,ox,oy,w){ for(let i=0;i<w;i++){ const bx=ox+i*16; R(x,bx,oy+5,16,3,'#c08850'); R(x,bx,oy+9,16,3,'#c08850'); R(x,bx,oy+8,16,1,'#805030'); R(x,bx,oy+12,16,1,'#805030'); }
+    R(x,ox+2,oy+12,2,4,'#504040'); R(x,ox+w*16-4,oy+12,2,4,'#504040'); },
+  lamp(x,ox,oy){ R(x,ox+7,oy-6,2,22,'#404858'); R(x,ox+4,oy-10,8,5,'#404858'); R(x,ox+5,oy-9,6,3,'#f8e888'); R(x,ox+5,oy+14,6,2,'#303840'); },
+  well(x,ox,oy){},
+};
+// ---------- Buildings ----------
+function drawBuilding(x, ox, oy, b){
+  const W=b.w*16, H=b.h*16; const roofH = Math.round(H*0.48);
+  const roof = b.roof||'#d05848', roofD = shade(roof,0.68), roofL = shade(roof,1.25);
+  const wall = b.wall||'#f4ecd8', wallD = shade(wall,0.82);
+  // walls
+  R(x,ox+2,oy+roofH-2,W-4,H-roofH+2,wall); R(x,ox+2,oy+H-3,W-4,3,wallD); R(x,ox+2,oy+roofH-2,2,H-roofH+2,shade(wall,0.9)); R(x,ox+W-4,oy+roofH-2,2,H-roofH+2,wallD);
+  R(x,ox+2,oy+H-1,W-4,1,'#504840');
+  // roof with overhang & shingles
+  R(x,ox,oy+4,W,roofH,roofD); R(x,ox+1,oy+3,W-2,roofH-2,roof);
+  for(let yy=oy+7; yy<oy+roofH; yy+=5){ R(x,ox+1,yy,W-2,1,roofD); for(let xx=ox+((yy/5|0)%2?3:7); xx<ox+W-2; xx+=8) R(x,xx,yy-4,1,4,roofD); }
+  R(x,ox+1,oy+3,W-2,2,roofL); R(x,ox,oy+roofH+2,W,2,shade(roof,0.5));
+  if(b.chimney){ R(x,ox+W-22,oy-4,8,10,'#a05040'); R(x,ox+W-23,oy-5,10,3,'#703028'); }
+  // door
+  const dx = ox + (b.door[0]-b.x)*16, dy = oy+H-16;
+  R(x,dx+2,dy-1,12,17,'#504040'); R(x,dx+3,dy,10,16,b.doorCol||'#9a6038'); R(x,dx+3,dy,10,2,shade(b.doorCol||'#9a6038',1.25));
+  if(b.glassDoor){ R(x,dx+4,dy+2,8,12,'#a8d8f8'); R(x,dx+8,dy+2,1,12,'#f8f8f8'); } else { P(x,dx+11,dy+8,'#f8e070'); R(x,dx+5,dy+3,6,4,shade(b.doorCol||'#9a6038',0.8)); }
+  R(x,dx+1,dy+15,14,1,'#807060');
+  // windows
+  const wy = oy+roofH+3;
+  for(let i=0;i<b.w;i++){ const wx = ox+i*16; if(i===b.door[0]-b.x) continue; if(b.w>3 && (i===0||i===b.w-1) && !b.edgeWin) continue;
+    if(wy+11 > oy+H-2) continue;
+    frameBox(x,wx+3,wy,10,10,'#90c8f0','#f8f8f8'); R(x,wx+4,wy+1,3,3,'#d0ecff'); R(x,wx+8,wy+1,1,8,'#f8f8f8'); R(x,wx+3,wy+10,10,1,'#a09080'); }
+  // label sign
+  if(b.label){ const tw = measure(b.label)+8; const lx = ox+Math.floor((W-tw)/2); const ly = oy+roofH-6;
+    frameBox(x,lx,ly,tw,13,b.labelBg||'#f8f8f0','#404858'); R(x,lx+1,ly+1,tw-2,1,'#ffffff');
+    drawText(x,b.label,lx+4,ly+3,b.labelCol||'b',{shadow:false}); }
+  if(b.awning){ for(let i=0;i<W-8;i+=8){ R(x,ox+4+i,oy+H-24,4,6,b.awning); R(x,ox+8+i,oy+H-24,4,6,'#f8f8f8'); } R(x,ox+4,oy+H-18,W-8,1,shade(b.awning,0.6)); }
+}
+function drawTower(x, ox, oy){ // 2x3 clock tower
+  R(x,ox+3,oy+10,26,38,'#c8b8a0'); R(x,ox+3,oy+10,3,38,'#e0d4c0'); R(x,ox+26,oy+10,3,38,'#a09078');
+  for(let yy=oy+16;yy<oy+46;yy+=6) R(x,ox+3,yy,26,1,'#a89880');
+  R(x,ox+1,oy+2,30,10,'#5878b8'); R(x,ox+5,oy-4,22,8,'#4868a8'); R(x,ox+11,oy-8,10,6,'#3858a0'); R(x,ox+15,oy-12,2,5,'#404858');
+  R(x,ox+1,oy+2,30,2,'#7898d8');
+  const cx=ox+16, cy=oy+22; for(let yy=-7;yy<=7;yy++) for(let xx=-7;xx<=7;xx++){ const d=xx*xx+yy*yy; if(d<=49) P(x,cx+xx,cy+yy, d>36?'#404858':'#f8f8f0'); }
+  R(x,cx,cy-5,1,5,'#202028'); R(x,cx,cy,4,1,'#202028'); P(x,cx,cy-6,'#e04040');
+  R(x,ox+12,oy+38,8,10,'#7a5434'); R(x,ox+12,oy+38,8,1,'#a07450');
+}
+
+// ---------- Creatures (procedural pixel art) ----------
+class PixBuf{
+  constructor(w,h){ this.w=w; this.h=h; this.d=new Array(w*h).fill(null); }
+  set(x,y,c){ x|=0; y|=0; if(x<0||y<0||x>=this.w||y>=this.h) return; this.d[y*this.w+x]=c; }
+  get(x,y){ if(x<0||y<0||x>=this.w||y>=this.h) return null; return this.d[y*this.w+x]; }
+  fill(test, colFn){ for(let y=0;y<this.h;y++) for(let x=0;x<this.w;x++){ if(test(x+0.5,y+0.5)){ const c = colFn(x+0.5,y+0.5); if(c) this.set(x,y,c); } } }
+  ell(cx,cy,rx,ry,base,o={}){ const sh=shade(base,o.sf||0.78), li=shade(base,o.lf||1.3);
+    this.fill((x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1 && (!o.clip || o.clip(x,y)), (x,y)=>{
+      if(o.flat) return base;
+      const nx=(x-cx)/rx, ny=(y-cy)/ry; const v = nx*0.55+ny*0.8;
+      if(v>0.62) return sh; if(v< -0.75 && ((x-cx+rx*0.35)**2/(rx*rx)+(y-cy+ry*0.4)**2/(ry*ry))<0.12) return li; return base; }); }
+  poly(pts, col){ this.fill((x,y)=>{ let ins=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [xi,yi]=pts[i],[xj,yj]=pts[j];
+      if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }, ()=>col); }
+  rect(x,y,w,h,c){ for(let j=0;j<h;j++) for(let i=0;i<w;i++) this.set(x+i,y+j,c); }
+  outline(col){ const o=[]; for(let y=0;y<this.h;y++) for(let x=0;x<this.w;x++){ if(this.get(x,y)) continue;
+      if(this.get(x-1,y)||this.get(x+1,y)||this.get(x,y-1)||this.get(x,y+1)) o.push([x,y]); } for(const [x,y] of o) this.set(x,y,col); }
+  toCanvas(){ const [c,x]=mkCanvas(this.w,this.h); for(let y=0;y<this.h;y++) for(let i=0;i<this.w;i++){ const v=this.d[y*this.w+i]; if(v) P(x,i,y,v); } return c; }
+}
+function face(b, lx, rx, ey, o={}){
+  const eyeC = '#202030';
+  for(const ex of [lx,rx]){ b.rect(ex,ey,2,3,eyeC); b.set(ex,ey,'#f8f8f8'); }
+  if(o.angry){ b.rect(lx-1,ey-2,3,1,eyeC); b.rect(rx,ey-2,3,1,eyeC); b.set(lx+1,ey-1,eyeC); b.set(rx,ey-1,eyeC); }
+  const mx = Math.round((lx+rx)/2)+1, my = ey+4;
+  if(o.mouth==='o'){ b.rect(mx-1,my,2,2,'#802030'); }
+  else if(o.mouth==='grin'){ b.rect(mx-2,my,4,1,eyeC); b.set(mx-3,my-1,eyeC); b.set(mx+2,my-1,eyeC); b.rect(mx-1,my+1,2,1,'#e06070'); }
+  else { b.set(mx-2,my,eyeC); b.set(mx-1,my+1,eyeC); b.set(mx,my+1,eyeC); b.set(mx+1,my,eyeC); }
+  if(o.blush){ b.rect(lx-3,ey+3,2,1,'#f090a0'); b.rect(rx+3,ey+3,2,1,'#f090a0'); }
+}
+const CREATURE_DRAW = {
+  pierozek(b, back, f){
+    b.ell(28,40,22,15,'#f4dcae',{clip:(x,y)=>y<=46});
+    for(let i=0;i<=8;i++){ const a=Math.PI+(i/8)*Math.PI; const cx=28+Math.cos(a)*21, cy=41+Math.sin(a)*14; b.ell(cx,cy,3,3,'#e8c48a',{flat:true}); }
+    b.ell(17,47,4,2,'#c08850',{flat:true}); b.ell(39,47,4,2,'#c08850',{flat:true});
+    if(!back){ face(b,21,33,34,{blush:true}); }
+    else { b.ell(28,38,10,4,'#e8c48a',{flat:true}); }
+    for(let i=0;i<3;i++){ const sx=20+i*8, sy=16-(i%2)*3 + (f?1:0); b.set(sx,sy,'#e8f0f8'); b.set(sx+1,sy-1,'#e8f0f8'); b.set(sx,sy-2,'#e8f0f8'); b.set(sx+1,sy-3,'#e8f0f8'); }
+    return '#7a5430';
+  },
+  kropelka(b, back){
+    b.poly([[15,34],[41,34],[28,8]],'#5aa8f0'); b.ell(28,36,15,14,'#5aa8f0');
+    b.ell(22,28,3,5,'#d0ecff',{flat:true}); b.set(21,22,'#ffffff');
+    if(!back) face(b,22,32,35,{blush:true, mouth:'o'}); else b.ell(28,40,8,3,'#4890e0',{flat:true});
+    b.ell(21,49,3,2,'#3a78c8',{flat:true}); b.ell(35,49,3,2,'#3a78c8',{flat:true});
+    return '#1e4a8a';
+  },
+  listek(b, back){
+    const ang=-0.5, ca=Math.cos(ang), sa=Math.sin(ang);
+    b.fill((x,y)=>{ const dx=x-28, dy=y-30; const u=dx*ca-dy*sa, v=dx*sa+dy*ca; return (u/21)**2+(v/13)**2<=1 && !(u>15 && Math.abs(v)<2 && false); },
+      (x,y)=>{ const dx=x-28, dy=y-30; const u=dx*ca-dy*sa, v=dx*sa+dy*ca; return v>6?'#4c9a34':(Math.abs(v)<0.8?'#3e8a2c':'#78c850'); });
+    for(let i=0;i<6;i++){ b.rect(11-i, 39+i, 2, 1, '#7a5430'); }
+    if(!back) face(b,22,32,28,{blush:true});
+    b.ell(23,43,3,2,'#3a7a2a',{flat:true}); b.ell(34,40,3,2,'#3a7a2a',{flat:true});
+    return '#1f4a1a';
+  },
+  kolorek(b, back, f){
+    const cols=['#f0d030','#40b050','#e04040','#4070e0','#9a6030','#505058','#f0f0f0','#909098'];
+    const c = cols[f%cols.length];
+    b.ell(28,34,17,16,c);
+    b.ell(21,16,4,4,'#e04040',{flat:true}); b.ell(28,13,4,4,'#40b050',{flat:true}); b.ell(35,16,4,4,'#4070e0',{flat:true});
+    for(let i=0;i<9;i++) b.set(44+i*0.9, 40-i*1.4, '#8a5a30');
+    b.ell(52,25,3,4,cols[(f+3)%cols.length],{flat:true});
+    if(!back) face(b,21,33,30,{mouth:'grin'});
+    b.ell(21,50,4,2,shade(c,0.6),{flat:true}); b.ell(35,50,4,2,shade(c,0.6),{flat:true});
+    return '#303040';
+  },
+  dzionek(b, back, f){
+    const rot = f?0.2:0;
+    for(let i=0;i<8;i++){ const a=i/8*Math.PI*2+rot; const cx=28+Math.cos(a)*16, cy=30+Math.sin(a)*16;
+      const px=Math.cos(a+Math.PI/2)*4, py=Math.sin(a+Math.PI/2)*4; b.poly([[cx+px,cy+py],[cx-px,cy-py],[28+Math.cos(a)*24,30+Math.sin(a)*24]], '#f89830'); }
+    b.ell(28,30,14,14,'#f8d030');
+    if(!back) face(b,22,32,27,{blush:true, mouth:'grin'});
+    return '#a05010';
+  },
+  cyferka(b, back){
+    b.fill((x,y)=>{ const dx=Math.max(Math.abs(x-28)-11,0), dy=Math.max(Math.abs(y-32)-11,0); return dx*dx+dy*dy<=16; },
+      (x,y)=> (x-28)+(y-32)>14 ? '#d06898' : '#f08cbc');
+    b.rect(27,6,2,10,'#606070'); b.ell(28,6,3,3,'#f8d030',{flat:true});
+    if(!back){ face(b,21,33,22,{}); }
+    b.ell(20,48,4,2,'#b05080',{flat:true}); b.ell(36,48,4,2,'#b05080',{flat:true});
+    return '#702848';
+  },
+  slowko(b, back){
+    b.ell(28,27,22,15,'#f8f8f8',{sf:0.85});
+    b.poly([[14,34],[24,38],[8,50]],'#f8f8f8');
+    if(!back){ face(b,20,32,24,{mouth:'o'}); }
+    else { b.rect(16,26,4,4,'#c8d0e0'); b.rect(26,26,4,4,'#c8d0e0'); b.rect(36,26,4,4,'#c8d0e0'); }
+    return '#384878';
+  },
+  bananek(b, back){
+    b.fill((x,y)=> ((x-28)**2+(y-18)**2<=24*24) && ((x-28)**2+(y-4)**2>=23*23) && y>12,
+      (x,y)=> y>36?'#d0a818':(y<26&&Math.abs(x-28)>14?'#f8e070':'#f8d838'));
+    b.rect(4,14,4,4,'#6a4a20'); b.rect(49,14,4,4,'#6a4a20');
+    if(!back){ b.rect(18,29,8,4,'#181820'); b.rect(30,29,8,4,'#181820'); b.rect(26,30,4,1,'#181820'); b.set(19,29,'#6878a8'); b.set(31,29,'#6878a8');
+      b.set(26,36,'#202030'); b.rect(27,37,3,1,'#202030'); b.set(30,36,'#202030');
+      for(let i=0;i<7;i++) b.set(20+i*2.4, 41+Math.round(Math.sin(i/6*Math.PI)*2), '#f8a818'); }
+    return '#6a5010';
+  },
+  smok(b, back, f){
+    b.poly([[16,26],[2,8],[8,26],[2,30],[18,38]],'#a03048'); b.poly([[40,26],[54,8],[48,26],[54,30],[38,38]],'#a03048');
+    b.poly([[40,44],[54,46],[56,38],[50,42]],'#d04040');
+    b.ell(28,38,15,14,'#e04848');
+    if(!back) b.ell(28,41,9,9,'#f8c878',{flat:true});
+    b.ell(28,19,12,10,'#e04848');
+    b.poly([[19,12],[16,2],[23,10]],'#f8e8c8'); b.poly([[37,12],[40,2],[33,10]],'#f8e8c8');
+    if(!back){ b.ell(28,24,7,4,'#f08070',{flat:true}); b.set(26,23,'#401010'); b.set(30,23,'#401010'); face(b,21,33,15,{angry:true, mouth:'grin'});
+      if(f){ b.poly([[25,29],[31,29],[28,34]],'#f8d030'); } }
+    b.ell(19,51,5,3,'#a02838',{flat:true}); b.ell(37,51,5,3,'#a02838',{flat:true});
+    return '#401020';
+  },
+};
+const creatureCache = new Map();
+function creatureSprite(sp, back=false, frame=0){
+  const key = sp+back+frame; if(creatureCache.has(key)) return creatureCache.get(key);
+  const b = new PixBuf(56,56);
+  const oc = CREATURE_DRAW[sp](b, back, frame);
+  b.outline(oc||'#303040');
+  let c = b.toCanvas();
+  if(sp==='cyferka' && !back){ const x=c.getContext('2d'); drawText(x,'7',26,33,'w',{shadowColor:'#a04878'}); drawText(x,'7',27,33,'w',{shadow:false}); }
+  creatureCache.set(key,c); return c;
+}
+// ---------- Painter icons (24x24) ----------
+function iconSprite(kind, colored){
+  const b = new PixBuf(24,24); const g = (c)=> colored? c : '#e8e8e8';
+  if(kind==='banan'){ b.fill((x,y)=>((x-12)**2+(y-6)**2<=13*13)&&((x-12)**2+(y+1)**2>=12*12)&&y>6, ()=>g('#f8d838')); b.rect(1,8,2,2,'#6a4a20'); }
+  if(kind==='pomidor'){ b.ell(12,14,9,8,g('#e04040')); b.poly([[8,6],[12,9],[16,6],[12,7]], g('#40a040')); b.rect(11,4,2,3,g('#40a040')); }
+  if(kind==='ogorek'){ b.fill((x,y)=>{ const u=(x-12)*0.8+(y-12)*0.6, v=-(x-12)*0.6+(y-12)*0.8; return (u/11)**2+(v/4.5)**2<=1; }, ()=>g('#4aa040'));
+    for(const [x,y] of [[8,9],[12,12],[15,14],[10,13]]) b.set(x,y, colored?'#88d070':'#c8c8c8'); }
+  if(kind==='slon'){ b.ell(12,11,8,7,g('#9aa0a8')); b.ell(4,10,4,5,g('#8a9098')); b.ell(20,10,4,5,g('#8a9098')); b.rect(11,15,3,7,g('#9aa0a8')); b.set(9,10,'#202030'); b.set(15,10,'#202030'); }
+  if(kind==='snieg'){ const c=colored?'#ffffff':'#d8d8d8'; b.rect(0,0,24,24,'#a8c8e8');
+    for(const [cx,cy] of [[7,7],[17,12],[9,17]]){ for(let i=-3;i<=3;i++){ b.set(cx+i,cy,c); b.set(cx,cy+i,c); b.set(cx+i,cy+i,c); b.set(cx+i,cy-i,c);} } }
+  if(kind!=='snieg') b.outline('#404048');
+  return b.toCanvas();
+}
+
+// ===== Polish learning content (from Leo's lessons) =====
+const DAYS     = ['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela']; // Mon..Sun
+const DAYS_ACC = ['poniedziałek','wtorek','środę','czwartek','piątek','sobotę','niedzielę'];
+const DAYS_W   = ['w poniedziałek','we wtorek','w środę','w czwartek','w piątek','w sobotę','w niedzielę'];
+const DAYS_LOC = ['poniedziałku','wtorku','środzie','czwartku','piątku','sobocie','niedzieli']; // after "po"
+const DAYS_EN  = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DAY_COLOR_IDX = [0,1,2,3,4,5,6]; // tutor's mapping: pon-żółty, wt-zielony, śr-czerwony, czw-niebieski, pt-brązowy, sob-czarny, nd-biały
+const COLORS = [
+  {pl:'żółty',en:'yellow',hex:'#f0d030', fem:'żółta'},
+  {pl:'zielony',en:'green',hex:'#40b050', fem:'zielona'},
+  {pl:'czerwony',en:'red',hex:'#e04040', fem:'czerwona'},
+  {pl:'niebieski',en:'blue',hex:'#4070e0', fem:'niebieska'},
+  {pl:'brązowy',en:'brown',hex:'#8a5a30', fem:'brązowa'},
+  {pl:'czarny',en:'black',hex:'#202024', fem:'czarna'},
+  {pl:'biały',en:'white',hex:'#f8f8f8', fem:'biała'},
+  {pl:'szary',en:'grey',hex:'#909098', fem:'szara'},
+];
+const NUMS = ['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć','dziesięć'];
+function dayIdx(d=new Date()){ return (d.getDay()+6)%7; }
+function isEvening(){ const h=new Date().getHours(); return h>=18 || h<4; }
+function greetPL(){ return isEvening()? 'Dobry wieczór' : 'Dzień dobry'; }
+function greetEN(){ return isEvening()? 'Good evening' : 'Good morning'; }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+// number agreement for "naklejka" (sticker), accusative after "masz"
+function naklejkiAcc(n){
+  if(n===1) return 'jedną naklejkę';
+  const word = ['zero','jedną','dwie','trzy','cztery','pięć'][n] || String(n);
+  if(n>=2 && n<=4) return word+' naklejki';
+  return word+' naklejek';
+}
+
+// ---------- Species ----------
+const SPECIES = {
+  pierozek:{nom:'Pierożek', voc:'Pierożku', g:'m', move:'Gorący Farsz', moveEn:'Hot Filling', desc:'Ciepły i przyjazny. Kocha babcię.', descEn:'Warm and friendly. Loves grandma.'},
+  kropelka:{nom:'Kropelka', voc:'Kropelko', g:'f', move:'Wodny Strzał', moveEn:'Water Shot', desc:'Mała kropla wody. Lubi deszcz.', descEn:'A little drop of water. Likes rain.'},
+  listek:{nom:'Listek', voc:'Listku', g:'m', move:'Wir Liści', moveEn:'Leaf Whirl', desc:'Zielony i spokojny. Lubi park.', descEn:'Green and calm. Likes the park.'},
+  kolorek:{nom:'Kolorek', voc:'Kolorku', g:'m', move:'Tęczowy Cios', moveEn:'Rainbow Punch', deck:'kolory', desc:'Zmienia kolor co sekundę!', descEn:'Changes color every second!'},
+  dzionek:{nom:'Dzionek', voc:'Dzionku', g:'m', move:'Poranny Promień', moveEn:'Morning Ray', deck:'dni', desc:'Zna wszystkie dni tygodnia.', descEn:'Knows every day of the week.'},
+  cyferka:{nom:'Cyferka', voc:'Cyferko', g:'f', move:'Liczbowy Wir', moveEn:'Number Whirl', deck:'liczby', desc:'Liczy od zera do dziesięciu.', descEn:'Counts from zero to ten.'},
+  slowko:{nom:'Słówko', voc:'Słówko', g:'n', move:'Gadanina', moveEn:'Chatter', deck:'zwroty', desc:'Mówi bardzo dużo!', descEn:'Talks a LOT!'},
+  bananek:{nom:'Bananek', voc:'Bananku', g:'m', move:'Skórka od Banana', moveEn:'Banana Peel', deck:'bananek', desc:'Bananowe dziecko. Ma wszystko.', descEn:'A rich kid. Has everything.'},
+  smok:{nom:'Smok', voc:'Smoku', g:'m', move:'Ognisty Oddech', moveEn:'Fiery Breath', deck:'smok', desc:'Mieszka pod Wawelem. Bardzo groźny!', descEn:'Lives under Wawel Castle. Very fierce!'},
+};
+const SPECIES_ORDER = ['pierozek','kropelka','listek','kolorek','dzionek','cyferka','slowko','bananek','smok'];
+const G = { // gendered battle phrases
+  appear:{m:'Pojawił się dziki',f:'Pojawiła się dzika',n:'Pojawiło się dzikie'},
+  wild:{m:'Dziki',f:'Dzika',n:'Dzikie'},
+  faint:{m:'zemdlał',f:'zemdlała',n:'zemdlało'},
+};
+const UP = s=>s.toUpperCase();
+
+// ---------- Question decks ----------
+const ASK_PL = 'Jak to powiesz po polsku?';
+const ASK_EN = 'How would you say it in Polish?';
+// Lesson content is loaded from ./lessons.js (window.LESSONS). To add more
+// phrases/sentences/objColors after a tutoring session, edit that file.
+const LESSONS = (window.LESSONS || []);
+const PHRASES    = LESSONS.flatMap(l => l.phrases    || []);
+const OBJ_COLORS = LESSONS.flatMap(l => l.objColors  || []);
+const SENTENCES  = LESSONS.flatMap(l => l.sentences  || []);
+const ACTIVITIES = ['gotuję','pracuję','śpię','sprzątam','spaceruję','jeżdżę na rowerze','odpoczywam','idę do pracy','idę na siłownię',
+  'idę do sklepu','idę do domu','idę do kościoła','czytam','uczę się polskiego','gram w squasha','chodzę na spacer'];
+
+function q(id, deck, o){ return {id, deck, prompt:ASK_PL, promptEn:ASK_EN, strict:false, ...o}; }
+const DECKS = {zwroty:[], kolory:[], dni:[], liczby:[], zdania:[], pytania:[]};
+PHRASES.forEach(([en,a],i)=> DECKS.zwroty.push(q('zw'+i,'zwroty',{target:en, answers:a, strict:a[0].length<6})));
+COLORS.forEach((c,i)=>{
+  DECKS.kolory.push(q('ken'+i,'kolory',{target:c.en, answers:[c.pl], strict:true}));
+  DECKS.kolory.push(q('ksw'+i,'kolory',{prompt:'Jaki to kolor?', promptEn:'What color is it?', target:'', swatch:c.hex, answers:[c.pl], strict:true}));
+});
+OBJ_COLORS.forEach(([o,c,en],i)=>{
+  DECKS.kolory.push(q('kob'+i,'kolory',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:`Jaki kolor ma ${o}?`, hint:`What color is ${en}?`,
+    answers:[c, `${cap(o)} jest ${c}`, `jest ${c}`, `on jest ${c}`, `to ${c}`], strict:true}));
+});
+DAYS.forEach((d,i)=>{
+  DECKS.dni.push(q('den'+i,'dni',{target:DAYS_EN[i], answers:[d], strict:true}));
+  DECKS.dni.push(q('dpo'+i,'dni',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:`Jaki dzień jest po ${DAYS_LOC[i]}?`, hint:`What day comes after ${DAYS_EN[i]}?`,
+    answers:[DAYS[(i+1)%7], `Po ${DAYS_LOC[i]} jest ${DAYS[(i+1)%7]}`, `to ${DAYS[(i+1)%7]}`], strict:true}));
+  DECKS.dni.push(q('dw'+i,'dni',{target:'on '+DAYS_EN[i], answers:[DAYS_W[i]], strict:true, wcheck:true}));
+});
+DECKS.dni.push(q('dweek','dni',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Które dni to weekend?', hint:'Which days are the weekend?',
+  answers:['Weekend to sobota i niedziela','Sobota i niedziela','Weekend to niedziela i sobota','Niedziela i sobota','To sobota i niedziela'], strict:true}));
+DECKS.dni.push(q('dtoday','dni',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Jaki jest dziś dzień?', hint:'What day is it today?', dynamic:'today', strict:true}));
+for(let n=0;n<=10;n++) DECKS.liczby.push(q('n'+n,'liczby',{prompt:'Przeczytaj, proszę:', promptEn:'Read it, please:', target:String(n), big:true, answers:[NUMS[n]], strict:true}));
+DECKS.liczby.push(q('nseq','liczby',{prompt:'Przeczytaj, proszę:', promptEn:'Read it, please:', dynamic:'seq', big:true, strict:true}));
+DECKS.liczby.push(q('nseq2','liczby',{prompt:'Przeczytaj, proszę:', promptEn:'Read it, please:', dynamic:'seq', big:true, strict:true}));
+SENTENCES.forEach(([en,a],i)=> DECKS.zdania.push(q('zd'+i,'zdania',{target:en, answers:a})));
+// open questions with enumerated valid answers
+function colorAnswers(){ const out=[]; for(const c of COLORS) out.push(`Mój ulubiony kolor to ${c.pl}`, c.pl, `to ${c.pl}`); return out; }
+function dayAnswers(){ const out=[]; for(const d of [...DAYS,'jutro','weekend']) out.push(`Mój ulubiony dzień to ${d}`,`Mój ulubiony dzień tygodnia to ${d}`, d, `to ${d}`); return out; }
+DECKS.pytania.push(q('pkol','pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Jaki jest twój ulubiony kolor?', hint:"What's your favorite color?", answers:colorAnswers(), example:'Mój ulubiony kolor to zielony', strict:true}));
+DECKS.pytania.push(q('pdz','pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Jaki jest twój ulubiony dzień tygodnia?', hint:"What's your favorite day of the week?", answers:dayAnswers(), example:'Mój ulubiony dzień to sobota', strict:true}));
+DECKS.pytania.push(q('ppl','pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Mówisz po polsku?', hint:'Do you speak Polish?', answers:['Tak, mówię trochę po polsku','Mówię trochę po polsku','Tak','Trochę','Tak, trochę','Tak, mówię po polsku'], example:'Tak, mówię trochę po polsku', strict:false}));
+DECKS.pytania.push(q('pweek','pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Które dni to weekend?', hint:'Which days are the weekend?', answers:['Weekend to sobota i niedziela','Sobota i niedziela','Weekend to niedziela i sobota','Niedziela i sobota'], strict:true}));
+DECKS.pytania.push(q('ptoday','pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:'Jaki jest dziś dzień?', hint:'What day is it today?', dynamic:'today', strict:true}));
+[5,6,1].forEach(i=>{
+  const W = DAYS_W[i];
+  const ans=[]; for(const a of ACTIVITIES) ans.push(`${W} ${a}`, `${a} ${W}`, a);
+  DECKS.pytania.push(q('pco'+i,'pytania',{prompt:'Odpowiedz po polsku:', promptEn:'Answer in Polish:', target:`Co robisz ${W}?`, hint:`What do you do ${'on '+DAYS_EN[i]}?`, answers:ans, example:`${cap(W)} odpoczywam`, strict:false}));
+});
+const BANANEK_EXTRA = q('rich','bananek',{target:'rich kid (slang)', answers:['bananowe dziecko'], strict:false});
+function deckFor(name){
+  if(name==='bananek') return [...DECKS.kolory, ...DECKS.zwroty.slice(0,12), BANANEK_EXTRA, BANANEK_EXTRA];
+  if(name==='smok') return [...DECKS.zdania, ...DECKS.pytania];
+  if(name==='mix') return [...DECKS.zwroty, ...DECKS.kolory, ...DECKS.dni, ...DECKS.liczby];
+  return DECKS[name] || DECKS.zwroty;
+}
+// resolve dynamic questions to concrete answers
+function materialize(qq){
+  const x = {...qq};
+  if(qq.dynamic==='today'){ const d=DAYS[dayIdx()]; x.answers=[`Dziś jest ${d}`,`Dzisiaj jest ${d}`, d]; }
+  if(qq.dynamic==='seq'){ const ds=[0,1,2].map(()=>Math.floor(Math.random()*10)); x.target=ds.join(' '); x.answers=[ds.map(d=>NUMS[d]).join(' ')]; }
+  return x;
+}
+// ---------- Answer checking ----------
+function norm(s){ return (s||'').toLowerCase().normalize('NFC').replace(/[.,!?¡¿;:„”“"'’‘«»()\-–—…]/g,' ').replace(/\s+/g,' ').trim(); }
+const DIA = {'ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z'};
+function strip(s){ return s.replace(/[ąćęłńóśźż]/g, c=>DIA[c]); }
+function lev(a,b){ const m=a.length, n=b.length; if(Math.abs(m-n)>3) return 99; let prev=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
+function checkAnswer(input, qq){
+  const n = norm(input);
+  if(!n) return {res:'empty'};
+  const A = qq.answers;
+  for(const a of A) if(norm(a)===n) return {res:'ok', ans:a};
+  const sn = strip(n);
+  for(const a of A) if(strip(norm(a))===sn) return {res:'almost', why:'dia', ans:a, diff:diffMark(n, norm(a))};
+  if(!qq.strict){ for(const a of A){ const na=norm(a); const tol = na.length>=14?2: na.length>=6?1:0; if(tol && lev(strip(na), sn)<=tol) return {res:'almost', why:'typo', ans:a, diff:diffMark(n, na)}; } }
+  return {res:'wrong', ans:A[0]};
+}
+// mark letters of the correct answer that the player got wrong in red
+function diffMark(user, ans){
+  if(user.length!==ans.length) return ans;
+  let out=''; let red=false;
+  for(let i=0;i<ans.length;i++){ const bad = user[i]!==ans[i]; if(bad&&!red){ out+='{r}'; red=true; } if(!bad&&red){ out+='{n}'; red=false; } out+=ans[i]; }
+  if(red) out+='{n}'; return out;
+}
+function hintFor(ans){ return ans.split(' ').map(w=> w[0] + '_'.repeat(Math.max(0,w.length-1))).join(' '); }
+
+// ===== Core: canvas, input, loop, text boxes, typed input =====
+const SW=240, SH=160;
+const cv = document.getElementById('screen');
+const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+const typein = document.getElementById('typein');
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+
+const GAME = {
+  mode:'title', frame:0, map:null, mapId:null,
+  player:{x:2,y:3,dir:'down',mx:0,my:0,moving:false,prog:0,step:0,anim:0,def:{hair:'#5a3a28',shirt:'#3c78d8',pants:'#2c3450',cap:true,capColor:'#e84848'}},
+  flags:{}, team:[], items:{paczek:3, pierogi:0}, coins:50, stickers:[], badge:false, name:'Leo',
+  seen:{}, caught:{}, stats:{}, correct:0, answered:0, steps:0,
+  opts:{hints:true, music:true, sfx:true, speed:1},
+  fade:0, busy:false, flash:0, shake:0, wipe:0, emotes:[],
+};
+const CANCEL = Symbol('cancel');
+
+// ---------- input ----------
+const KEYMAP = {ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
+  KeyZ:'a',Enter:'a',Space:'a',KeyX:'b',Escape:'b',Backspace:'b',Tab:'start',KeyQ:'start',ShiftLeft:'run',ShiftRight:'run',KeyM:'mute'};
+const held = {}; const pressed = new Set();
+function btnp(b){ return pressed.has(b); }
+function anyA(){ return pressed.has('a'); }
+window.addEventListener('keydown', e=>{
+  SND.init();
+  if(document.activeElement===typein) return; // typing handled separately
+  const b = KEYMAP[e.code]; if(!b) return;
+  if(UI.input && UI.input.active){ // a key while typing prompt is up but input lost focus: refocus and keep the character
+    if(e.key && e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); focusTyping(); insertChar(e.key); return; }
+    if(e.key==='Enter'){ e.preventDefault(); submitTyping(); return; }
+    focusTyping(); return;
+  }
+  e.preventDefault();
+  if(!held[b]) pressed.add(b);
+  held[b]=true;
+  if(b==='mute'){ GAME.opts.music=!GAME.opts.music; SND.setMusic(GAME.opts.music); toast(GAME.opts.music?'♪ Muzyka: WŁ.':'♪ Muzyka: WYŁ.'); }
+});
+window.addEventListener('keyup', e=>{ const b=KEYMAP[e.code]; if(b) held[b]=false; });
+window.addEventListener('blur', ()=>{ for(const k in held) held[k]=false; });
+// on-screen pad
+document.querySelectorAll('[data-btn]').forEach(el=>{
+  const b = el.dataset.btn;
+  const down = e=>{ e.preventDefault(); SND.init(); if(!held[b]) pressed.add(b); held[b]=true; el.classList.add('on'); };
+  const up = e=>{ held[b]=false; el.classList.remove('on'); };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
+});
+cv.addEventListener('pointerdown', ()=>{ SND.init(); if(UI.input&&UI.input.active) focusTyping(); else if(GAME.mode==='title'||UI.box||UI.screen) { pressed.add('a'); } });
+
+// ---------- typed input ----------
+const ALT_MAP = {KeyA:'ą',KeyC:'ć',KeyE:'ę',KeyL:'ł',KeyN:'ń',KeyO:'ó',KeyS:'ś',KeyX:'ź',KeyZ:'ż'};
+function insertChar(ch){
+  const s = typein.selectionStart ?? typein.value.length, e2 = typein.selectionEnd ?? s;
+  typein.value = typein.value.slice(0,s) + ch + typein.value.slice(e2);
+  typein.setSelectionRange(s+ch.length, s+ch.length);
+  if(UI.input) UI.input.value = typein.value; SND.sfx('key');
+}
+typein.addEventListener('keydown', e=>{
+  if(!UI.input || !UI.input.active){ e.preventDefault(); return; }
+  if(e.altKey && ALT_MAP[e.code]){ e.preventDefault(); let ch=ALT_MAP[e.code]; if(e.shiftKey) ch=ch.toUpperCase(); insertChar(ch); return; }
+  if(e.key==='Enter'){ e.preventDefault(); submitTyping(); return; }
+  if(e.key==='Escape'){ e.preventDefault(); if(UI.input.cancelable){ const r=UI.input.resolve; closeTyping(); r(CANCEL); } return; }
+  if(e.key==='Tab'){ e.preventDefault(); return; }
+});
+typein.addEventListener('input', ()=>{ if(UI.input){ UI.input.value=typein.value; SND.sfx('key'); } });
+typein.addEventListener('blur', ()=>{ if(UI.input) UI.input.focused=false; });
+typein.addEventListener('focus', ()=>{ if(UI.input) UI.input.focused=true; });
+document.querySelectorAll('[data-ch]').forEach(el=>{
+  el.addEventListener('pointerdown', e=>{ e.preventDefault(); if(!UI.input||!UI.input.active) return; insertChar(el.dataset.ch); focusTyping(); });
+});
+function focusTyping(){ try{ typein.focus({preventScroll:true}); }catch(e){ typein.focus(); } }
+function submitTyping(){ if(!UI.input) return; const v = typein.value; const r = UI.input.resolve; closeTyping(); r(v); }
+function closeTyping(){ UI.input=null; typein.value=''; typein.blur(); typein.style.display='none'; document.body.classList.remove('typing'); }
+function placeTypein(r){ // r in game px
+  typein.style.display='block';
+  typein.style.left=(r.x/SW*100)+'%'; typein.style.top=(r.y/SH*100)+'%'; typein.style.width=(r.w/SW*100)+'%'; typein.style.height=(r.h/SH*100)+'%';
+}
+function typeInput(opts={}){
+  return new Promise(res=>{
+    UI.input = {active:true, value:'', resolve:res, cancelable:!!opts.cancelable, inBattle:!!opts.inBattle, focused:false, born:GAME.frame};
+    typein.value=''; document.body.classList.add('typing');
+    for(const k in held) held[k]=false; pressed.clear();
+    placeTypein(inputRect());
+    if(!IS_TOUCH) setTimeout(focusTyping, 30); else focusTyping();
+  });
+}
+
+// ---------- frame waits ----------
+const waits = [];
+function wait(frames){ return new Promise(r=>waits.push({f:GAME.frame+frames, r})); }
+const btnWaiters = [];
+function waitA(){ return new Promise(r=>btnWaiters.push(r)); }
+
+// ---------- UI state ----------
+const UI = { box:null, input:null, menu:null, toast:null, toastT:0, icon:null };
+function toast(s){ UI.toast=s; UI.toastT=120; }
+// textbox geometry
+function boxGeom(){ const lines = GAME.mode==='battle'?4:3; const h = lines*LINE_H+9; return {x:2, y:SH-h-2, w:SW-4, h, lines}; }
+function inputRect(){ const g=boxGeom(); if(GAME.mode==='battle') return {x:g.x+4, y:g.y+g.h-17, w:g.w-8, h:15}; return {x:6, y:g.y-(UI.box&&UI.box.speaker?34:22), w:SW-12, h:19}; }
+function buildPages(pl, en, maxLines){
+  const inner = SW-4-16;
+  let lines = [];
+  if(pl) lines.push(...wrapText(pl, inner).map(t=>({t, c:'n'})));
+  if(en && (GAME.opts.hints || !pl)) lines.push(...wrapText(pl? en : en, inner).map(t=>({t, c: pl?'h':'n'})));
+  const pages=[]; for(let i=0;i<lines.length;i+=maxLines) pages.push(lines.slice(i,i+maxLines));
+  if(!pages.length) pages.push([]);
+  return pages;
+}
+// say: show a message; resolves when player advances (or immediately with opts.keep)
+function say(speaker, pl, en, opts={}){
+  return new Promise(res=>{
+    const g=boxGeom(); const maxL = opts.reserve? g.lines-1 : g.lines;
+    const pages = buildPages(pl, en, maxL);
+    UI.box = {speaker, pages, page:0, reveal:0, keep:!!opts.keep, res, auto:opts.auto||0, speed:opts.speed||null, t:0, icon:opts.icon||null, swatch:opts.swatch||null, reserve:!!opts.reserve};
+  });
+}
+const narr = (en, o)=>say(null, null, en, o);
+function pageChars(p){ return p.reduce((s,l)=>s+visibleLen(l.t),0); }
+function updateBox(){
+  const b = UI.box; if(!b) return;
+  const page = b.pages[b.page]; const total = pageChars(page);
+  const spd = b.speed || [0.5,1,2,4][GAME.opts.speed] || 1;
+  if(b.reveal < total){
+    const before = Math.floor(b.reveal);
+    b.reveal = Math.min(total, b.reveal + spd);
+    if(Math.floor(b.reveal)!==before && before%2===0) SND.sfx('blip');
+    if(anyA() || (btnp('b'))){ b.reveal = total; pressed.delete('a'); pressed.delete('b'); }
+    return;
+  }
+  b.t++;
+  if(b.keep && b.page===b.pages.length-1){ if(!b.resolved){ b.resolved=true; b.res(); } return; }
+  if(b.auto && b.t>=b.auto){ advance(); return; }
+  if(anyA() || btnp('b')){ pressed.delete('a'); pressed.delete('b'); SND.sfx('advance'); advance(); }
+  function advance(){ if(b.page < b.pages.length-1){ b.page++; b.reveal=0; b.t=0; } else { UI.box=null; b.res(); } }
+}
+function closeBox(){ UI.box=null; }
+
+// ---------- generic menu (system UI) ----------
+function menu(options, o={}){ // options: [{label, value}]
+  return new Promise(res=>{ UI.menu = {options, idx:o.idx||0, res, x:o.x, y:o.y, w:o.w, cancel:o.cancel!==false, title:o.title}; SND.sfx('menu'); });
+}
+function updateMenu(){
+  const m=UI.menu; if(!m) return;
+  if(btnp('up')){ m.idx=(m.idx+m.options.length-1)%m.options.length; SND.sfx('cursor'); }
+  if(btnp('down')){ m.idx=(m.idx+1)%m.options.length; SND.sfx('cursor'); }
+  if(btnp('a')){ pressed.delete('a'); SND.sfx('select'); UI.menu=null; m.res(m.options[m.idx].value); }
+  else if((btnp('b')||btnp('start')) && m.cancel){ pressed.delete('b'); pressed.delete('start'); SND.sfx('close'); UI.menu=null; m.res(null); }
+}
+
+// ---------- drawing helpers ----------
+function panel(x,y,w,h,style='std'){
+  const outer = style==='battle'? '#384858' : '#3c4c64';
+  const mid = style==='battle'? '#68a8c0' : '#78a8d8';
+  R(ctx,x+1,y,w-2,h,outer); R(ctx,x,y+1,w,h-2,outer);
+  R(ctx,x+1,y+1,w-2,h-2,mid);
+  R(ctx,x+3,y+2,w-6,h-4,'#f8f8f8'); R(ctx,x+2,y+3,w-4,h-6,'#f8f8f8');
+  R(ctx,x+3,y+h-4,w-6,1,'#e0e4e8');
+}
+function drawBox(){
+  const b=UI.box; if(!b) return; const g=boxGeom();
+  panel(g.x,g.y,g.w,g.h);
+  if(b.speaker){ const tw=measure(b.speaker)+10; panel(g.x+4, g.y-12, tw, 14); drawText(ctx, b.speaker, g.x+9, g.y-8, 'b'); }
+  const page=b.pages[b.page]; let left=Math.floor(b.reveal);
+  page.forEach((l,i)=>{ const n=visibleLen(l.t); drawText(ctx, l.t, g.x+8, g.y+6+i*LINE_H, l.c, {limit:Math.max(0,left)}); left-=n; });
+  const total=pageChars(page);
+  if(b.reveal>=total && !b.keep && !b.auto){ const by = g.y+g.h-9 + (Math.floor(GAME.frame/15)%2); drawText(ctx,'▼',g.x+g.w-13,by,'r'); }
+  if(b.icon){ const ix=SW/2-24, iy=8; panel(ix-6,iy-5,60,58); ctx.drawImage(b.icon, ix, iy, 48, 48); }
+  if(b.swatch){ const ix=SW/2-24, iy=8; panel(ix-6,iy-5,60,58); R(ctx,ix,iy,48,48,'#303040'); R(ctx,ix+1,iy+1,46,46,b.swatch); }
+}
+function drawInput(){
+  const inp=UI.input; if(!inp) return;
+  const r = inputRect();
+  if(GAME.mode!=='battle') panel(r.x-2,r.y-1,r.w+4,r.h+2);
+  const tx = r.x+6, ty = r.y + Math.floor((r.h-9)/2);
+  drawText(ctx,'►',tx,ty,'r');
+  const maxW = r.w-30;
+  let v = inp.value; while(measure(v)>maxW && v.length) v=v.slice(1);
+  const ex = drawText(ctx, v, tx+8, ty, 'k');
+  if(Math.floor(GAME.frame/20)%2===0) R(ctx, ex+1, ty+8, 5, 1, '#e03838');
+  if(!inp.value){
+    if(IS_TOUCH && !inp.focused) drawText(ctx,'dotknij, aby pisać', tx+12, ty, 'h', {shadow:false});
+    else if(Math.floor((GAME.frame-inp.born)/60)%2===0 && GAME.frame-inp.born>90) drawText(ctx,'pisz...', tx+12, ty, 'h', {shadow:false});
+  }
+  drawText(ctx,'↵',r.x+r.w-10,ty,'h',{shadow:false});
+}
+function drawMenu(){
+  const m=UI.menu; if(!m) return;
+  const w = m.w || Math.max(...m.options.map(o=>measure(o.label)))+26;
+  const h = m.options.length*14+10 + (m.title?14:0);
+  const x = m.x ?? SW-w-4, y = m.y ?? 4;
+  panel(x,y,w,h);
+  let oy=y+7; if(m.title){ drawText(ctx,m.title,x+8,oy,'b'); oy+=14; }
+  m.options.forEach((o,i)=>{ if(i===m.idx) drawText(ctx,'►',x+6,oy+i*14,'r'); drawText(ctx,o.label,x+15,oy+i*14,o.col||'n'); });
+}
+function drawToast(){ if(!UI.toast||UI.toastT<=0) return; UI.toastT--; const w=measure(UI.toast)+12; panel(SW-w-4,4,w,15); drawText(ctx,UI.toast,SW-w+2,8,'n'); }
+
+// ===== World: maps, rendering, movement, interactions =====
+const NPCDEF = {
+  mama:{hair:'#a0482c', shirt:'#e87898', pants:'#e87898', fem:true},
+  anatola:{hair:'#3a2418', shirt:'#8050b8', pants:'#383048', fem:true, bun:true},
+  bartek:{hair:'#f0d060', shirt:'#f0c020', pants:'#404050', glasses:true},
+  kid:{hair:'#302018', shirt:'#58b058', pants:'#406090'},
+  seller:{hair:'#202020', shirt:'#3a9a58', pants:'#304040'},
+  babcia:{hair:'#d8d8d8', shirt:'#c05070', pants:'#7a3050', fem:true, bun:true},
+  malarz:{hair:'#804020', shirt:'#f0f0f0', pants:'#4060a0', beard:true},
+  tydzien:{hair:'#b8b8b8', shirt:'#8a6040', pants:'#504030', beard:true},
+  zdzislaw:{hair:'#a0a0a0', shirt:'#d84848', pants:'#404050', hat:true, capColor:'#f0c030'},
+  guest:{hair:'#e0a030', shirt:'#58a8e0', pants:'#3a4860', fem:true},
+  guest2:{hair:'#402820', shirt:'#90c050', pants:'#304050'},
+  barista:{hair:'#5a3020', shirt:'#2a2a30', pants:'#2a2a30', fem:true},
+  ania:{hair:'#c04020', shirt:'#f0a020', pants:'#6040a0', fem:true},
+  turysta:{hair:'#302018', shirt:'#f07830', pants:'#e0d0a0', hat:true, capColor:'#e8d890', skin:'#c89070'},
+  kazik:{hair:'#303030', shirt:'#50a0a0', pants:'#3a3a50'},
+  guard:{hair:'#202020', shirt:'#303848', pants:'#202838', cap:true, capColor:'#404c60'},
+  marek:{hair:'#6a3a20', shirt:'#e85050', pants:'#303040', skin:'#e0a878'},
+  ola:{hair:'#d84820', shirt:'#40b0d8', pants:'#203050', fem:true},
+};
+function buildTownGrid(){
+  const w=34,h=28; const g=[]; for(let y=0;y<h;y++) g.push(Array(w).fill('.'));
+  const set=(x,y,c)=>{ if(x>=0&&y>=0&&x<w&&y<h) g[y][x]=c; };
+  const fill=(x,y,ww,hh,c)=>{ for(let j=0;j<hh;j++) for(let i=0;i<ww;i++) set(x+i,y+j,c); };
+  fill(0,0,w,1,'T'); fill(0,h-1,w,1,'T'); fill(0,0,1,h,'T'); fill(w-1,0,1,h,'T');
+  fill(2,22,30,5,'"');
+  fill(1,21,32,1,'T'); set(16,21,'=');
+  fill(2,7,30,1,'='); fill(2,15,30,1,'=');
+  for(const [x,y] of [[5,6],[16,6],[28,6],[4,14],[10,14],[28,14]]) set(x,y,'=');
+  fill(14,8,6,7,'#');
+  fill(16,16,1,5,'=');
+  fill(2,18,5,3,'~');
+  for(const [x,y] of [[8,23],[9,23],[24,24],[25,24],[13,25],[29,23],[4,25],[20,23]]) set(x,y,'T');
+  for(const [x,y] of [[1,1],[2,1],[1,2],[32,1],[31,1],[32,2],[1,13],[1,12],[32,12],[32,13],[1,17],[32,17],[11,1],[22,1],[23,1],[24,1],[12,6],[21,6],[25,8],[9,8]]) set(x,y,'T');
+  for(const [x,y] of [[2,6],[8,5],[9,5],[22,4],[23,4],[25,6],[31,6],[7,9],[13,10],[20,11],[8,17],[13,18],[12,20],[19,17],[21,16],[22,17],[27,16],[28,17],[30,16],[29,19],[31,20],[26,20],[21,19],[22,20],[2,9],[31,9],[20,8],[14,17],[5,16],[30,11],[24,11]]) set(x,y,',');
+  fill(2,17,5,1,'F');
+  return g.map(r=>r.join(''));
+}
+const MAPS = {
+  town:{ kind:'out', music:'town', grid:buildTownGrid(), objs:[
+      {t:'building', x:3,y:2,w:5,h:4, door:[5,5], roof:'#d05848', chimney:true, to:{map:'home',x:4,y:7}},
+      {t:'building', x:13,y:1,w:8,h:5, door:[16,5], roof:'#5868a8', wall:'#e8e8f0', label:'SIŁOWNIA', labelCol:'r', glassDoor:true, doorCol:'#506080', edgeWin:true, to:{map:'gym',x:5,y:14}},
+      {t:'building', x:26,y:2,w:6,h:4, door:[28,5], roof:'#4c9a5c', label:'SZKOŁA', edgeWin:true, to:{map:'school',x:5,y:8}},
+      {t:'building', x:2,y:10,w:5,h:4, door:[4,13], roof:'#4878c8', label:'SKLEP', glassDoor:true, awning:'#4878c8', to:{map:'shop',x:4,y:7}},
+      {t:'building', x:8,y:10,w:5,h:4, door:[10,13], roof:'#c87838', label:'KAWIARNIA', labelCol:'g', awning:'#c84848', to:{map:'cafe',x:5,y:7}},
+      {t:'building', x:26,y:10,w:5,h:4, door:[28,13], roof:'#b05090', label:'DOM BABCI', labelCol:'r', chimney:true, to:{map:'babcia',x:4,y:7}},
+      {t:'tower', x:16,y:9,w:2,h:3, talk:'tower'},
+      {t:'sign', x:13,y:8, talk:'signTown'}, {t:'sign', x:21,y:5, talk:'signGym'}, {t:'sign', x:15,y:20, talk:'signMeadow'},
+      {t:'booth', x:10,y:17,w:1,h:2, talk:'booth'}, {t:'easel', x:23,y:18, talk:'easel'},
+      {t:'bench', x:26,y:18,w:2,h:1}, {t:'lamp', x:13,y:13}, {t:'lamp', x:20,y:13},
+      {t:'water', x:2,y:18,w:5,h:3, talk:'pond', invisible:true},
+    ]},
+  home:{ kind:'in', music:'indoor', floor:'wood', grid:["WWWWWWWWWW","wwwwwwwwww","..........","..........","..........","...rrrr...","...rrrr...","....D....."],
+    exit:{map:'town',x:5,y:6}, objs:[
+      {t:'window',x:1,y:1},{t:'window',x:8,y:1},{t:'bed',x:0,y:2,w:1,h:2,talk:'bed'},{t:'tv',x:2,y:2,talk:'tv'},
+      {t:'bookshelf',x:6,y:1,w:1,h:2,talk:'homeBooks'},{t:'stove',x:8,y:2},{t:'table',x:3,y:3,w:2,h:1},{t:'plant',x:0,y:6},{t:'plant',x:9,y:6}]},
+  school:{ kind:'in', music:'indoor', floor:'wood', wallTheme:['#e8ecf4','#d4dcea','#58688a'], grid:["WWWWWWWWWWWW","wwwwwwwwwwww","............","............","............","....rrrr....","....rrrr....","............",".....D......"],
+    exit:{map:'town',x:28,y:6}, rug:['#4870c0','#f0d060'], objs:[
+      {t:'blackboard',x:4,y:0,w:5,h:2,talk:'board'},{t:'bookshelf',x:0,y:1,w:1,h:2,talk:'schoolBooks'},{t:'bookshelf',x:1,y:1,w:1,h:2,talk:'schoolBooks'},
+      {t:'window',x:9,y:1},{t:'plant',x:11,y:2},{t:'desk',x:4,y:3,w:4,h:1,counter:true},{t:'table',x:8,y:6,w:3,h:1,talk:'starterTable'},{t:'plant',x:0,y:7}]},
+  shop:{ kind:'in', music:'indoor', floor:'tile', wallTheme:['#f0f4e8','#dce4d0','#507048'], grid:["WWWWWWWWWW","wwwwwwwwww","..........","..........","..........","..........","..........","....D....."],
+    exit:{map:'town',x:4,y:14}, objs:[
+      {t:'shelf',x:4,y:2,w:5,h:1,talk:'shelf'},{t:'counter',x:2,y:2,w:1,h:3,counter:true},{t:'plant',x:9,y:6},{t:'rack',x:5,y:5,talk:'shelf'},{t:'rack',x:7,y:5,talk:'shelf'}]},
+  babcia:{ kind:'in', music:'indoor', floor:'wood', wallTheme:['#f8e0e0','#ecc8c8','#905060'], grid:["WWWWWWWWWW","wwwwwwwwww","..........","..........","..........","..rrrrrr..","..rrrrrr..","....D....."],
+    exit:{map:'town',x:28,y:14}, rug:['#e0a040','#c04040'], objs:[
+      {t:'window',x:2,y:1},{t:'window',x:6,y:1},{t:'stove',x:8,y:2,talk:'babciaStove'},{t:'pierogiTable',x:3,y:3,w:2,h:1,talk:'babciaStove'},{t:'plant',x:0,y:2},{t:'bookshelf',x:9,y:1,w:1,h:2}]},
+  cafe:{ kind:'in', music:'indoor', floor:'tile', wallTheme:['#f4e4d0','#e4ccb0','#7a5038'], grid:["WWWWWWWWWWWW","wwwwwwwwwwww","............","............","............","............","............",".....D......"],
+    exit:{map:'town',x:10,y:14}, objs:[
+      {t:'banner',x:6,y:0,w:5,h:2},{t:'counter',x:1,y:3,w:3,h:1,counter:true},{t:'coffee',x:1,y:3,deco:true},{t:'cake',x:7,y:4,w:3,h:1,talk:'cake'},
+      {t:'table',x:1,y:6,w:2,h:1},{t:'plant',x:11,y:2},{t:'plant',x:11,y:6},{t:'window',x:4,y:1}]},
+  gym:{ kind:'in', music:'gym', floor:'gym', wallTheme:['#d8dce8','#c4cadc','#404c68'], grid:["WWWWWWWWWWW","wwwwwwwwwww","...........","...........","...........","...........","...........","...........","...........","...........","...........","...........","...........","...........",".....D....."],
+    exit:{map:'town',x:16,y:6}, objs:[
+      {t:'pillar',x:0,y:10,w:4,h:1},{t:'pillar',x:7,y:10,w:4,h:1},{t:'gate',x:4,y:10,w:3,h:1,color:'#e04040',flag:'gate1',talk:'gate1'},
+      {t:'pillar',x:0,y:6,w:4,h:1},{t:'pillar',x:7,y:6,w:4,h:1},{t:'gate',x:4,y:6,w:3,h:1,color:'#8a5a30',flag:'gate2',talk:'gate2'},
+      {t:'poster',x:2,y:12,talk:'poster'},{t:'weights',x:0,y:3},{t:'weights',x:10,y:3},{t:'machine',x:0,y:8},{t:'machine',x:10,y:8},{t:'weights',x:9,y:13}]},
+};
+const SOLID_TILES = new Set(['T','~','F','W','w']);
+// ---------- NPC runtime ----------
+let NPCS = [];
+function spawnNPCs(mapId){
+  NPCS = (NPC_LIST[mapId]||[]).filter(n=>!n.cond || n.cond()).map(n=>({...n, x:n.x, y:n.y, dir:n.dir||'down', prog:0, moving:false, mx:0, my:0, anim:0, hidden:false}));
+}
+function npcAt(x,y){ return NPCS.find(n=>!n.hidden && n.x===x && n.y===y); }
+function objAt(x,y){ const m=GAME.map; return m.objs.find(o=>!o.deco && !(o.flag && GAME.flags[o.flag]) && x>=o.x && x<o.x+(o.w||1) && y>=o.y && y<o.y+(o.h||1)); }
+function solidAt(x,y){
+  const m=GAME.map; if(x<0||y<0||x>=m.w||y>=m.h) return true;
+  if(SOLID_TILES.has(m.grid[y][x])) return true;
+  const o=objAt(x,y); if(o && o.t!=='water') return true; if(o && o.t==='water') return true;
+  if(npcAt(x,y)) return true;
+  return false;
+}
+// ---------- map loading & prerender ----------
+let mapLayers = [null,null];
+function loadMap(id){
+  const m = MAPS[id]; GAME.map=m; GAME.mapId=id;
+  m.h = m.grid.length; m.w = m.grid[0].length;
+  mapLayers = [renderMap(m,0), renderMap(m,1)];
+  spawnNPCs(id);
+  if(m.music) SND.music(m.music);
+}
+function rerenderMap(){ mapLayers = [renderMap(GAME.map,0), renderMap(GAME.map,1)]; }
+function tileAt(m,x,y){ if(x<0||y<0||x>=m.w||y>=m.h) return null; return m.grid[y][x]; }
+function renderMap(m, frame){
+  const [c,x] = mkCanvas(m.w*16, m.h*16);
+  for(let ty=0;ty<m.h;ty++) for(let tx=0;tx<m.w;tx++){
+    const t = m.grid[ty][tx]; const ox=tx*16, oy=ty*16;
+    const same = (cc)=>({u:tileAt(m,tx,ty-1)===cc||tileAt(m,tx,ty-1)===null, d:tileAt(m,tx,ty+1)===cc||tileAt(m,tx,ty+1)===null, l:tileAt(m,tx-1,ty)===cc||tileAt(m,tx-1,ty)===null, r:tileAt(m,tx+1,ty)===cc||tileAt(m,tx+1,ty)===null});
+    if(m.kind==='out'){
+      if(t==='.') drawGrass(x,ox,oy,tx,ty);
+      else if(t===',') drawFlowers(x,ox,oy,tx,ty,frame);
+      else if(t==='"') drawTall(x,ox,oy,frame);
+      else if(t==='='){ const nb={}; for(const [k,dx,dy] of [['u',0,-1],['d',0,1],['l',-1,0],['r',1,0]]){ const n=tileAt(m,tx+dx,ty+dy); nb[k]= n==='='||n==='#'||n===null; } drawPath(x,ox,oy,tx,ty,nb); }
+      else if(t==='#') drawStone(x,ox,oy,tx,ty);
+      else if(t==='T') drawTree(x,ox,oy,tx,ty);
+      else if(t==='~') drawWater(x,ox,oy,tx,ty,frame,same('~'));
+      else if(t==='F') drawFence(x,ox,oy,tx,ty);
+    } else {
+      if(t==='W') drawWallTop(x,ox,oy,m.wallTheme);
+      else if(t==='w') drawWallLow(x,ox,oy,m.wallTheme);
+      else if(t==='r') { drawFloor(x,ox,oy,tx,ty,m.floor); drawRug(x,ox,oy,same('r'),m.rug); }
+      else if(t==='D') drawMat(x,ox,oy);
+      else drawFloor(x,ox,oy,tx,ty,m.floor);
+    }
+  }
+  // objects sorted by y
+  const objs = m.objs.slice().sort((a,b)=>(a.y+(a.h||1))-(b.y+(b.h||1)));
+  for(const o of objs){
+    if(o.invisible) continue; if(o.flag && GAME.flags[o.flag]) continue;
+    const ox=o.x*16, oy=o.y*16;
+    if(o.t==='building') drawBuilding(x,ox,oy,o);
+    else if(o.t==='tower') drawTower(x,ox,oy);
+    else if(o.t==='pillar'){ for(let i=0;i<o.w;i++) OBJ.pillar(x,ox+i*16,oy); }
+    else if(o.t==='gate') OBJ.gate(x,ox,oy,o.w,o.h,o);
+    else if(OBJ[o.t]) OBJ[o.t](x,ox,oy,o.w||1,o.h||1,o);
+  }
+  if(m===MAPS.school && !GAME.flags.starter){ // starter creatures on table
+    const sx=8*16, sy=6*16-14;
+    ['pierozek','kropelka','listek'].forEach((sp,i)=>{ const cs=creatureSprite(sp); x.drawImage(cs, sx+i*16-4, sy, 24, 24); });
+  } else if(m===MAPS.school){ ['pierozek','kropelka','listek'].filter(s=>s!==GAME.flags.starter).forEach((sp,i)=>x.drawImage(creatureSprite(sp), 8*16+4+i*20, 6*16-14, 24,24)); }
+  return c;
+}
+let tallFront=null;
+function getTallFront(){ if(!tallFront){ const [c,x]=mkCanvas(16,16); drawTallFront(x,0,0); tallFront=c; } return tallFront; }
+
+// ---------- camera & draw ----------
+function camera(){
+  const m=GAME.map, p=GAME.player;
+  const px = p.x*16 + p.mx, py = p.y*16 + p.my;
+  let cx = px + 8 - SW/2, cy = py + 8 - SH/2;
+  const mw=m.w*16, mh=m.h*16;
+  if(mw<=SW) cx = (mw-SW)/2; else cx = Math.max(0, Math.min(mw-SW, cx));
+  if(mh<=SH) cy = (mh-SH)/2; else cy = Math.max(0, Math.min(mh-SH, cy));
+  return [Math.round(cx), Math.round(cy)];
+}
+function drawWorld(){
+  R(ctx,0,0,SW,SH,'#101018');
+  const [cx,cy] = camera();
+  const layer = mapLayers[Math.floor(GAME.frame/40)%2];
+  ctx.drawImage(layer, -cx, -cy);
+  // sprites
+  const p = GAME.player;
+  const sprites = [];
+  for(const n of NPCS){ if(n.hidden) continue; sprites.push({x:n.x*16+n.mx, y:n.y*16+n.my, def:n.def, dir:n.dir, frame:n.moving? (Math.floor(n.anim/8)%4):0, tx:n.x, ty:n.y, npc:n}); }
+  if(!p.hidden) sprites.push({x:p.x*16+p.mx, y:p.y*16+p.my, def:p.def, dir:p.dir, frame:p.moving? (Math.floor(p.anim/8)%4):0, tx:p.x, ty:p.y, player:true});
+  sprites.sort((a,b)=>a.y-b.y);
+  for(const s of sprites){
+    const img = charSprite(s.def, s.dir, s.frame);
+    const sx = Math.round(s.x - cx), sy = Math.round(s.y - cy) - 5;
+    // shadow
+    ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(sx+4, sy+18, 8, 2);
+    ctx.drawImage(img, sx, sy);
+    // tall grass overlay on the tile where the sprite is (when fully on it)
+    const m=GAME.map; const tx=Math.round(s.x/16), ty=Math.round(s.y/16);
+    if(m.kind==='out' && tileAt(m,tx,ty)==='"' && Math.abs(s.y-ty*16)<6) ctx.drawImage(getTallFront(), Math.round(tx*16-cx), Math.round(ty*16-cy));
+  }
+  // emotes
+  for(const e of GAME.emotes){ const t=e.target; const sx=(t.x*16+(t.mx||0))-cx, sy=(t.y*16+(t.my||0))-cy-22;
+    panel(sx+2,sy-2+(e.t<6?6-e.t:0),12,13); drawText(ctx,e.ch,sx+7,sy+1,'r',{shadow:false}); e.t++; }
+  GAME.emotes = GAME.emotes.filter(e=>e.t<e.dur);
+  // night tint outdoors
+  if(GAME.map.kind==='out' && isEvening()){ ctx.fillStyle='rgba(30,40,110,0.22)'; ctx.fillRect(0,0,SW,SH); }
+}
+function emote(target, ch='!', dur=50){ GAME.emotes.push({target, ch, t:0, dur}); }
+
+// ---------- movement ----------
+const DIRV = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+let turnTimer = 0; let bumpCool = 0;
+function updatePlayer(){
+  const p=GAME.player;
+  if(p.moving){
+    const spd = (held.run||held.b) ? 2 : 1;
+    p.prog += spd; p.anim += spd;
+    const [dx,dy]=DIRV[p.dir]; p.mx = dx*p.prog; p.my = dy*p.prog;
+    if(p.prog>=16){ p.x+=dx; p.y+=dy; p.mx=p.my=0; p.prog=0; p.moving=false; onStep(); }
+    return;
+  }
+  if(GAME.busy || UI.box || UI.menu || UI.input) { p.anim=0; return; }
+  if(btnp('start')){ pressed.delete('start'); runScript(startMenu); return; }
+  if(btnp('a')){ pressed.delete('a'); interact(); return; }
+  let dir=null; for(const d of ['up','down','left','right']) if(held[d]) dir=d;
+  if(!dir){ turnTimer=0; p.anim=0; return; }
+  if(p.dir!==dir && turnTimer===0 && !held.run){ p.dir=dir; turnTimer=1; return; }
+  if(turnTimer>0 && turnTimer<5){ turnTimer++; if(p.dir!==dir){ p.dir=dir; } return; }
+  p.dir=dir; tryMove(dir);
+}
+function tryMove(dir){
+  const p=GAME.player; const [dx,dy]=DIRV[dir]; const nx=p.x+dx, ny=p.y+dy; const m=GAME.map;
+  // exit interior
+  if(m.kind==='in' && m.grid[p.y][p.x]==='D' && dir==='down'){ runScript(()=>warp(m.exit.map, m.exit.x, m.exit.y, 'down')); return; }
+  // building door
+  const o = objAt(nx,ny);
+  if(o && o.t==='building' && o.door[0]===nx && o.door[1]===ny && dir==='up'){ runScript(async()=>{ if(o.enter && !(await o.enter())) return; await warp(o.to.map,o.to.x,o.to.y,'up'); }); return; }
+  if(m.trigger){ const r = m.trigger(nx,ny,dir); if(r) return; }
+  if(solidAt(nx,ny)){ if(bumpCool<=0){ SND.sfx('bump'); bumpCool=20; } p.anim+=1; return; }
+  p.moving=true; p.prog=0; turnTimer=5;
+}
+async function warp(mapId, x, y, dir){
+  GAME.busy=true; SND.sfx('door');
+  await fadeTo(1, 10);
+  loadMap(mapId); const p=GAME.player; p.x=x; p.y=y; p.dir=dir; p.mx=p.my=0; p.moving=false;
+  await fadeTo(0, 10);
+  GAME.busy=false; saveGame(true);
+  if(GAME.map.onEnter) await GAME.map.onEnter();
+}
+async function fadeTo(v, frames){ const s=GAME.fade; for(let i=1;i<=frames;i++){ GAME.fade = s+(v-s)*i/frames; await wait(1); } }
+function onStep(){
+  const p=GAME.player; GAME.steps++;
+  const t = tileAt(GAME.map,p.x,p.y);
+  if(t==='"'){ SND.sfx('grass');
+    if(GAME.team.length && Math.random()<0.11 && !GAME.flags.repelSteps){ runScript(wildEncounter); return; } }
+  // trainer sight
+  for(const n of NPCS){ if(n.trainer && !n.hidden && n.trainer.cond() ){ if(inSight(n)){ runScript(()=>trainerSpotted(n)); return; } } }
+}
+function inSight(n){
+  const p=GAME.player; const [dx,dy]=DIRV[n.dir];
+  for(let i=1;i<=(n.sight||3);i++){ const x=n.x+dx*i, y=n.y+dy*i; if(x===p.x&&y===p.y) return i; if(solidAt(x,y)) return 0; }
+  return 0;
+}
+async function trainerSpotted(n){
+  SND.sfx('encounter'); emote(n,'!',40); await wait(40);
+  const p=GAME.player; const [dx,dy]=DIRV[n.dir];
+  while(Math.abs(n.x-p.x)+Math.abs(n.y-p.y)>1){ await npcStep(n, n.dir); }
+  p.dir = opposite(n.dir);
+  await n.talk(n);
+}
+function opposite(d){ return {up:'down',down:'up',left:'right',right:'left'}[d]; }
+function facePlayer(n){ const p=GAME.player; if(p.x<n.x) n.dir='left'; else if(p.x>n.x) n.dir='right'; else if(p.y<n.y) n.dir='up'; else n.dir='down'; }
+async function npcStep(n, dir, spd=1){
+  n.dir=dir; const [dx,dy]=DIRV[dir]; n.moving=true;
+  for(let i=0;i<16;i+=spd){ n.mx=dx*(i+spd); n.my=dy*(i+spd); n.anim+=spd; await wait(1); }
+  n.x+=dx; n.y+=dy; n.mx=n.my=0; n.moving=false;
+}
+async function npcWalk(n, dirs, spd=1){ for(const d of dirs) await npcStep(n,d,spd); }
+async function playerStep(dir){ const p=GAME.player; p.dir=dir; const [dx,dy]=DIRV[dir]; p.moving=false; p.anim=0;
+  for(let i=0;i<16;i++){ p.mx=dx*(i+1); p.my=dy*(i+1); p.anim++; await wait(1); } p.x+=dx; p.y+=dy; p.mx=p.my=0; }
+function interact(){
+  const p=GAME.player; const [dx,dy]=DIRV[p.dir]; let tx=p.x+dx, ty=p.y+dy;
+  let n = npcAt(tx,ty); let o = objAt(tx,ty);
+  if(!n && o && o.counter){ n = npcAt(tx+dx, ty+dy); }
+  if(n && n.talk){ runScript(async()=>{ if(!n.noFace) facePlayer(n); await n.talk(n); }); return; }
+  if(o && o.talk && TALK[o.talk]){ runScript(()=>TALK[o.talk](o)); return; }
+}
+// idle NPC turning
+function updateNPCs(){
+  if(GAME.busy) return;
+  for(const n of NPCS){ if(n.turns && !n.moving && Math.random()<0.006){ n.dir = n.turns[Math.floor(Math.random()*n.turns.length)]; } }
+}
+// script runner
+async function runScript(fn){
+  if(GAME.busy) return; GAME.busy=true;
+  try{ await fn(); }
+  catch(e){ if(e!==CANCEL){ console.error(e); } closeBox(); }
+  finally{ GAME.busy=false; GAME.noCancel=false; for(const k in held) held[k]=false; pressed.clear(); }
+}
+
+// ===== Story: NPCs, quests, typed conversations =====
+const THANKS = ['Dziękuję','Dziękuję bardzo','Bardzo dziękuję'];
+async function askRaw(speaker, pl, en, o={}){
+  if(!speaker && !pl) speaker = '► '+UP(GAME.name||'TY');
+  await say(speaker, pl, en, {keep:true, icon:o.icon, swatch:o.swatch});
+  const v = await typeInput({cancelable:o.cancelable!==false && !GAME.noCancel});
+  closeBox();
+  if(v===CANCEL) throw CANCEL;
+  return v;
+}
+async function askLoop(speaker, pl, en, answers, o={}){
+  const qq = {answers, strict:o.strict??false};
+  let tries=0; window.__lastAns = answers;
+  outer: while(true){
+    const v = await askRaw(speaker, pl, en, o);
+    const n = norm(v);
+    if(!n && v.includes('?')){ SND.sfx('select'); await say(speaker, `Podpowiedź: ${hintFor(o.example||answers[0])}`, 'Hint: the first letter of each word.'); continue; }
+    if(!n) continue;
+    if(o.special) for(const s of o.special){ if(s.re.test(n)){ SND.sfx('wrong'); await say(speaker, s.pl, s.en); tries++; continue outer; } }
+    const r = checkAnswer(v, qq);
+    if(o.id) record(o.id, r.res!=='wrong'); else { GAME.answered++; if(r.res!=='wrong') GAME.correct++; }
+    if(r.res==='ok'){ SND.sfx('correct'); return {...r, input:v}; }
+    if(r.res==='almost'){ SND.sfx('almost'); await say(speaker, `Prawie! Pisze się: „${r.diff}”.`, 'Almost! The red letters were off — Polish letters matter.'); return {...r, input:v}; }
+    tries++; SND.sfx('wrong');
+    if(tries===1) await say(speaker, 'Hmm... Spróbuj jeszcze raz!', 'Hmm... Try again! ' + (o.hintEn || '(Type ? for a hint.)'));
+    else await say(speaker, `Poprawna odpowiedź: „${o.example||answers[0]}”. Napisz to!`, `The answer is "${o.example||answers[0]}". Type it!`);
+  }
+}
+async function askYesNo(speaker, pl, en){
+  window.__lastAns = ['tak'];
+  while(true){
+    const v = strip(norm(await askRaw(speaker, pl, en, {cancelable:false})));
+    if(/^(tak|no tak|tak prosze|tak poprosze|oczywiscie|jasne|chetnie|tak chetnie)\b/.test(v)) { SND.sfx('select'); GAME.answered++; GAME.correct++; return true; }
+    if(/^(nie|nie dziekuje)\b/.test(v)) { SND.sfx('select'); GAME.answered++; GAME.correct++; return false; }
+    SND.sfx('wrong'); await say(speaker, 'Nie rozumiem. Tak czy nie?', "I don't understand. Yes (tak) or no (nie)?");
+  }
+}
+const sayThanks = ()=>askLoop(null, null, '(Say thank you!)', THANKS);
+async function greet(speaker, pl, en){
+  const g = greetPL(); const other = isEvening()? 'dzień dobry':'dobry wieczór';
+  return askLoop(speaker, pl, en + ' (Greet back in Polish!)', [g, g+' pani', g+' panu', g+' babciu', g+' mamo'], {special:[{re:new RegExp('^'+other+'( |$)'),
+    pl: isEvening()? 'Hmm, jest wieczór! Mówimy: „Dobry wieczór”.' : 'Hmm, jest dzień! Mówimy: „Dzień dobry”.',
+    en: isEvening()? "It's evening (after 6 pm), so we say Dobry wieczór." : "It's daytime, so we say Dzień dobry."}]});
+}
+async function giveSticker(id){
+  if(GAME.stickers.includes(id)) return;
+  GAME.stickers.push(id); SND.sfx('sticker'); GAME.flash=0.5;
+  await narr(`★ You got a STICKER! (${GAME.stickers.length}/5)`);
+  await say(null, `Masz teraz ${naklejkiAcc(GAME.stickers.length)}!`, `You now have ${GAME.stickers.length} sticker${GAME.stickers.length>1?'s':''}!`);
+  saveGame(true);
+}
+function heal(){ for(const c of GAME.team) c.hp=c.maxHp; }
+
+// ---------- NPC definitions per map ----------
+const NPC_LIST = {
+  home:[
+    {id:'mama', x:5,y:3, dir:'left', def:NPCDEF.mama, turns:['left','down'], talk:async()=>{
+      if(!GAME.flags.intro) return introScene();
+      if(GAME.badge) return say('MAMA','Masz odznakę? Brawo, kochanie!','You have a badge? Bravo, sweetheart!');
+      await say('MAMA','Pa, pa! Uważaj na siebie!','Bye-bye! Take care!'); }},
+  ],
+  school:[
+    {id:'anatola', x:6,y:2, dir:'down', def:NPCDEF.anatola, talk:anatolaTalk},
+  ],
+  shop:[ {id:'seller', x:1,y:3, dir:'right', def:NPCDEF.seller, talk:shopTalk} ],
+  babcia:[ {id:'babcia', x:5,y:3, dir:'down', def:NPCDEF.babcia, turns:['down','left','right'], talk:babciaTalk} ],
+  cafe:[
+    {id:'guest', x:6,y:4, dir:'right', def:NPCDEF.guest, talk:partyTalk},
+    {id:'zdzislaw', x:8,y:3, dir:'down', def:NPCDEF.zdzislaw, talk:async()=>{ if(GAME.flags.party) return say('PAN ZDZISŁAW','Dziękuję za wszystko!','Thank you for everything!');
+      await say('PAN ZDZISŁAW','Dziś mam urodziny!','Today is my birthday!'); }},
+    {id:'guest2', x:10,y:4, dir:'left', def:NPCDEF.guest2, turns:['left','down'], talk:async()=>{ if(GAME.flags.party) return say('GOŚĆ','Sto lat! Ha ha!','A hundred years! Ha ha!');
+      await say('GOŚĆ','Porozmawiaj z nią!','Talk to her! (the woman on the left)'); }},
+    {id:'barista', x:2,y:2, dir:'down', def:NPCDEF.barista, talk:baristaTalk},
+  ],
+  gym:[
+    {id:'marek', x:5,y:7, dir:'down', def:NPCDEF.marek, sight:2, trainer:{cond:()=>!GAME.flags.marek}, talk:marekTalk},
+    {id:'ola', x:5,y:3, dir:'down', def:NPCDEF.ola, talk:olaTalk},
+  ],
+  town:[
+    {id:'kid', x:16,y:21, dir:'up', def:NPCDEF.kid, cond:()=>!GAME.flags.starter, talk:async()=>{
+      await say('CHŁOPIEC','Stój! Wysoka trawa jest niebezpieczna!','Stop! The tall grass is dangerous!');
+      await say('CHŁOPIEC','Nie masz Słowostwora. Idź do szkoły!',"You don't have a Word-creature. Go to the school! (top right of town)"); }},
+    {id:'kid2', x:17,y:20, dir:'left', def:NPCDEF.kid, turns:['left','down','up'], cond:()=>!!GAME.flags.starter, talk:async()=>{
+      await say('CHŁOPIEC','Masz Słowostwora? Super! Powodzenia!','You have a Word-creature? Great! Good luck!');
+      await say('CHŁOPIEC','Na łące są dzikie Słowostwory.','There are wild Word-creatures in the meadow.'); }},
+    {id:'guard', x:16,y:6, dir:'down', def:NPCDEF.guard, cond:()=>!GAME.flags.gymOpen, talk:guardTalk},
+    {id:'guard2', x:17,y:6, dir:'left', def:NPCDEF.guard, cond:()=>!!GAME.flags.gymOpen, talk:()=>say('STRAŻNIK','Powodzenia na siłowni!','Good luck at the gym!')},
+    {id:'turysta', x:20,y:10, dir:'left', def:NPCDEF.turysta, turns:['left','down','right'], talk:touristTalk},
+    {id:'kazik', x:7,y:14, dir:'down', def:NPCDEF.kazik, turns:['left','right','down'], cond:()=>!GAME.flags.kazik, talk:kazikTalk},
+    {id:'malarz', x:24,y:18, dir:'left', def:NPCDEF.malarz, talk:painterTalk},
+    {id:'tydzien', x:15,y:12, dir:'down', def:NPCDEF.tydzien, turns:['down','right','left'], talk:weekTalk},
+    {id:'ania', x:11,y:18, dir:'left', def:NPCDEF.ania, talk:aniaTalk},
+    {id:'bartek2', x:19,y:12, dir:'left', def:NPCDEF.bartek, sight:4, cond:()=>GAME.stickers.length>=3 && !GAME.flags.bartek2, trainer:{cond:()=>!GAME.flags.bartek2}, talk:bartek2Talk},
+  ],
+};
+
+// ---------- Scenes ----------
+async function introScene(){
+  GAME.noCancel = true;
+  const n = NPCS.find(x=>x.id==='mama'); const p=GAME.player;
+  if(n){ facePlayer(n); }
+  await greet('MAMA', `${greetPL()}, śpiochu!` + (isEvening()? ' Już wieczór!':''), `${greetEN()}, sleepyhead!` + (isEvening()? " It's already evening!":''));
+  await say('MAMA', isEvening()? 'Kolacja jest gotowa! Smacznego!' : 'Śniadanie jest gotowe! Smacznego!', isEvening()? 'Dinner is ready! Enjoy your meal!' : 'Breakfast is ready! Enjoy your meal!');
+  const r = await askLoop(null, null, '(What do you say back? "Thank you!")', [...THANKS, 'Nawzajem', 'Dziękuję, nawzajem', 'Dziękuję mamo', 'Dziękuję, mamo']);
+  if(strip(norm(r.input)).includes('nawzajem')) await say('MAMA','Ooo, „nawzajem”! Bardzo dobrze!','Ooh, "nawzajem" (likewise)! Very good!');
+  SND.sfx('item'); await narr('*Mmm... You eat a delicious meal.*');
+  await say('MAMA','Pani Anatola czeka na ciebie w szkole.','Mrs. Anatola is waiting for you at the school.');
+  await say('MAMA','Szkoła jest na prawo. Idź!','The school is to the right (east). Go!');
+  GAME.flags.intro = true; saveGame(true);
+  await narr('Walk: arrow keys / WASD (hold Shift to run). Talk: Z or Enter. Menu: Tab.');
+}
+async function anatolaIntro(walk=true){
+  const p=GAME.player; GAME.busy=true; GAME.noCancel=true;
+  if(walk) for(const d of ['up','up','up','right','up']) await playerStep(d);
+  p.dir='up';
+  const a0 = NPCS.find(n=>n.id==='anatola'); if(a0) a0.dir='down';
+  await greet('PANI ANATOLA', `${greetPL()}! Witaj w szkole!`, `${greetEN()}! Welcome to school!`);
+  await say('PANI ANATOLA','Jestem pani Anatola.',"I'm Mrs. Anatola, your teacher.");
+  let v = await askRaw('PANI ANATOLA','Jak masz na imię?',"What's your name? (Answer: Mam na imię ...)", {cancelable:false});
+  let raw = v.trim(); const nn = strip(norm(raw));
+  let usedPhrase = false;
+  for(const pre of ['mam na imie ','nazywam sie ','jestem ','to ja ']){ if(nn.startsWith(pre)){ usedPhrase=true; raw = raw.trim().split(/\s+/).slice(pre.trim().split(' ').length).join(' '); break; } }
+  raw = raw.replace(/[.,!?]/g,'').trim().slice(0,10);
+  GAME.name = raw? cap(raw) : 'Leo';
+  if(usedPhrase) await say('PANI ANATOLA','Brawo! Ładnie powiedziane!','Bravo! Nicely said!');
+  await say('PANI ANATOLA',`${GAME.name}... Piękne imię! Miło mi!`,`${GAME.name}... A beautiful name! Nice to meet you!`);
+  await say('PANI ANATOLA','Świat jest pełen Słowostworów!','The world is full of Słowostwory — Word-creatures!');
+  await say('PANI ANATOLA','Słowostwory kochają język polski. Walczą słowami!','Word-creatures love the Polish language. They fight with words!');
+  await say('PANI ANATOLA','Mam tu trzy Słowostwory: Pierożek, Kropelka i Listek.','I have three Word-creatures here: Pierożek (little dumpling), Kropelka (little drop) and Listek (little leaf).');
+  const r = await askLoop('PANI ANATOLA','Kogo wybierasz?','Who do you choose? (Type a name: Pierożek, Kropelka or Listek)',
+    ['Pierożek','Kropelka','Listek','Wybieram Pierożka','Wybieram Kropelkę','Wybieram Listka'], {cancelable:false});
+  const s = strip(norm(r.input||r.ans)); const sp = s.includes('pieroz')?'pierozek': s.includes('kropel')?'kropelka':'listek';
+  await say('PANI ANATOLA',`${UP(SPECIES[sp].nom)}? Doskonały wybór!`,`${UP(SPECIES[sp].nom)}? An excellent choice!`);
+  GAME.team.push(makeCreature(sp,5)); GAME.caught[sp]=true; GAME.seen[sp]=true; GAME.flags.starter=sp;
+  rerenderMap(); SND.sfx('item'); SND.sfx('cry',sp);
+  await narr(`You received ${UP(SPECIES[sp].nom)}!`);
+  // rival enters
+  const a = NPCS.find(n=>n.id==='anatola');
+  const b = {id:'bartek', x:5,y:8, dir:'up', def:NPCDEF.bartek, prog:0, moving:false, mx:0,my:0, anim:0};
+  NPCS.push(b); SND.sfx('door'); await wait(10);
+  await npcWalk(b,['up','up','up'],2); await npcStep(b,'right',2); b.dir='up';
+  p.dir='down'; emote(b,'!',30); await wait(30);
+  await say('BARTEK','Hej! Jestem Bartek.',"Hey! I'm Bartek.");
+  await say('BARTEK','Mój tata kupił mi wszystko! Nawet Słowostwora!','My dad bought me everything! Even a Word-creature!');
+  await narr('(Bartek is a "bananowe dziecko" — Polish slang for a spoiled rich kid!)');
+  await say('BARTEK','Walczymy!',"Let's battle!");
+  const res = await battle({team:[makeCreature('bananek',3)], trainer:{name:'Bartek', def:NPCDEF.bartek,
+    lose:[['Co?! Nie rozumiem!',"What?! I don't understand!"]], win:[['Ha! Pieniądze to wszystko!','Ha! Money is everything!']]}, reward:30});
+  GAME.flags.bartek1 = true;
+  if(res==='lose'){ GAME.flags.starterTalkPending=true; return; }
+  await say('BARTEK','Do zobaczenia!','See you!');
+  await askLoop(null,null,'(Say "See you!" back.)',['Do zobaczenia','Do widzenia','Cześć','Na razie']);
+  await npcWalk(b,['down','down','down','down'],2); b.hidden=true; SND.sfx('door');
+  if(a) a.dir='down'; p.dir='up';
+  await anatolaQuest();
+}
+async function anatolaQuest(){
+  await say('PANI ANATOLA','Brawo! Teraz pomóż ludziom w Krokowie.','Bravo! Now help the people of Krokowo.');
+  await say('PANI ANATOLA','Za pomoc dostaniesz naklejkę.','For each person you help, you get a sticker.');
+  await say('PANI ANATOLA','Zbierz pięć naklejek. Potem idź na siłownię!','Collect five stickers. Then go to the gym!');
+  await say('PANI ANATOLA','Proszę, pięć pączków!','Here, five pączki (Polish doughnuts)! In battle, type "pączek" to eat one and heal.');
+  GAME.items.paczek += 5; SND.sfx('item');
+  await sayThanks();
+  await say('PANI ANATOLA','Nie ma za co! Powodzenia!',"You're welcome! Good luck!");
+  await narr('Tip: wild Word-creatures hide in the tall grass south of town. Babcia (pink roof) heals your team for free.');
+  GAME.flags.quest=true; saveGame(true);
+}
+async function anatolaTalk(){
+  if(!GAME.flags.starter) return anatolaIntro(false);
+  if(GAME.flags.starterTalkPending){ GAME.flags.starterTalkPending=false; return anatolaQuest(); }
+  const n = GAME.stickers.length;
+  if(GAME.badge) await say('PANI ANATOLA','Masz Odznakę Tygodnia! Jestem dumna!','You have the Badge of the Week! I am proud!');
+  else if(n===0) await say('PANI ANATOLA','Nie masz jeszcze naklejek. Pomóż ludziom w Krokowie!',"You don't have any stickers yet. Help the people of Krokowo!");
+  else if(n<5) await say('PANI ANATOLA',`Masz ${naklejkiAcc(n)}. Potrzebujesz pięciu!`,`You have ${n} sticker${n>1?'s':''}. You need five!`);
+  else await say('PANI ANATOLA','Masz pięć naklejek! Idź na siłownię!','You have five stickers! Go to the gym (north of town)!');
+  const yes = await askYesNo('PANI ANATOLA','Chcesz zrobić pracę domową?','Do you want to do homework? (tak / nie)');
+  if(!yes) return say('PANI ANATOLA','Dobrze. Do zobaczenia!','Okay. See you!');
+  await say('PANI ANATOLA','Przetłumacz pięć zdań!','Translate five sentences into Polish!');
+  const pool = SENTENCES.slice(0,11).map((s,i)=>i).sort(()=>Math.random()-0.5).slice(0,5);
+  let firstTry=0;
+  for(const i of pool){ const [en,a]=SENTENCES[i]; const before=GAME.correct;
+    const r = await askLoop('PANI ANATOLA', 'Przetłumacz:', `"${en}"`, a, {id:'zd'+i}); if(r.res==='ok') firstTry++; }
+  SND.sfx('item'); GAME.coins += 30;
+  await say('PANI ANATOLA','Brawo! Proszę, 30 zł.','Bravo! Here are 30 zł.');
+  await sayThanks();
+}
+async function guardTalk(n){
+  await say('STRAŻNIK','Stój! To jest siłownia.','Stop! This is the gym.');
+  const c = GAME.stickers.length;
+  if(c<5){
+    if(c===0) await say('STRAŻNIK','Nie masz naklejek!',"You don't have any stickers!");
+    else await say('STRAŻNIK',`Masz tylko ${naklejkiAcc(c)}.`,`You only have ${c}.`);
+    return say('STRAŻNIK','Potrzebujesz pięciu naklejek.','You need five stickers. Help the people of Krokowo!');
+  }
+  await say('STRAŻNIK',`Masz ${naklejkiAcc(5)}. Dobrze!`,'You have five stickers. Good!');
+  const ans = []; for(const d of DAYS_W){ ans.push(d, `${d} idę na siłownię`, `idę na siłownię ${d}`, `${d} chodzę na siłownię`, `chodzę na siłownię ${d}`); }
+  await askLoop('STRAŻNIK','Ostatnie pytanie: kiedy idziesz na siłownię?','Last question: when do you go to the gym? (Answer "on [day]", e.g. on Tuesday)', ans, {strict:true, example:'We wtorek idę na siłownię',
+    special:[{re:/^w wtorek/, pl:'Nie „w wtorek”! Mówimy: „we wtorek”.','en':'Not "w wtorek" — before wtorek we say "we": we wtorek.'},
+             {re:/^w (sroda|środa|sobota|niedziela)\b/, pl:'Po słowie „w” zmienia się końcówka: w środę, w sobotę, w niedzielę.', en:'After "w" the ending changes: w środę, w sobotę, w niedzielę.'},
+             {re:/^(on |monday|tuesday|wednesday|thursday|friday|saturday|sunday)/, pl:'Po polsku, proszę!','en':'In Polish, please!'}]});
+  await say('STRAŻNIK','Dobrze! Wchodź!','Good! Come in!');
+  await npcStep(n,'right'); n.dir='left'; GAME.flags.gymOpen=true; n.talk=()=>say('STRAŻNIK','Powodzenia na siłowni!','Good luck at the gym!');
+}
+async function touristTalk(){
+  if(GAME.stickers.includes('turysta')) return say('TURYSTA','Mówię trochę po polsku! Ha ha!','I speak a little Polish! Ha ha!');
+  await greet('TURYSTA', `${greetPL()}!`, `${greetEN()}!`);
+  await narr('(He looks lost and keeps checking a map. Maybe he speaks English?)');
+  await askLoop(null, null, '(Ask him: "Do you speak English?")', ['Czy mówisz po angielsku','Mówisz po angielsku','Czy mówi pan po angielsku','Mówi pan po angielsku']);
+  await say('TURYSTA','Nie, nie mówię po angielsku. Jestem z Brazylii!',"No, I don't speak English. I'm from Brazil!");
+  await askLoop('TURYSTA','A ty? Mówisz po polsku?','And you? Do you speak Polish? (Say you speak a little Polish!)',
+    ['Mówię trochę po polsku','Tak, mówię trochę po polsku','Tak, trochę','Trochę'], {example:'Mówię trochę po polsku'});
+  await say('TURYSTA','Super! Ja też mówię trochę po polsku!','Great! I speak a little Polish too!');
+  await say('TURYSTA','Proszę, to dla ciebie. Naklejka z Brazylii!','Here, this is for you. A sticker from Brazil!');
+  await giveSticker('turysta');
+  await sayThanks();
+  await say('TURYSTA','Do zobaczenia!','See you!');
+  await askLoop(null,null,'(Say "See you!" back.)',['Do zobaczenia','Do widzenia']);
+}
+async function kazikTalk(n){
+  await say('PAN KAZIK','Eee... eee... Przepraszam!','Uhh... uhh... Excuse me!');
+  await narr('(He is hopping from foot to foot! He forgot how to ask "Where is the bathroom?" — say it for him!)');
+  await askLoop(null, null, '(Type "Where is the bathroom?" in Polish)', ['Gdzie jest łazienka','Gdzie jest toaleta']);
+  emote(n,'!',30);
+  await say('PAN KAZIK','TAK! Gdzie jest łazienka?!','YES! Where is the bathroom?!');
+  await narr('(Someone points at the café.)');
+  await say('PAN KAZIK','Dziękuję! Proszę, 20 zł!','Thank you! Here, 20 zł!');
+  GAME.coins+=20; SND.sfx('coin');
+  await sayThanks();
+  GAME.flags.kazik=true;
+  await npcWalk(n,['right','right','right'],4); await npcStep(n,'up',4); n.hidden=true; SND.sfx('door');
+}
+async function painterTalk(){
+  if(GAME.stickers.includes('malarz')) return say('MALARZ','Mój obraz jest piękny, prawda?',"My painting is beautiful, isn't it?");
+  await greet('MALARZ', `${greetPL()}!`, `${greetEN()}!`);
+  await say('MALARZ','Jestem malarzem, ale... nie widzę kolorów!',"I'm a painter, but... I can't see colors!");
+  await say('MALARZ','Pomóż mi, proszę!','Help me, please! Tell me the color of each thing.');
+  const items = [['banan','żółty','banana','banan'],['pomidor','czerwony','tomato','pomidor'],['ogórek','zielony','cucumber','ogorek'],['słoń','szary','elephant','slon']];
+  for(const [o,c,en,ic] of items){
+    await askLoop('MALARZ', `Jaki kolor ma ${o}?`, `What color is ${/^[aeiou]/.test(en)?'an':'a'} ${en}?`, [c, `${cap(o)} jest ${c}`, `jest ${c}`, `on jest ${c}`, `to ${c}`], {strict:true, icon:iconSprite(ic,false), id:'kob'+OBJ_COLORS.findIndex(x=>x[0]===o)});
+    await say('MALARZ', `Tak! ${cap(o)} jest ${c}.`, `Yes! The ${en} is ${COLORS.find(x=>x.pl===c).en}.`, {icon:iconSprite(ic,true)});
+  }
+  await say('MALARZ','Mój obraz jest gotowy! Proszę, naklejka dla ciebie!','My painting is ready! Here, a sticker for you!');
+  await giveSticker('malarz'); await sayThanks();
+}
+async function weekTalk(){
+  if(GAME.stickers.includes('tydzien')){ const t=DAYS[(dayIdx()+1)%7]; return say('PAN TYDZIEŃ',`Jutro jest ${t}. Do zobaczenia!`,`Tomorrow is ${DAYS_EN[(dayIdx()+1)%7]}. See you!`); }
+  await greet('PAN TYDZIEŃ', `${greetPL()}!`, `${greetEN()}!`);
+  await say('PAN TYDZIEŃ','Jestem Pan Tydzień. Znam wszystkie dni!',"I'm Mr. Week. I know all the days!");
+  await say('PAN TYDZIEŃ','Odpowiedz na moje pytania!','Answer my questions!');
+  const d = DAYS[dayIdx()];
+  await askLoop('PAN TYDZIEŃ','Jaki jest dziś dzień?','What day is it today? (Real life! "Dziś jest ...")', [`Dziś jest ${d}`,`Dzisiaj jest ${d}`, d], {strict:true, id:'dtoday'});
+  await say('PAN TYDZIEŃ',`Tak! Dziś jest ${d}.`,`Yes! Today is ${DAYS_EN[dayIdx()]}.`);
+  const i = Math.floor(Math.random()*7);
+  await askLoop('PAN TYDZIEŃ',`Jaki dzień jest po ${DAYS_LOC[i]}?`,`What day comes after ${DAYS_EN[i]}?`, [DAYS[(i+1)%7], `Po ${DAYS_LOC[i]} jest ${DAYS[(i+1)%7]}`, `to ${DAYS[(i+1)%7]}`], {strict:true, id:'dpo'+i});
+  await askLoop('PAN TYDZIEŃ','Które dni to weekend?','Which days are the weekend?', ['Weekend to sobota i niedziela','Sobota i niedziela','Weekend to niedziela i sobota','Niedziela i sobota','To sobota i niedziela'], {strict:true, id:'dweek'});
+  const r = await askLoop('PAN TYDZIEŃ','Jaki jest twój ulubiony dzień tygodnia?',"What's your favorite day of the week? (Mój ulubiony dzień to ...)", dayAnswers(), {strict:true, example:'Mój ulubiony dzień to sobota'});
+  const s = norm(r.ans);
+  if(s.includes('jutro')) await say('PAN TYDZIEŃ','Ha ha! Jutro? Dobra odpowiedź!','Ha ha! Tomorrow? Good answer!');
+  else if(s.includes('weekend')) await say('PAN TYDZIEŃ','Weekend? Ja też lubię weekend!','The weekend? I like the weekend too!');
+  else { const k = DAYS.findIndex(x=>s.endsWith(x)); if(k>=0) await say('PAN TYDZIEŃ',`Ja też lubię ${DAYS_ACC[k]}!`,`I like ${DAYS_EN[k]} too!`); }
+  await say('PAN TYDZIEŃ','Brawo! Proszę, naklejka!','Bravo! Here, a sticker!');
+  await giveSticker('tydzien'); await sayThanks();
+}
+async function aniaTalk(){
+  if(GAME.stickers.includes('ania')) return say('ANIA','Dziękuję jeszcze raz!','Thanks again!');
+  await say('ANIA','Ojej! Moje okulary!','Oh no! My glasses!');
+  await say('ANIA','Nie widzę numeru. Przeczytaj, proszę!',"I can't see the number. Read it to me, please! Say each digit in Polish.");
+  const chunks = [[6,0,2],[5,1,7],[3,4,9]];
+  for(const [k,ch] of chunks.entries()){
+    await askLoop('ANIA', `Przeczytaj, proszę: ${ch.join(' ')}`, k===0? '(Read the digits in Polish, e.g. "jeden dwa trzy")' : '(Read the digits in Polish)', [ch.map(d=>NUMS[d]).join(' ')], {strict:true});
+  }
+  SND.sfx('ring'); await wait(70);
+  await say('ANIA','Halo? Mamo? To ja, Ania!',"Hello? Mom? It's me, Ania!");
+  await askLoop('ANIA','Dziękuję bardzo!',"Thank you very much! (What do you say back? \"You're welcome!\")", ['Nie ma za co','Proszę','Proszę bardzo'], {example:'Nie ma za co'});
+  await say('ANIA','Proszę, naklejka!','Here, a sticker!');
+  await giveSticker('ania'); await sayThanks();
+}
+async function partyTalk(){
+  if(GAME.flags.party) return say('GOŚĆ','Co za impreza!','What a party!');
+  await greet('GOŚĆ', `${greetPL()}!`, `${greetEN()}!`);
+  await say('GOŚĆ','Pan Zdzisław ma dziś urodziny!','Mr. Zdzisław has his birthday today!');
+  await askLoop('GOŚĆ','Co śpiewamy?','What do we sing? (The Polish birthday song: "A hundred years!")', ['Sto lat'], {id:'zw31'});
+  SND.sfx('party'); GAME.flash=0.4;
+  await say('WSZYSCY','Sto lat! Sto lat!','(Everyone sings!)');
+  await say('PAN ZDZISŁAW','Dziękuję! Na zdrowie!','Thank you! Cheers! (Raise your glass and say it back!)');
+  await askLoop(null,null,'(Say "Cheers!")',['Na zdrowie'], {id:'zw19'});
+  await say('PAN ZDZISŁAW','Proszę, tort dla ciebie.','Here, cake for you.');
+  await say('GOŚĆ','Smacznego!','Enjoy your meal! (What do you say?)');
+  await sayThanks();
+  await say('PAN ZDZISŁAW','I naklejka dla ciebie!','And a sticker for you!');
+  await giveSticker('party'); await sayThanks();
+  await say('PAN ZDZISŁAW','Nie ma za co!',"You're welcome!");
+  GAME.flags.party=true;
+}
+async function baristaTalk(){
+  await greet('BARISTKA', `${greetPL()}!`, `${greetEN()}!`);
+  const opts=[]; for(const d of ['kawa','herbata','kawę','herbatę']) opts.push(d, `${d} proszę`, `poproszę ${d}`);
+  for(const d of ['kawę','herbatę']) opts.push(`chciałbym ${d}`,`chciałabym ${d}`);
+  const r = await askLoop('BARISTKA','Kawa czy herbata?','Coffee (kawa) or tea (herbata)?', opts, {example:'Poproszę kawę'});
+  await say('BARISTKA','Proszę bardzo!','Here you go!');
+  await sayThanks();
+  for(const c of GAME.team) c.hp=Math.min(c.maxHp,c.hp+15); SND.sfx('heal');
+  await say('BARISTKA','Twoja drużyna ma więcej energii!','Your team has more energy! (+15 HP)');
+}
+async function shopTalk(){
+  await greet('SPRZEDAWCA', `${greetPL()}!`, `${greetEN()}!`);
+  let prompt = ['Co podać?','What can I get you? (Type an item, ask "Ile to kosztuje?", or say "Do widzenia".)'];
+  while(true){
+    const v = await askRaw('SPRZEDAWCA', prompt[0], prompt[1]);
+    const s = strip(norm(v));
+    if(!s) continue;
+    if(/ile (to )?kosztuj/.test(s)){ await say('SPRZEDAWCA','Pączek kosztuje 10 zł. Pierogi kosztują 25 zł.','A pączek costs 10 zł. Pierogi cost 25 zł.');
+      await say('SPRZEDAWCA',`Masz ${GAME.coins} zł.`,`You have ${GAME.coins} zł.`); prompt=['Co podać?','What can I get you? (e.g. "Chciałbym pączka", "Poproszę pierogi")']; continue; }
+    let item=null, price=0;
+    if(/pacz/.test(s)){ item='paczek'; price=10; } else if(/pierog/.test(s)){ item='pierogi'; price=25; }
+    if(item){
+      if(GAME.coins<price){ SND.sfx('wrong'); await say('SPRZEDAWCA','Masz za mało pieniędzy!',"You don't have enough money!"); prompt=['Coś jeszcze?','Anything else? (or "nie")']; continue; }
+      GAME.coins-=price; GAME.items[item]++; SND.sfx('coin');
+      await say('SPRZEDAWCA','Proszę bardzo!', item==='paczek'?'Here you go! (+1 pączek — heals 25 HP)':'Here you go! (+1 pierogi — fully heals)');
+      await sayThanks();
+      prompt=['Coś jeszcze?','Anything else? (Type an item, or "nie" / "Do widzenia")']; continue;
+    }
+    if(/^(nie|nic|to wszystko|do widzenia|dziekuje to wszystko|nie dziekuje|dziekuje)\b/.test(s)){
+      await say('SPRZEDAWCA','Do widzenia! Zapraszam ponownie!','Goodbye! Come again!');
+      if(!/do widzenia/.test(s)) await askLoop(null,null,'(Say goodbye!)',['Do widzenia']);
+      return;
+    }
+    if(/^(chcialbym|chcialabym|poprosze)$/.test(s)){ await say('SPRZEDAWCA','Tak? Co podać?','Yes? What can I get you? (Add an item: "Chciałbym pączka")'); continue; }
+    SND.sfx('wrong'); await say('SPRZEDAWCA','Nie rozumiem. Proszę powtórzyć.',"I don't understand. Please repeat. (Try: \"Chciałbym pączka\" or \"Ile to kosztuje?\")");
+  }
+}
+async function babciaTalk(){
+  if(!GAME.flags.babciaMet){
+    SND.sfx('chatter');
+    await say('BABCIA',`${greetPL()}, kochanie! Masz ochotę na pierogi? Z serem, z mięsem, z kapustą, z jagodami...`, null, {speed:14, auto:28});
+    await narr("Whoa, she talks super fast! Tell her you don't understand, or ask her to repeat.");
+    await askLoop(null,null,'(Type "I don\'t understand" or "Please repeat")', ['Nie rozumiem','Proszę powtórzyć','Nie rozumiem, proszę powtórzyć','Czy może pani powtórzyć','Proszę mówić wolniej','Czy możesz powtórzyć','Proszę powtórzyć wolniej']);
+    await say('BABCIA','Dobrze, dobrze. Powoli...','Okay, okay. Slowly...');
+    GAME.flags.babciaMet=true;
+  } else await say('BABCIA',`${greetPL()}, kochanie!`,`${greetEN()}, sweetheart!`);
+  const yes = await askYesNo('BABCIA','Masz ochotę na pierogi?','Do you fancy some pierogi? (tak / nie)');
+  if(!yes){ await say('BABCIA','Szkoda! Do widzenia!','Too bad! Goodbye!'); return askLoop(null,null,'(Say goodbye!)',['Do widzenia']); }
+  await say('BABCIA','Proszę bardzo! Smacznego!','Here you go! Enjoy your meal!');
+  await askLoop(null,null,'(Say thank you!)',[...THANKS,'Dziękuję babciu','Dziękuję, babciu']);
+  heal(); SND.sfx('heal'); GAME.flash=0.3;
+  await say('BABCIA','Twoja drużyna jest zdrowa!','Your team is fully healed!');
+}
+async function bartek2Talk(n){
+  if(GAME.flags.bartek2) return;
+  await say('BARTEK','Znowu ty?','You again?');
+  await say('BARTEK','Mój tata kupił mi nowego Słowostwora!','My dad bought me a new Word-creature!');
+  const res = await battle({team:[makeCreature('slowko',6), makeCreature('bananek',7)], trainer:{name:'Bartek', def:NPCDEF.bartek,
+    lose:[['Nie rozumiem! Jak to możliwe?!',"I don't understand! How is that possible?!"]], win:[['Ha! Mój tata jest bogaty!','Ha! My dad is rich!']]}, reward:70});
+  if(res!=='win') return;
+  GAME.flags.bartek2=true;
+  await say('BARTEK','Do widzenia!','Goodbye!');
+  await npcWalk(n,['right','right','down','down'],2); n.hidden=true;
+}
+async function marekTalk(n){
+  if(GAME.flags.marek) return say('MAREK','Muszę więcej ćwiczyć!','I need to exercise more!');
+  await say('MAREK','Hej! Chodzę na siłownię codziennie!','Hey! I go to the gym every day!');
+  await say('MAREK','Walczymy!',"Let's battle!");
+  const res = await battle({team:[makeCreature('dzionek',6), makeCreature('cyferka',7)], trainer:{name:'Marek', def:NPCDEF.marek,
+    lose:[['Ojej! Muszę więcej ćwiczyć!','Oh no! I need to exercise more!']], win:[['Ha! Ćwiczę codziennie!','Ha! I train every day!']]}});
+  if(res==='win') GAME.flags.marek=true;
+}
+async function olaTalk(){
+  if(!GAME.badge){
+    await say('TRENERKA OLA','Witaj na siłowni! Jestem Ola.',"Welcome to the gym! I'm Ola, the gym leader.");
+    await say('TRENERKA OLA','Tutaj ćwiczymy język polski codziennie.','Here we exercise the Polish language every day.');
+    await say('TRENERKA OLA','Pokaż, co umiesz!','Show me what you can do! (My dragon uses full sentences!)');
+    const res = await battle({boss:true, team:[makeCreature('kolorek',8), makeCreature('slowko',8), makeCreature('smok',10)], trainer:{name:'Trenerka Ola', def:NPCDEF.ola,
+      lose:[['Brawo! Naprawdę dobrze mówisz po polsku!','Bravo! You really speak Polish well!']], win:[['Spróbuj jeszcze raz!','Try again!']]}, reward:100});
+    if(res!=='win') return;
+    await say('TRENERKA OLA','Proszę: Odznaka Tygodnia!','Here: the Badge of the Week!');
+    GAME.badge=true; SND.sfx('badge'); GAME.flash=0.6; await wait(60);
+    await narr('★ You received the BADGE OF THE WEEK! ★');
+    await sayThanks();
+    await say('TRENERKA OLA','Nie ma za co!',"You're welcome!");
+    saveGame(true);
+    await credits();
+    return;
+  }
+  const yes = await askYesNo('TRENERKA OLA','Jeszcze raz?','Once more? (a rematch: tak / nie)');
+  if(!yes) return say('TRENERKA OLA','Do zobaczenia!','See you!');
+  const k = (GAME.flags.olaRematch||0)+1; const top = Math.max(...GAME.team.map(c=>c.level));
+  const L = Math.min(40, Math.max(11, top) + 1);
+  const res = await battle({boss:true, team:[makeCreature('dzionek',L-2), makeCreature('kolorek',L-1), makeCreature('smok',L+1)], trainer:{name:'Trenerka Ola', def:NPCDEF.ola,
+    lose:[['Brawo! Jeszcze raz jutro?','Bravo! Again tomorrow?']], win:[['Ha! Ćwicz więcej!','Ha! Practice more!']]}, reward:60+k*10});
+  if(res==='win') GAME.flags.olaRematch=k;
+}
+async function wildEncounter(){
+  const pool = [['kolorek',30],['dzionek',25],['cyferka',25],['slowko',20]];
+  let r=Math.random()*100, sp='kolorek'; for(const [s,w] of pool){ if(r<w){ sp=s; break; } r-=w; }
+  const lvl = 2 + Math.floor(Math.random()*3) + Math.floor(GAME.stickers.length*0.8) + (GAME.badge?4:0);
+  await battle({team:[makeCreature(sp,lvl)]});
+}
+// ---------- object talk ----------
+const TALK = {
+  bed: async()=>{
+    if(!GAME.flags.intro) return say('MAMA','Wstawaj, śpiochu!','Get up, sleepyhead!');
+    const yes = await askYesNo(null,'Chcesz spać?','Do you want to sleep? (tak / nie) — sleeping heals your team and saves.');
+    if(!yes) return;
+    await askLoop('MAMA','Dobranoc, kochanie!','Good night, sweetheart! (Say good night back.)',['Dobranoc','Dobranoc mamo','Dobranoc, mamo']);
+    SND.sfx('sleep'); await fadeTo(1,30); heal(); await wait(50); await fadeTo(0,30);
+    saveGame(); SND.sfx('save'); await narr('Your team is rested. Game saved!');
+  },
+  tv: ()=>say(null,'W telewizji: „Prognoza pogody. Jutro będzie słonecznie!”','On TV: "Weather forecast. Tomorrow will be sunny!"'),
+  homeBooks: ()=>say(null,'„Polski krok po kroku”. Dobra książka!','"Polski krok po kroku" — a good book!'),
+  board: ()=>say(null,'Na tablicy: poniedziałek, wtorek, środa, czwartek, piątek, sobota, niedziela.','On the board: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.'),
+  schoolBooks: ()=>say(null,'Książki po polsku. Wszystko po polsku!','Books in Polish. Everything in Polish!'),
+  starterTable: ()=> GAME.flags.starter? say(null,'Dwa Słowostwory śpią na stole.','Two Word-creatures are sleeping on the table.') : say(null,'Trzy Słowostwory śpią na stole.','Three Word-creatures are sleeping on the table.'),
+  shelf: ()=>say(null,'Pączki, pierogi, ogórki, banany... Wszystko!','Doughnuts, pierogi, cucumbers, bananas... Everything!'),
+  babciaStove: ()=>say(null,'Pachnie pierogami!','It smells of pierogi!'),
+  cake: ()=>say(null,'Tort urodzinowy. Mniam!','A birthday cake. Yum!'),
+  tower: ()=>say(null,`Zegar tyka. Dziś jest ${DAYS[dayIdx()]}.`,`The clock ticks. Today is ${DAYS_EN[dayIdx()]}.`),
+  signTown: ()=>say(null,'KROKOWO. Miasteczko, gdzie każdy krok się liczy.','KROKOWO. The little town where every step counts.'),
+  signGym: ()=>say(null,'SIŁOWNIA KROKOWO. Trenerka: OLA. „Ćwiczymy język codziennie!”','KROKOWO GYM. Leader: OLA. "We exercise language every day!"'),
+  signMeadow: ()=>say(null,'ŁĄKA. Uwaga: dzikie Słowostwory!','MEADOW. Warning: wild Word-creatures!'),
+  booth: ()=>say(null,'Budka telefoniczna. Halo?','A phone booth. Hello?'),
+  easel: ()=> GAME.stickers.includes('malarz')? say(null,'Piękny obraz: banan, pomidor, ogórek i słoń.','A beautiful painting: a banana, a tomato, a cucumber and an elephant.') : say(null,'Obraz jest szary...','The painting is grey...'),
+  pond: ()=>say(null,'Woda jest niebieska.','The water is blue.'),
+  poster: async()=>{ await say(null,'DNI TYGODNIA I KOLORY:','DAYS OF THE WEEK AND COLORS (from your lesson!)');
+    await say(null,'poniedziałek – {r}żółty{n}, wtorek – {g}zielony{n}, środa – {r}czerwony{n}, czwartek – {b}niebieski{n},', null);
+    await say(null,'piątek – brązowy, sobota – czarny, niedziela – biały.', null); },
+  gate1: async()=>{
+    await say('BRAMA','Jestem czerwona!','I am red!');
+    await askLoop('BRAMA','Jaki to dzień?','Which day is red? (Check the poster by the entrance!)',['środa','to środa','środa jest czerwona'],{strict:true});
+    SND.sfx('door'); await say('BRAMA','Tak! Otwieram się!','Yes! I am opening!'); GAME.flags.gate1=true; rerenderMap(); },
+  gate2: async()=>{
+    if(!GAME.flags.marek) return say('BRAMA','Najpierw pokonaj Marka!','First, defeat Marek!');
+    await say('BRAMA','Jestem brązowa!','I am brown!');
+    await askLoop('BRAMA','Jaki to dzień?','Which day is brown? (Check the poster!)',['piątek','to piątek','piątek jest brązowy'],{strict:true});
+    SND.sfx('door'); await say('BRAMA','Tak! Otwieram się!','Yes! I am opening!'); GAME.flags.gate2=true; rerenderMap(); },
+};
+MAPS.school.onEnter = async()=>{ if(!GAME.flags.starter) await anatolaIntro(); };
+MAPS.home.onEnter = async()=>{};
+
+// ===== Battle system: typing Polish = attacking =====
+function hpFor(sp, lv){ return 16 + lv*4 + (sp==='smok'?12:0) + (sp==='bananek'?2:0); }
+function atkFor(lv){ return 8 + lv*2; }
+function edmgFor(lv){ return Math.round(5 + lv*1.7); }
+function xpNeed(lv){ return lv*20; }
+function makeCreature(sp, lv){ const c={sp, level:lv, xp:0}; c.maxHp=hpFor(sp,lv); c.hp=c.maxHp; return c; }
+function cname(c){ return UP(SPECIES[c.sp].nom); }
+function cvoc(c){ return UP(SPECIES[c.sp].voc); }
+const BT = {};
+function resetBT(){ Object.assign(BT,{enemy:null, me:null, eX:0, mX:0, eY:0, mY:0, eHide:false, mHide:false, eFlash:0, mFlash:0, eShake:0, mShake:0,
+  trainer:null, tX:200, showTrainer:false, asking:null, combo:0, fx:[], eHpShown:0, mHpShown:0, bg:0, wild:false, flame:0}); }
+resetBT();
+function lead(){ return GAME.team.find(c=>c.hp>0); }
+function pickQuestion(deckName){
+  const deck = deckFor(deckName);
+  BT.recent = BT.recent||[];
+  let best=null, bestW=-1;
+  for(let tries=0; tries<12; tries++){
+    const qq = deck[Math.floor(Math.random()*deck.length)];
+    if(BT.recent.includes(qq.id) && tries<10) continue;
+    const st = GAME.stats[qq.id]||{c:0,w:0};
+    const w = (1 + st.w*1.5) / (1 + st.c*0.35) + Math.random()*0.8;
+    if(w>bestW){ bestW=w; best=qq; }
+  }
+  BT.recent.push(best.id); if(BT.recent.length>6) BT.recent.shift();
+  return materialize(best);
+}
+function record(qid, ok){ const s = GAME.stats[qid] || (GAME.stats[qid]={c:0,w:0}); if(ok) s.c++; else s.w++; GAME.answered++; if(ok) GAME.correct++; }
+async function animHP(who){ // smooth hp bar
+  for(let i=0;i<40;i++){ const c = who==='e'?BT.enemy:BT.me; const key = who==='e'?'eHpShown':'mHpShown';
+    const d = c.hp - BT[key]; if(Math.abs(d)<0.5){ BT[key]=c.hp; break; } BT[key] += Math.sign(d)*Math.max(0.5, Math.abs(d)/8); await wait(1); }
+}
+async function bsay(pl, en, o={}){ await say(null, pl, en, o); }
+async function battleTransition(){
+  SND.music(null);
+  SND.sfx('encounter');
+  for(let i=0;i<3;i++){ GAME.flash=1; await wait(4); GAME.flash=0; await wait(4); }
+  for(let i=0;i<=24;i++){ GAME.wipe=i/24; await wait(1); }
+}
+// main battle routine. o: {team:[creatures], trainer:{name,def,intro:[[pl,en]],win:[[pl,en]],lose:[[pl,en]]}, boss, reward}
+async function battle(o){
+  if(!lead()) return 'lose';
+  await battleTransition();
+  resetBT();
+  GAME.prevMode = 'world'; GAME.mode='battle'; GAME.wipe=0;
+  BT.wild = !o.trainer; BT.trainer = o.trainer||null; BT.bg = o.boss?1:0;
+  SND.music(o.boss?'boss':'battle');
+  const foes = o.team; let fi = 0;
+  BT.enemy = foes[0]; BT.me = lead(); BT.eHpShown=BT.enemy.hp; BT.mHpShown=BT.me.hp;
+  GAME.seen[BT.enemy.sp]=true;
+  BT.eX=-150; BT.mX=150; BT.eHide = !!o.trainer; BT.showTrainer=!!o.trainer; BT.tX = o.trainer? -150:0;
+  for(let i=0;i<=30;i++){ const k=1-Math.pow(1-i/30,2); if(o.trainer) BT.tX=-150+150*k; else BT.eX=-150+150*k; BT.mX=150-150*k; await wait(1); }
+  BT.mHide=true; BT.mX=0;
+  if(o.trainer){
+    await bsay(`${UP(o.trainer.name)} chce walczyć!`, `${UP(o.trainer.name)} wants to battle!`);
+    for(const [pl,en] of (o.trainer.intro||[])) await say(UP(o.trainer.name), pl, en);
+    for(let i=0;i<=20;i++){ BT.tX = i*8; await wait(1); } BT.showTrainer=false; BT.eX=0;
+    await sendOut('e', `${UP(o.trainer.name)}: Naprzód, ${cvoc(BT.enemy)}!`, `${UP(o.trainer.name)}: Go, ${cname(BT.enemy)}!`);
+  } else {
+    BT.eHide=false; SND.sfx('cry', BT.enemy.sp);
+    const g = SPECIES[BT.enemy.sp].g;
+    await bsay(`${G.appear[g]} ${cname(BT.enemy)}!`, `A wild ${cname(BT.enemy)} appeared!`);
+  }
+  await sendOut('m', `Naprzód, ${cvoc(BT.me)}!`, `Go, ${cname(BT.me)}!`);
+  // turn loop
+  while(true){
+    const deck = SPECIES[BT.enemy.sp].deck || 'mix';
+    const qq = pickQuestion(o.deck || deck);
+    const r = await battleAsk(qq);
+    if(r.cmd==='run'){
+      if(o.trainer){ await bsay('Nie uciekniesz! To walka z trenerem!', "You can't run from a trainer battle!"); continue; }
+      SND.sfx('run'); await bsay('Udało się uciec!', 'Got away safely!'); await endBattle(); return 'run';
+    }
+    if(r.cmd==='item'){
+      const it = r.item; const me = BT.me;
+      if(!GAME.items[it]){ await bsay(it==='paczek'?'Nie masz pączków!':'Nie masz pierogów!', it==='paczek'?"You don't have any pączki!":"You don't have any pierogi!"); continue; }
+      GAME.items[it]--; SND.sfx('heal');
+      const heal = it==='paczek'? 25 : me.maxHp; me.hp=Math.min(me.maxHp, me.hp+heal); await animHP('m');
+      await bsay(it==='paczek'?'Mniam! Pyszny pączek!':'Mniam! Pyszne pierogi!', `Yum! ${cname(me)} recovers HP.`);
+      if(await enemyAttack()) { const res = await playerFainted(o); if(res) return res; }
+      continue;
+    }
+    if(r.res==='ok' || r.res==='almost'){
+      BT.combo++;
+      const fast = r.time < (4000 + qq.answers[0].length*180) && !r.hinted;
+      const crit = r.res==='ok' && (fast || BT.combo>=3 && Math.random()<0.35);
+      const mult = (r.res==='almost'?0.5:1) * (crit?1.5:1) * (1 + Math.min(BT.combo-1,5)*0.1);
+      if(r.res==='ok'){ SND.sfx('correct'); const praise=['Dobrze!','Brawo!','Świetnie!','Super!','Doskonale!','Tak jest!'][Math.floor(Math.random()*6)];
+        await bsay(praise + (BT.combo>=2?`  Kombo ×${BT.combo}!`:''), null, {auto:40}); }
+      else { SND.sfx('almost'); await bsay(`Prawie! Pisze się: „${r.diff||norm(r.ans)}”.`, `Almost! Watch the spelling.`); }
+      const sp = SPECIES[BT.me.sp];
+      await bsay(`${cname(BT.me)} atakuje! ${sp.move}!`, null, {auto:30});
+      await attackAnim('m', crit);
+      const dmg = Math.round(atkFor(BT.me.level)*mult*(0.9+Math.random()*0.2));
+      BT.enemy.hp = Math.max(0, BT.enemy.hp-dmg); await animHP('e');
+      if(crit) await bsay('Trafienie krytyczne!', 'A critical hit!', {auto:45});
+      if(BT.enemy.hp<=0){
+        SND.sfx('faint'); for(let i=0;i<20;i++){ BT.eY+=3; await wait(1); } BT.eHide=true; BT.eY=0;
+        const g=SPECIES[BT.enemy.sp].g;
+        await bsay(`${BT.wild?G.wild[g]+' ':''}${cname(BT.enemy)} ${G.faint[g]}!`, `${BT.wild?'The wild ':''}${cname(BT.enemy)} fainted!`);
+        await gainXP(BT.enemy);
+        fi++;
+        if(o.trainer && fi<foes.length){
+          BT.enemy = foes[fi]; BT.eHpShown=BT.enemy.hp; GAME.seen[BT.enemy.sp]=true;
+          await sendOut('e', `${UP(o.trainer.name)}: Naprzód, ${cvoc(BT.enemy)}!`, `${UP(o.trainer.name)}: Go, ${cname(BT.enemy)}!`);
+          continue;
+        }
+        // victory
+        SND.music(null); SND.sfx('victory');
+        if(o.trainer){
+          BT.showTrainer=true; BT.tX=160; for(let i=0;i<=20;i++){ BT.tX=160-i*8; await wait(1); }
+          await bsay('Zwycięstwo!', 'You won!');
+          for(const [pl,en] of (o.trainer.lose||[])) await say(UP(o.trainer.name), pl, en);
+          const money = o.reward || foes[foes.length-1].level*10;
+          GAME.coins += money; SND.sfx('coin'); await bsay(`Dostajesz ${money} zł!`, `You got ${money} zł!`);
+        } else {
+          const money = BT.enemy.level*3+2; GAME.coins+=money; SND.sfx('coin');
+          await bsay(`Zwycięstwo! Dostajesz ${money} zł!`, `Victory! You got ${money} zł!`);
+          GAME.caught[BT.enemy.sp] = GAME.caught[BT.enemy.sp] || false;
+          if(GAME.team.length<6){
+            BT.eHide=false; BT.eFlash=0; SND.sfx('cry', BT.enemy.sp);
+            const yes = await askYesNo(null, `${cname(BT.enemy)} chce do ciebie dołączyć! Zgadzasz się?`, `${cname(BT.enemy)} wants to join you! Do you agree? (tak / nie)`);
+            if(yes){ const c = makeCreature(BT.enemy.sp, BT.enemy.level); c.hp=Math.ceil(c.maxHp/2); GAME.team.push(c); GAME.caught[c.sp]=true; SND.sfx('item');
+              await bsay(`Witaj w drużynie, ${cvoc(c)}!`, `Welcome to the team, ${cname(c)}!`); }
+            else await bsay('Dobrze. Do widzenia!', 'Okay. Goodbye!');
+          }
+        }
+        await endBattle(); return 'win';
+      }
+      continue;
+    }
+    // wrong
+    BT.combo=0; SND.sfx('wrong');
+    if(r.special) await bsay(r.special[0], r.special[1]);
+    const shown = qq.example ? `Na przykład: „${qq.example}”.` : `Poprawna odpowiedź: „${qq.answers[0]}”.`;
+    await bsay(`Niestety nie! ${shown}`, qq.example? 'Not quite! Here is an example answer.' : 'Not quite! That was the correct answer.');
+    if(await enemyAttack()){ const res = await playerFainted(o); if(res) return res; }
+  }
+}
+async function sendOut(who, pl, en){
+  if(who==='e'){ BT.eHide=false; BT.eX=0; for(let i=0;i<8;i++){ BT.eFlash = i%2; await wait(2);} BT.eFlash=0; SND.sfx('cry', BT.enemy.sp); BT.eHpShown=BT.enemy.hp; await bsay(pl,en); }
+  else { BT.mHide=false; BT.mX=0; SND.sfx('ball'); for(let i=0;i<8;i++){ BT.mFlash=i%2; await wait(2);} BT.mFlash=0; SND.sfx('cry', BT.me.sp); BT.mHpShown=BT.me.hp; await bsay(pl,en,{auto:50}); }
+}
+async function attackAnim(who, crit){
+  const dir = who==='m'?1:-1; const key = who==='m'?'mX':'eX';
+  for(let i=0;i<6;i++){ BT[key]+=dir*2; await wait(1); }
+  if(who==='e' && BT.enemy.sp==='smok') BT.flame=12;
+  SND.sfx(crit?'crit':(who==='m'?'hit':'hurt'));
+  const tgt = who==='m'?'e':'m';
+  for(let i=0;i<6;i++){ BT[key]-=dir*2; await wait(1); }
+  BT.fx.push({tgt, t:0, crit});
+  GAME.shake = crit?8:4;
+  for(let i=0;i<12;i++){ BT[tgt+'Flash'] = (i%4<2)?1:0; BT[tgt+'Shake'] = (i%2?2:-2); await wait(2); }
+  BT[tgt+'Flash']=0; BT[tgt+'Shake']=0;
+}
+async function enemyAttack(){
+  const e = BT.enemy, g = SPECIES[e.sp].g;
+  await bsay(`${BT.wild?G.wild[g]+' ':''}${cname(e)} atakuje! ${SPECIES[e.sp].move}!`, `${BT.wild?'The wild ':''}${cname(e)} attacks! ${SPECIES[e.sp].moveEn}!`, {auto:45});
+  await attackAnim('e', false);
+  const dmg = Math.round(edmgFor(e.level)*(0.85+Math.random()*0.3));
+  BT.me.hp = Math.max(0, BT.me.hp-dmg); await animHP('m');
+  return BT.me.hp<=0;
+}
+async function playerFainted(o){
+  SND.sfx('faint'); for(let i=0;i<20;i++){ BT.mY+=3; await wait(1); } BT.mHide=true; BT.mY=0;
+  const g=SPECIES[BT.me.sp].g; await bsay(`${cname(BT.me)} ${G.faint[g]}!`, `${cname(BT.me)} fainted!`);
+  const next = lead();
+  if(next){ BT.me = next; BT.combo=0; await sendOut('m', `Naprzód, ${cvoc(next)}!`, `Go, ${cname(next)}!`); return null; }
+  await bsay('Wszystkie twoje Słowostwory zemdlały...', 'All your Word-creatures fainted...');
+  if(o.trainer) for(const [pl,en] of (o.trainer.win||[])) await say(UP(o.trainer.name), pl, en);
+  await fadeTo(1,20); GAME.mode='world'; SND.music(null);
+  loadMap('babcia'); const p=GAME.player; p.x=4; p.y=4; p.dir='up';
+  for(const c of GAME.team) c.hp=c.maxHp;
+  await fadeTo(0,20);
+  await say('BABCIA','Ojej! Wszystko w porządku?','Oh dear! Are you all right?');
+  await say('BABCIA','Zjedz pierogi, kochanie!','Eat some pierogi, sweetheart!');
+  SND.sfx('heal'); await narr('Your team was fully healed.');
+  saveGame(true);
+  return 'lose';
+}
+async function gainXP(foe){
+  const gain = foe.level*8+6;
+  const me = BT.me; me.xp += gain;
+  await bsay(`${cname(me)}: +${gain} PD`, `${cname(me)} gained ${gain} XP!`, {auto:40});
+  while(me.xp >= xpNeed(me.level)){
+    me.xp -= xpNeed(me.level); me.level++; const old=me.maxHp; me.maxHp=hpFor(me.sp,me.level); me.hp += me.maxHp-old; BT.mHpShown=me.hp;
+    SND.sfx('levelup'); BT.fx.push({tgt:'m', t:0, lvl:true});
+    await bsay(`${cname(me)} osiąga poziom ${me.level}!`, `${cname(me)} grew to level ${me.level}!`);
+  }
+}
+async function endBattle(){
+  await fadeTo(1,15); GAME.mode='world'; resetBT(); SND.music(GAME.map.music); await fadeTo(0,15); saveGame(true);
+}
+// the typed question inside battle
+function battleAsk(qq){
+  return new Promise(async res=>{
+    BT.asking = {q:qq, hinted:false, hintText:null}; window.__lastAns = [qq.answers[0]];
+    const t0 = performance.now(); let hinted=false;
+    while(true){
+      const v = await typeInput({inBattle:true});
+      const n = norm(v);
+      if(n==='?' || n==='' && v.includes('?')){ hinted=true; BT.asking.hinted=true; BT.asking.hintText = hintFor(qq.example||qq.answers[0]); SND.sfx('select'); continue; }
+      if(!n) continue;
+      if(/^(uciekaj|uciekam|ucieczka)$/.test(strip(n))){ BT.asking=null; res({cmd:'run'}); return; }
+      if(/^(paczek|paczka|paczki)$/.test(strip(n))){ BT.asking=null; res({cmd:'item', item:'paczek'}); return; }
+      if(/^(pierogi|pierog|pierogow)$/.test(strip(n))){ BT.asking=null; res({cmd:'item', item:'pierogi'}); return; }
+      const r = checkAnswer(v, qq); r.time = performance.now()-t0; r.hinted=hinted;
+      if(r.res==='wrong' && qq.wcheck){ if(/^w wtorek/.test(n)) r.special=['Przed słowem „wtorek” mówimy „we”: „we wtorek”.','Before "wtorek" we say "we": we wtorek.'];
+        else if(/^w (sroda|środa|sobota|niedziela)$/.test(n)) r.special=['Po słowie „w” zmienia się końcówka: w środę, w sobotę, w niedzielę.','After "w" the ending changes: w środę, w sobotę, w niedzielę.']; }
+      record(qq.id, r.res==='ok'||r.res==='almost');
+      BT.asking=null; res(r); return;
+    }
+  });
+}
+// ---------- battle drawing ----------
+function drawHPBar(x,y,w,hp,max){
+  R(ctx,x-1,y-1,w+2,5,'#404858'); R(ctx,x,y,w,3,'#e8e8e8');
+  const f = Math.max(0,hp/max); const col = f>0.5?'#58d068':f>0.2?'#f0c030':'#f05038';
+  R(ctx,x,y,Math.round(w*f),3,col); R(ctx,x,y,Math.round(w*f),1,shade(col,1.35));
+}
+function drawBattle(){
+  // background
+  const sky = BT.bg? ['#f0d8d0','#f8e8e0'] : ['#e0f0d0','#f0f8e8'];
+  R(ctx,0,0,SW,SH,sky[0]); for(let y=0;y<100;y+=8) R(ctx,0,y,SW,4,sky[1]);
+  const plat=(cx,cy,rx,ry)=>{ for(let y=-ry;y<=ry;y++){ const w=Math.round(rx*Math.sqrt(1-(y*y)/(ry*ry))); R(ctx,cx-w,cy+y,w*2,1, y<-ry*0.3? (BT.bg?'#e8c0a8':'#c8e8a0'): (BT.bg?'#c89878':'#98c870')); } R(ctx,cx-rx+6,cy+ry,rx*2-12,1,BT.bg?'#a07858':'#78a850'); };
+  plat(182,56,46,9); plat(58,90,54,10);
+  const sh = GAME.shake>0 ? (GAME.shake%2?1:-1) : 0; if(GAME.shake>0) GAME.shake--;
+  // enemy
+  if(BT.showTrainer && BT.trainer){ const img=charSprite(BT.trainer.def,'down',0); ctx.drawImage(img, 158+BT.tX, 0, 48, 60); }
+  if(BT.enemy && !BT.eHide && !BT.eFlash){ const f = BT.enemy.sp==='kolorek'? Math.floor(GAME.frame/20): (BT.flame>0?1:Math.floor(GAME.frame/30)%2);
+    if(BT.flame>0) BT.flame--;
+    const img=creatureSprite(BT.enemy.sp,false,BT.enemy.sp==='kolorek'?f%8:f); const bob = Math.floor(GAME.frame/24)%2;
+    ctx.drawImage(img, 154+BT.eX+BT.eShake+sh, 4+BT.eY+bob); }
+  if(BT.me && !BT.mHide && !BT.mFlash){ const img=creatureSprite(BT.me.sp,true,Math.floor(GAME.frame/30)%2); const bob=Math.floor(GAME.frame/28)%2;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,SW,98); ctx.clip(); ctx.drawImage(img, 0,0,56,56, 26+BT.mX+BT.mShake, 34+BT.mY+bob, 64, 64); ctx.restore(); }
+  // hit fx
+  for(const f of BT.fx){ const [cx,cy] = f.tgt==='e'?[182,32]:[58,66]; f.t++;
+    if(f.lvl){ for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+f.t*0.1; drawText(ctx,'★',cx+Math.cos(a)*(10+f.t)-3,cy+Math.sin(a)*(8+f.t*0.6)-4,'y'); } }
+    else for(let i=0;i<(f.crit?8:5);i++){ const a=i/(f.crit?8:5)*Math.PI*2; const r=4+f.t*1.6; drawText(ctx,'★',cx+Math.cos(a)*r-3,cy+Math.sin(a)*r-4, f.crit?'r':'y'); } }
+  BT.fx = BT.fx.filter(f=>f.t<(f.lvl?40:14));
+  // info boxes
+  if(BT.enemy && !BT.eHide){ panel(4,6,106,30,'battle'); const e=BT.enemy;
+    drawText(ctx,cname(e),10,10,'n'); const lv='Poz.'+e.level; drawText(ctx,lv,104-measure(lv),10,'n');
+    if(GAME.caught[e.sp]) drawText(ctx,'♥',10+measure(cname(e))+4,10,'r',{shadow:false});
+    drawText(ctx,'HP',12,23,'r',{shadow:false}); drawHPBar(26,24,76,BT.eHpShown,e.maxHp); }
+  if(BT.me && !BT.mHide){ panel(128,58,108,38,'battle'); const m=BT.me;
+    drawText(ctx,cname(m),134,62,'n'); const lv='Poz.'+m.level; drawText(ctx,lv,230-measure(lv),62,'n');
+    drawText(ctx,'HP',136,75,'r',{shadow:false}); drawHPBar(150,76,78,BT.mHpShown,m.maxHp);
+    const hpT = Math.ceil(BT.mHpShown)+'/'+m.maxHp; drawText(ctx,hpT,230-measure(hpT),82,'n',{shadow:false});
+    R(ctx,134,92,96,2,'#c8d0e0'); R(ctx,134,92,Math.round(96*Math.min(1,m.xp/xpNeed(m.level))),2,'#4898f0'); }
+  // question box
+  if(BT.asking && UI.input){
+    const g=boxGeom(); panel(g.x,g.y,g.w,g.h);
+    const qq=BT.asking.q; const x=g.x+8; let y=g.y+6;
+    drawText(ctx, qq.prompt, x, y, 'n');
+    if(GAME.opts.hints && qq.promptEn && !qq.hint && measure(qq.prompt)+measure(qq.promptEn)+10 < g.w-14) drawText(ctx, '('+qq.promptEn+')', x+measure(qq.prompt)+6, y, 'h', {shadow:false});
+    y+=LINE_H;
+    if(qq.swatch){ R(ctx,x,y-1,22,10,'#303040'); R(ctx,x+1,y,20,8,qq.swatch); drawText(ctx,'?',x+28,y,'b'); }
+    else if(qq.big){ drawText(ctx, qq.target, x, y, 'r'); }
+    else drawText(ctx, qq.target.startsWith('Jaki')||qq.target.startsWith('Co ')||qq.target.startsWith('Któr')||qq.target.startsWith('Mówisz')? qq.target : '„'+qq.target+'”', x, y, 'b');
+    y+=LINE_H;
+    if(BT.asking.hintText) drawText(ctx, 'Podpowiedź: '+BT.asking.hintText, x, y, 'g', {shadow:false});
+    else if(GAME.opts.hints && qq.hint) drawText(ctx, '('+qq.hint+')', x, y, 'h', {shadow:false});
+    else drawText(ctx, '? = podpowiedź', x, y, 'h', {shadow:false});
+  }
+}
+
+// ===== Menus, screens, title, credits, save =====
+const SAVE_KEY = 'slowostwory-save-v1';
+function saveData(){ const p=GAME.player; return {v:1, mapId:GAME.mapId, p:{x:p.x,y:p.y,dir:p.dir}, flags:GAME.flags, team:GAME.team, items:GAME.items, coins:GAME.coins,
+  stickers:GAME.stickers, badge:GAME.badge, name:GAME.name, seen:GAME.seen, caught:GAME.caught, stats:GAME.stats, correct:GAME.correct, answered:GAME.answered, opts:GAME.opts}; }
+function saveGame(){ if(!GAME.mapId || GAME.mode==='title') return; try{ localStorage.setItem(SAVE_KEY, JSON.stringify(saveData())); }catch(e){} }
+function hasSave(){ try{ return !!localStorage.getItem(SAVE_KEY); }catch(e){ return false; } }
+function loadGame(){
+  try{ const d = JSON.parse(localStorage.getItem(SAVE_KEY)); if(!d) return false;
+    Object.assign(GAME, {flags:d.flags||{}, team:d.team||[], items:d.items||{paczek:0,pierogi:0}, coins:d.coins??50, stickers:d.stickers||[], badge:!!d.badge, name:d.name||'Leo',
+      seen:d.seen||{}, caught:d.caught||{}, stats:d.stats||{}, correct:d.correct||0, answered:d.answered||0, opts:{...GAME.opts, ...(d.opts||{})}});
+    GAME.mapId = d.mapId||'home'; Object.assign(GAME.player, d.p||{}); return true;
+  }catch(e){ return false; }
+}
+// ---------- screens ----------
+function screen(type, o={}){ return new Promise(res=>{ UI.screen={type, idx:0, page:0, scroll:0, res, ...o}; SND.sfx('menu'); }); }
+function vocabList(){
+  const out=[];
+  PHRASES.forEach(([en,a],i)=>out.push({id:'zw'+i, pl:a[0], en}));
+  COLORS.forEach((c,i)=>out.push({id:'ken'+i, pl:c.pl, en:c.en}));
+  DAYS.forEach((d,i)=>out.push({id:'den'+i, pl:d, en:DAYS_EN[i]}));
+  DAYS_W.forEach((d,i)=>out.push({id:'dw'+i, pl:d, en:'on '+DAYS_EN[i]}));
+  NUMS.forEach((n,i)=>out.push({id:'n'+i, pl:n, en:String(i)}));
+  SENTENCES.forEach(([en,a],i)=>out.push({id:'zd'+i, pl:a[0], en}));
+  return out;
+}
+function stars(id){ const s=GAME.stats[id]; if(!s) return 0; if(s.c>=5 && s.c>=s.w*2) return 3; if(s.c>=2 && s.c>s.w) return 2; if(s.c>=1) return 1; return 0; }
+function updateScreen(){
+  const s=UI.screen; if(!s) return;
+  const close=()=>{ SND.sfx('close'); UI.screen=null; s.res(); };
+  if(btnp('b')||btnp('start')){ pressed.delete('b'); pressed.delete('start'); return close(); }
+  if(s.type==='howto'){ if(btnp('a')){ pressed.delete('a'); close(); } return; }
+  const n = s.type==='dex'? (s.page===0? SPECIES_ORDER.length : vocabList().length) : s.type==='team'? GAME.team.length : s.type==='bag'? bagItems().length : s.type==='opts'? 4 : 0;
+  if(btnp('up') && n){ s.idx=(s.idx+n-1)%n; SND.sfx('cursor'); }
+  if(btnp('down') && n){ s.idx=(s.idx+1)%n; SND.sfx('cursor'); }
+  if(s.type==='dex' && (btnp('left')||btnp('right'))){ s.page=1-s.page; s.idx=0; s.scroll=0; SND.sfx('swap'); }
+  if(btnp('a')){ pressed.delete('a');
+    if(s.type==='team' && GAME.team.length>1 && s.idx>0){ const c=GAME.team.splice(s.idx,1)[0]; GAME.team.unshift(c); s.idx=0; SND.sfx('swap'); toast(`Teraz walczy ${cname(c)}.`); }
+    if(s.type==='bag'){ const it=bagItems()[s.idx]; if(it && it.use) it.use(); }
+    if(s.type==='opts'){ const o=GAME.opts;
+      if(s.idx===0) o.hints=!o.hints; if(s.idx===1){ o.music=!o.music; SND.setMusic(o.music); } if(s.idx===2) o.sfx=!o.sfx; if(s.idx===3) o.speed=(o.speed+1)%4;
+      SND.sfxOn=o.sfx; SND.sfx('select'); saveGame(); }
+  }
+}
+function bagItems(){
+  const L = lead() || GAME.team[0];
+  const use = (key, amount)=>()=>{
+    if(!GAME.items[key]) { SND.sfx('wrong'); return toast('Nie masz!'); }
+    if(!L) return toast('Nie masz Słowostworów!');
+    if(L.hp>=L.maxHp) { SND.sfx('wrong'); return toast(`${cname(L)}: HP 100%`); }
+    GAME.items[key]--; L.hp=Math.min(L.maxHp, L.hp+amount); SND.sfx('heal'); toast(key==='paczek'?'Mniam! Pyszny pączek!':'Mniam! Pyszne pierogi!');
+  };
+  const out = [ {label:`Pączki: ${GAME.items.paczek||0}`, en:'Heals 25 HP. In battle type "pączek".', use:use('paczek',25)},
+    {label:`Pierogi: ${GAME.items.pierogi||0}`, en:'Full heal. In battle type "pierogi".', use:use('pierogi',999)},
+    {label:`Naklejki: ${GAME.stickers.length}/5`, en:'Stickers from people you helped.'} ];
+  if(GAME.badge) out.push({label:'Odznaka Tygodnia', en:'Badge of the Week — you beat Ola!'});
+  out.push({label:`Pieniądze: ${GAME.coins} zł`, en:'Money (złoty). Shop: pączek 10 zł, pierogi 25 zł.'});
+  return out;
+}
+function drawScreen(){
+  const s=UI.screen; if(!s) return;
+  R(ctx,0,0,SW,SH,'#30406a'); for(let y=0;y<SH;y+=4) R(ctx,0,y,SW,1,'#34467a');
+  if(s.type==='howto'){
+    panel(6,4,SW-12,SH-8);
+    const L = IS_TOUCH ? [['{r}JAK GRAĆ?{n}  (How to play)','n'],
+      ['Move: D-pad   Run: hold B while moving','n'],['Talk / next: A (or tap the screen)','n'],['Menu: START','n'],
+      ['When asked something, {b}TAP{n} the answer box,','n'],['TYPE your answer in Polish, press Enter.','n'],
+      ['Polish letters: buttons under the screen','n'],['(or hold a key on your keyboard: a → ą)','n'],
+      ['Stuck? Type {g}?{n} for a hint.','n'],['Battle: right answer = attack!','n'],['"pączek" = heal   "uciekaj" = run away','n']] : [['{r}JAK GRAĆ?{n}  (How to play)','n'],
+      ['Move: arrows/WASD   Run: hold Shift','n'],['Talk / next: Z, Enter or Space','n'],['Menu: Tab   Music on/off: M','n'],
+      ['When asked something, {b}TYPE{n} your answer','n'],['in Polish and press Enter.','n'],
+      ['Polish letters: buttons under the screen','n'],['or {b}Alt{n}+a c e l n o s z x = ą ć ę ł ń ó ś ż ź','n'],
+      ['Stuck? Type {g}?{n} for a hint.','n'],['Battle: right answer = attack!','n'],['"pączek" = heal   "uciekaj" = run away','n']];
+    L.forEach(([t,c],i)=>drawText(ctx,t,14,11+i*12.4|0,c));
+    drawText(ctx,'▼',SW-22,SH-16+(Math.floor(GAME.frame/15)%2),'r');
+    return;
+  }
+  if(s.type==='dex'){
+    panel(2,2,SW-4,16); drawText(ctx, s.page===0? '{r}SŁOWNIK{n}  ◄ Słowostwory ►' : '{r}SŁOWNIK{n}  ◄ Słówka ►', 8,6,'n');
+    if(s.page===0){
+      panel(2,20,96,SH-22);
+      SPECIES_ORDER.forEach((sp,i)=>{ const y=26+i*14; const seen=GAME.seen[sp]||GAME.caught[sp];
+        if(i===s.idx) drawText(ctx,'►',7,y,'r');
+        drawText(ctx, seen? SPECIES[sp].nom : '???', 16, y, 'n'); if(GAME.caught[sp]) drawText(ctx,'★',86,y,'y'); });
+      panel(100,20,SW-102,SH-22);
+      const sp = SPECIES_ORDER[s.idx]; const seen=GAME.seen[sp]||GAME.caught[sp];
+      if(seen){ ctx.drawImage(creatureSprite(sp,false,Math.floor(GAME.frame/(sp==='kolorek'?20:30))%(sp==='kolorek'?8:2)), 140, 24);
+        const lines = wrapText(SPECIES[sp].desc, SW-116); lines.forEach((l,i)=>drawText(ctx,l,108,84+i*12,'n'));
+        if(GAME.opts.hints) wrapText(SPECIES[sp].descEn, SW-116).forEach((l,i)=>drawText(ctx,l,108,84+lines.length*12+i*12,'h',{shadow:false}));
+        drawText(ctx, GAME.caught[sp]?'Złapany ★':'Widziany', 108, 140, GAME.caught[sp]?'g':'h'); }
+      else { drawText(ctx,'???',158,60,'h'); drawText(ctx,'Nie widziano.',108,90,'h'); }
+      const cnt = SPECIES_ORDER.filter(x=>GAME.caught[x]).length; drawText(ctx,`${cnt}/9`,SW-28,6,'b');
+    } else {
+      const list = vocabList(); const rows=10;
+      if(s.idx<s.scroll) s.scroll=s.idx; if(s.idx>=s.scroll+rows) s.scroll=s.idx-rows+1;
+      panel(2,20,SW-4,SH-22);
+      for(let i=0;i<rows;i++){ const k=s.scroll+i; const it=list[k]; if(!it) break; const y=25+i*13.2|0;
+        if(k===s.idx) drawText(ctx,'►',6,y,'r');
+        const st=stars(it.id); drawText(ctx,'★'.repeat(st)+'·'.repeat(3-st),14,y,st===3?'y':'h',{shadow:false});
+        let pl=it.pl; while(measure(pl)>150&&pl.length) pl=pl.slice(0,-1); if(pl!==it.pl) pl+='…';
+        drawText(ctx,pl,40,y,'n'); }
+      const it=list[s.idx]; if(it){ let en=it.en; while(measure(en)>SW-60) en=en.slice(0,-1); drawText(ctx,en,SW-8-measure(en),SH-12,'h',{shadow:false}); }
+      const mastered = list.filter(x=>stars(x.id)===3).length; drawText(ctx,`★${mastered}/${list.length}`,SW-8-measure(`★${mastered}/${list.length}`),6,'b');
+    }
+    return;
+  }
+  if(s.type==='team'){
+    panel(2,2,SW-4,16); drawText(ctx,'{r}DRUŻYNA{n}  (A = make lead)',8,6,'n');
+    GAME.team.forEach((c,i)=>{ const y=20+i*23; panel(4,y,SW-8,22);
+      if(i===s.idx) drawText(ctx,'►',8,y+7,'r');
+      ctx.drawImage(creatureSprite(c.sp,false,c.sp==='kolorek'?Math.floor(GAME.frame/20)%8:0),0,0,56,56,16,y+1,20,20);
+      drawText(ctx,cname(c),42,y+4,'n'); drawText(ctx,'Poz.'+c.level,42,y+13,'h',{shadow:false});
+      drawHPBar(130,y+6,70,c.hp,c.maxHp); const t=c.hp+'/'+c.maxHp; drawText(ctx,t,SW-12-measure(t),y+12,'n',{shadow:false});
+      if(i===0) drawText(ctx,'♥',SW-18,y+3,'r',{shadow:false}); });
+    return;
+  }
+  if(s.type==='bag'){
+    panel(2,2,SW-4,16); drawText(ctx,'{r}PLECAK{n}',8,6,'n');
+    const items=bagItems(); panel(2,20,SW-4,SH-22);
+    items.forEach((it,i)=>{ const y=28+i*16; if(i===s.idx) drawText(ctx,'►',8,y,'r'); drawText(ctx,it.label,18,y,'n'); });
+    const it=items[s.idx]; if(it) wrapText(it.en, SW-24).forEach((l,i)=>drawText(ctx,l,12,SH-30+i*12,'h',{shadow:false}));
+    for(let i=0;i<5;i++){ const sx=SW-104+i*19, sy=26; R(ctx,sx,sy,16,16, i<GAME.stickers.length? ['#f0c030','#e05050','#50a0e0','#60c060','#c070d0'][i] : '#d8dce4'); if(i<GAME.stickers.length) drawText(ctx,'★',sx+5,sy+5,'w',{shadow:false}); }
+    return;
+  }
+  if(s.type==='opts'){
+    panel(2,2,SW-4,16); drawText(ctx,'{r}OPCJE{n}',8,6,'n'); panel(2,20,SW-4,SH-22);
+    const o=GAME.opts; const on=b=>b?'WŁ.':'WYŁ.';
+    const L=[['Tłumaczenie: '+on(o.hints),'English hints under Polish text'],['Muzyka: '+on(o.music),'Background music (or press M)'],['Dźwięki: '+on(o.sfx),'Sound effects'],['Szybkość tekstu: '+['WOLNA','ŚREDNIA','SZYBKA','BŁYSKAWICZNA'][o.speed],'Text speed']];
+    L.forEach(([t,e],i)=>{ const y=30+i*18; if(i===s.idx) drawText(ctx,'►',8,y,'r'); drawText(ctx,t,18,y,'n'); });
+    drawText(ctx,L[s.idx][1],12,SH-16,'h',{shadow:false});
+  }
+}
+let startIdx=0;
+async function startMenu(){
+  while(true){
+    const opts=[{label:'SŁOWNIK',value:'dex'},{label:'DRUŻYNA',value:'team'},{label:'PLECAK',value:'bag'},{label:'ZAPISZ',value:'save'},{label:'OPCJE',value:'opts'},{label:'ZAMKNIJ',value:null}];
+    const v = await menu(opts,{idx:startIdx}); startIdx = Math.max(0,opts.findIndex(o=>o.value===v));
+    if(!v) return;
+    if(v==='save'){ saveGame(); SND.sfx('save'); await say(null,'Zapisano grę!','Game saved!'); return; }
+    if(v==='team' && !GAME.team.length){ await say(null,'Nie masz jeszcze Słowostworów.',"You don't have any Word-creatures yet."); continue; }
+    await screen(v);
+  }
+}
+// ---------- title ----------
+let titleBg=null;
+function drawTitle(){
+  if(!titleBg){ const m=MAPS.town; m.h=m.grid.length; m.w=m.grid[0].length; titleBg=renderMap(m,0); }
+  const ox = (GAME.frame*0.25) % (titleBg.width-SW);
+  ctx.drawImage(titleBg, -ox, -150);
+  ctx.fillStyle='rgba(20,24,60,0.55)'; ctx.fillRect(0,0,SW,SH);
+  const t='SŁOWOSTWORY'; const sc=2; const w=measure(t)*sc; const x=(SW-w)/2|0, y=22;
+  for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,2],[2,-2],[-2,2],[0,4],[2,4],[-2,4]]) drawText(ctx,t,x+dx,y+dy,'k',{scale:sc,shadow:false,color:'#283060'});
+  drawText(ctx,t,x,y,'y',{scale:sc,shadow:false,color:'#f8d838'});
+  drawText(ctx,t,x,y,'y',{scale:sc,shadow:false,color:'#f8d838'});
+  R(ctx,x,y+15,w,2,'#e05040');
+  const sub='POLSKA PRZYGODA'; drawText(ctx,sub,(SW-measure(sub))/2|0,y+26,'w');
+  const sps=['pierozek','kolorek','kropelka','dzionek','listek','slowko','cyferka'];
+  sps.forEach((sp,i)=>{ const bx = ((i*44 + GAME.frame*0.6) % (SW+60)) - 50; const by = 82 + Math.round(Math.abs(Math.sin((GAME.frame+i*20)/12))*-6);
+    ctx.drawImage(creatureSprite(sp,false, sp==='kolorek'?Math.floor(GAME.frame/20)%8:Math.floor(GAME.frame/30)%2), bx, by, 40, 40); });
+  if(!UI.menu && Math.floor(GAME.frame/30)%2===0){ const s = IS_TOUCH? 'Dotknij ekranu' : 'Naciśnij Enter'; drawText(ctx,s,(SW-measure(s))/2|0,132,'w'); }
+  drawText(ctx,'nauka polskiego',4,SH-10,'h',{shadow:false});
+}
+// ---------- credits ----------
+const CRED = {y:0, lines:[]};
+async function credits(){
+  SND.music('town');
+  CRED.lines = [['{y}GRATULACJE!','Congratulations!'],['Masz Odznakę Tygodnia!','You have the Badge of the Week!'],['',''],
+    [`Poprawne odpowiedzi: ${GAME.correct}`,'Correct answers'],[`Słowostwory w drużynie: ${GAME.team.length}`,'Word-creatures on your team'],
+    [`Złapane gatunki: ${SPECIES_ORDER.filter(x=>GAME.caught[x]).length}/9`,'Species caught'],['',''],
+    ['Słowa z lekcji:','Words from your lessons:'],['dni tygodnia, kolory, liczby,','days, colors, numbers,'],['zwroty i zdania.','phrases and sentences.'],['',''],
+    ['Dziękuję za grę!','Thanks for playing!'],['Do zobaczenia!','See you!'],['',''],['{r}KONIEC?','THE END?']];
+  GAME.mode='credits'; CRED.y = SH+10;
+  const total = CRED.lines.length*24 + SH;
+  for(let i=0;i<total*2;i++){ CRED.y -= 0.5; await wait(1); if(held.a) CRED.y-=1.5; if(CRED.y < -CRED.lines.length*24+40) break; }
+  await narr('Keep exploring! Rematch Ola, do homework with Mrs. Anatola, and fill your Słownik.');
+  GAME.mode='world'; SND.music(GAME.map.music);
+}
+function drawCredits(){
+  R(ctx,0,0,SW,SH,'#101830');
+  for(let i=0;i<40;i++){ const sx=(i*53+GAME.frame*0.2*(1+i%3))%SW, sy=(i*37)%SH; P(ctx,sx|0,sy,'#506090'); }
+  CRED.lines.forEach(([pl,en],i)=>{ const y=CRED.y+i*24; if(y<-20||y>SH) return; const plain=stripTags(pl);
+    drawText(ctx,pl,(SW-measure(plain))/2|0,y|0,'w'); if(en && GAME.opts.hints) drawText(ctx,en,(SW-measure(en))/2|0,(y+11)|0,'h',{shadow:false}); });
+  ctx.drawImage(creatureSprite(lead()?lead().sp:'pierozek',false,Math.floor(GAME.frame/30)%2), SW-60, SH-58);
+}
+// wipe
+function drawWipe(){ const n=10; for(let i=0;i<n;i++){ const k=Math.max(0,Math.min(1,GAME.wipe*1.6-i*0.06)); const w=Math.ceil(k*SW); ctx.fillStyle='#101018';
+  if(i%2) ctx.fillRect(SW-w,i*16,w,16); else ctx.fillRect(0,i*16,w,16); } }
+
+// ===== Main loop & boot =====
+function update(){
+  GAME.frame++;
+  for(let i=waits.length-1;i>=0;i--) if(GAME.frame>=waits[i].f){ const w=waits.splice(i,1)[0]; w.r(); }
+  if(btnWaiters.length && (pressed.has('a')||pressed.has('start'))){ pressed.delete('a'); pressed.delete('start'); btnWaiters.splice(0).forEach(r=>r()); }
+  if(bumpCool>0) bumpCool--;
+  if(UI.menu) updateMenu();
+  else if(UI.screen) updateScreen();
+  else if(UI.box) updateBox();
+  if(GAME.mode==='world' && GAME.map && !UI.screen){ updatePlayer(); updateNPCs(); }
+  pressed.clear();
+}
+function draw(){
+  ctx.save();
+  if(GAME.mode==='title') drawTitle();
+  else if(GAME.mode==='battle') drawBattle();
+  else if(GAME.mode==='credits') drawCredits();
+  else if(GAME.mode==='world' && GAME.map) drawWorld();
+  else R(ctx,0,0,SW,SH,'#000');
+  drawScreen(); drawBox(); drawInput(); drawMenu(); drawToast();
+  if(GAME.wipe>0) drawWipe();
+  if(GAME.fade>0){ ctx.fillStyle=`rgba(8,8,16,${GAME.fade})`; ctx.fillRect(0,0,SW,SH); }
+  if(GAME.flash>0){ ctx.fillStyle=`rgba(255,255,255,${Math.min(1,GAME.flash)})`; ctx.fillRect(0,0,SW,SH); GAME.flash=Math.max(0,GAME.flash-0.06); }
+  ctx.restore();
+}
+let lastT=performance.now(), acc=0;
+function loop(t){ acc += Math.min(100, t-lastT); lastT=t; let n=0; while(acc>=1000/60 && n<5){ update(); acc-=1000/60; n++; } draw(); requestAnimationFrame(loop); }
+async function boot(){
+  MUSIC = buildMusic();
+  for(const id in MAPS){ const m=MAPS[id]; m.h=m.grid.length; m.w=m.grid[0].length; }
+  requestAnimationFrame(loop);
+  while(true){
+    GAME.mode='title'; GAME.fade=0;
+    await waitA();
+    SND.init(); SND.sfx('title'); SND.music('town');
+    const has = hasSave();
+    let v = 'new';
+    if(has) v = await menu([{label:'KONTYNUUJ',value:'cont'},{label:'NOWA GRA',value:'new'}],{x:75,y:104,w:92,cancel:true});
+    if(!v) continue;
+    if(v==='new' && has){ const ok = await menu([{label:'TAK',value:true},{label:'NIE',value:false}],{x:75,y:94,w:92,title:'NOWA GRA?'}); if(!ok) continue; }
+    await fadeTo(1,15);
+    if(v==='cont' && loadGame()){
+      SND.setMusic(GAME.opts.music); SND.sfxOn=GAME.opts.sfx;
+      GAME.mode='world'; loadMap(GAME.mapId); await fadeTo(0,15);
+      toast(`Witaj z powrotem, ${GAME.name}!`);
+      break;
+    }
+    // new game
+    Object.assign(GAME,{flags:{}, team:[], items:{paczek:3,pierogi:0}, coins:50, stickers:[], badge:false, name:'Leo', seen:{}, caught:{}, stats:{}, correct:0, answered:0});
+    GAME.mode='blank'; GAME.fade=0;
+    await screen('howto');
+    GAME.fade=1; GAME.mode='world'; loadMap('home'); Object.assign(GAME.player,{x:1,y:3,dir:'right',mx:0,my:0,moving:false});
+    await fadeTo(0,25);
+    runScript(introScene);
+    break;
+  }
+}
+window.__G = {GAME, BT, MAPS, NPCS:()=>NPCS, runScript, loadMap, battle, makeCreature, UI, checkAnswer, warp, creatureSprite, iconSprite, charSprite, NPCDEF, wildEncounter};
+boot();
+
+})();
+</script>
+</body>
+</html>
