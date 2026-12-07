@@ -118,6 +118,20 @@ h1 { font: 700 clamp(28px, 4.8vw, 42px)/1.05 Unbounded, system-ui, sans-serif; l
   .touch button { pointer-events: auto }
 }
 
+/* On touch devices, game pages are a controller, not a document: a long press
+   anywhere must not start a text selection or the iOS callout menu (it steals
+   the touch from the button, which then sticks). The answer field stays
+   selectable. */
+@media (pointer: coarse) {
+  body.has-touch-controls {
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body.has-touch-controls input {
+    -webkit-user-select: text; user-select: text;
+  }
+}
+
 .touch.dpad { left: max(12px, env(safe-area-inset-left, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: 132px; height: 132px }
 .touch.dpad button {
   position: absolute; width: 44px; height: 44px; border: 0; border-radius: 10px;

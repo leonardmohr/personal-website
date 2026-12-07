@@ -25,6 +25,10 @@ const DIACRITICS = ['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż'];
  */
 export function mountDpadControls(w: TouchWiring): () => void {
   const body = document.body;
+  // Opts the page into no-text-selection / no-callout on touch devices (see
+  // style.css): iOS otherwise turns a long press on a button into a text
+  // selection, steals the touch, and the button never sees its pointerup.
+  body.classList.add('has-touch-controls');
 
   const dpad = document.createElement('div'); dpad.className = 'touch dpad';
   dpad.innerHTML = `
@@ -47,6 +51,30 @@ export function mountDpadControls(w: TouchWiring): () => void {
 
   const roots = [dpad, ab, start];
   const listeners: Array<() => void> = [];
+  const on = (t: EventTarget, type: string, fn: EventListener, opts?: AddEventListenerOptions) => {
+    t.addEventListener(type, fn, opts);
+    listeners.push(() => t.removeEventListener(type, fn, opts));
+  };
+
+  // Cancelling touchstart (non-passive) is what actually stops iOS from
+  // starting a long-press selection, the magnifier, or double-tap zoom on the
+  // controls; preventDefault on pointerdown alone does not. Pointer events
+  // still fire normally.
+  const block = (e: Event) => { if (e.cancelable) e.preventDefault(); };
+  for (const root of roots) {
+    on(root, 'touchstart', block, { passive: false });
+    on(root, 'contextmenu', block);
+    on(root, 'selectstart', block);
+  }
+
+  // Safety net: if the OS ever swallows a release (app switch, notification,
+  // gesture takeover), let go of everything so no direction sticks.
+  const releaseAll = () => {
+    for (const k in w.held) w.held[k] = false;
+    roots.forEach(r => r.querySelectorAll('button.on').forEach(el => el.classList.remove('on')));
+  };
+  on(window, 'blur', releaseAll);
+  on(document, 'visibilitychange', () => { if (document.hidden) releaseAll(); });
 
   for (const root of roots) {
     root.querySelectorAll<HTMLButtonElement>('button[data-btn]').forEach(el => {
@@ -59,16 +87,8 @@ export function mountDpadControls(w: TouchWiring): () => void {
         el.classList.add('on');
       };
       const up = () => { w.held[b] = false; el.classList.remove('on'); };
-      el.addEventListener('pointerdown', down);
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointerleave', up);
-      el.addEventListener('pointercancel', up);
-      listeners.push(() => {
-        el.removeEventListener('pointerdown', down);
-        el.removeEventListener('pointerup', up);
-        el.removeEventListener('pointerleave', up);
-        el.removeEventListener('pointercancel', up);
-      });
+      on(el, 'pointerdown', down);
+      for (const t of ['pointerup', 'pointerleave', 'pointercancel', 'lostpointercapture', 'touchend', 'touchcancel']) on(el, t, up);
     });
   }
 
