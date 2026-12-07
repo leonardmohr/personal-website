@@ -616,7 +616,6 @@ export class Game {
       const bossOpts: BossRenderOpts = {
         level: this.levelNow(),
         name: info.name,
-        nameEn: info.nameEn,
         hp: this.boss.hp,
         maxHp: this.boss.maxHp,
         flashT: this.boss.flashT,
@@ -652,7 +651,6 @@ export class Game {
       drawBossHud(ctx, {
         level: this.levelNow(),
         name: bossFor(this.levelNow()).name,
-        nameEn: bossFor(this.levelNow()).nameEn,
         hp: this.boss.hp, maxHp: this.boss.maxHp,
         flashT: this.boss.flashT, shakeX: this.boss.shakeX, shrinkT: this.boss.shrinkT,
         frame: this.frame,

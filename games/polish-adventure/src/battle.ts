@@ -3,7 +3,7 @@ import { SND } from './audio';
 import { R, shade, creatureSprite, charSprite } from './graphics';
 import { SPECIES, G, UP, deckFor, materialize } from '../../shared/src/content';
 import { norm, checkAnswer, hintFor } from '../../shared/src/answer-check';
-import { GAME, BT, UI } from './state';
+import { GAME, BT, UI, SW, SH } from './state';
 import { ctx, panel, say, typeInput, wait, narr } from './engine';
 import { drawText, measure, LINE_H } from '../../shared/src/font';
 import { fadeTo, loadMap } from './world';
@@ -246,7 +246,7 @@ async function endBattle() {
   await fadeTo(0, 15); saveGameFn(true);
 }
 
-function boxGeom() { const lines = GAME.mode === 'battle' ? 4 : 3; const h = lines * LINE_H + 9; return { x: 2, y: 160 - h - 2, w: 240 - 4, h, lines }; }
+function boxGeom() { const lines = GAME.mode === 'battle' ? 4 : 3; const h = lines * LINE_H + 9; return { x: 2, y: SH - h - 2, w: SW - 4, h, lines }; }
 
 function battleAsk(qq: any): Promise<any> {
   return new Promise(async res => {
@@ -279,7 +279,6 @@ function drawHPBar(x: number, y: number, w: number, hp: number, max: number) {
 }
 
 export function drawBattle() {
-  const SW = 240, SH = 160;
   const sky = BT.bg ? ['#f0d8d0', '#f8e8e0'] : ['#e0f0d0', '#f0f8e8'];
   R(ctx, 0, 0, SW, SH, sky[0]); for (let y = 0; y < 100; y += 8) R(ctx, 0, y, SW, 4, sky[1]);
   const plat = (cx: number, cy: number, rx: number, ry: number) => {

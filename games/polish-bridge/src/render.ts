@@ -494,7 +494,6 @@ export function drawCastleBackdrop(ctx: Ctx, level: number, frame: number) {
 export interface BossRenderOpts {
   level: number;        // 1..5
   name: string;
-  nameEn: string;
   hp: number;
   maxHp: number;
   flashT: number;       // >0 = recently hit; flicker white

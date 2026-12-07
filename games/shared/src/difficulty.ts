@@ -113,16 +113,14 @@ export interface BossInfo {
   level: number;
   name: string;
   nameEn: string;
-  color: string;      // primary sprite color
-  accent: string;     // secondary sprite color
 }
 
 const BOSSES: readonly BossInfo[] = [
-  { level: 1, name: 'PIEROŻEK XL', nameEn: 'Giant Dumpling',  color: '#f0d890', accent: '#b89050' },
-  { level: 2, name: 'DZIONEK XL',  nameEn: 'Giant Day',       color: '#f8d040', accent: '#d08020' },
-  { level: 3, name: 'CYFERKA XL',  nameEn: 'Giant Number',    color: '#60b8f0', accent: '#3070c0' },
-  { level: 4, name: 'BURZA',       nameEn: 'The Storm',       color: '#8898b8', accent: '#404860' },
-  { level: 5, name: 'SMOK WAWELSKI',nameEn: 'Wawel Dragon',   color: '#60c060', accent: '#206020' },
+  { level: 1, name: 'PIEROŻEK XL',  nameEn: 'Giant Dumpling' },
+  { level: 2, name: 'DZIONEK XL',   nameEn: 'Giant Day'      },
+  { level: 3, name: 'CYFERKA XL',   nameEn: 'Giant Number'   },
+  { level: 4, name: 'BURZA',        nameEn: 'The Storm'      },
+  { level: 5, name: 'SMOK WAWELSKI',nameEn: 'Wawel Dragon'   },
 ];
 
 export function bossFor(level: number): BossInfo {
