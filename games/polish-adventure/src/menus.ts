@@ -59,7 +59,11 @@ function screen(type: string, o: any = {}): Promise<void> {
   return new Promise(res => { UI.screen = { type, idx: 0, page: 0, scroll: 0, res, ...o }; SND.sfx('menu'); });
 }
 
+// Built once lazily; content comes from static lesson data, so one cache
+// entry lives for the life of the page (saves ~6 allocs per dex frame).
+let VOCAB_LIST: any[] | null = null;
 function vocabList(): any[] {
+  if (VOCAB_LIST) return VOCAB_LIST;
   const out: any[] = [];
   PHRASES.forEach(([en, a], i) => out.push({ id: 'zw' + i, pl: a[0], en }));
   COLORS.forEach((c, i) => out.push({ id: 'ken' + i, pl: c.pl, en: c.en }));
@@ -67,6 +71,7 @@ function vocabList(): any[] {
   DAYS_W.forEach((d, i) => out.push({ id: 'dw' + i, pl: d, en: 'on ' + DAYS_EN[i] }));
   NUMS.forEach((n, i) => out.push({ id: 'n' + i, pl: n, en: String(i) }));
   SENTENCES.forEach(([en, a], i) => out.push({ id: 'zd' + i, pl: a[0], en }));
+  VOCAB_LIST = out;
   return out;
 }
 

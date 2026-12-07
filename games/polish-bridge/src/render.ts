@@ -13,10 +13,11 @@ export const BRIDGE_W       = 56;   // width of a bridge in world pixels
 export const BRIDGE_TOP_Y   = 68;   // top edge of a bridge; deep void below so falls feel real
 export const BRIDGE_H       = 6;    // bridge thickness
 export const BRIDGE_LEG_H   = 4;    // short decorative stubs; bridges are "floating" platforms
-export const PIT_TOP_Y      = 136;  // top of fiery pit
+export const PIT_TOP_Y      = 136;  // top of fiery pit (background)
+export const FLAME_PEAK_Y   = 128;  // highest the flame tips reach (pitTop - flameCap)
 export const BASE_GAP       = 36;   // starting gap between bridges
 export const GAP_GROWTH     = 1.4;  // per bridge
-export const MAX_GAP        = 90;   // bridge drift cap before auto-fall
+export const MAX_GAP        = 90;   // ceiling for the drifting bridge's horizontal offset
 export const PLAYER_SCREEN_X = 72;  // player stays at this screen-x when standing
 
 export interface Particle { x: number; y: number; vx: number; vy: number; life: number; max: number; col: string; }
@@ -75,7 +76,7 @@ export function drawPit(ctx: Ctx, frame: number) {
   // Deep void above: bridges live at y~68, pit opens at y=PIT_TOP_Y so the
   // character has a full second of falling to see on the way down.
   const pitTop = PIT_TOP_Y;
-  const flameCap = 8; // max pixels flames rise above pitTop
+  const flameCap = pitTop - FLAME_PEAK_Y; // max pixels flames rise above pitTop
   // Pit background
   R(ctx, 0, pitTop, SW, SH - pitTop, '#1a0404');
   // Flames (palette-cycle)
@@ -325,24 +326,13 @@ function buildTaggedTemplate(answer: string, typed: string): string {
   return out;
 }
 
+/** Measure the pixel width of what the user has actually typed so far,
+ *  so the caret can be drawn immediately after it. */
 function caretOffset(answer: string, typed: string): number {
-  // Render the prefix up to caret position and measure it.
-  const prefix = buildTaggedTemplate(answer, typed).replace(/\{[a-z]\}/g, '');
-  // Prefix = characters at positions [0..max(typed.length, 0)]
   const consumed = Math.min(typed.length, answer.length);
-  // Build a plain-text prefix
   let visible = '';
-  let wordStart = true;
-  for (let i = 0; i < consumed; i++) {
-    const a = answer[i];
-    if (a === ' ') { visible += ' '; wordStart = true; continue; }
-    visible += typed[i] ?? a;
-    wordStart = false;
-  }
-  // Append extra typed chars beyond answer length
+  for (let i = 0; i < consumed; i++) visible += answer[i] === ' ' ? ' ' : (typed[i] ?? answer[i]);
   if (typed.length > answer.length) visible += typed.slice(answer.length);
-  // Suppress unused variable warning
-  void prefix;
   return measure(visible);
 }
 

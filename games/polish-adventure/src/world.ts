@@ -106,7 +106,8 @@ export function objAt(x: number, y: number) { const m = GAME.map; return m.objs.
 export function solidAt(x: number, y: number): boolean {
   const m = GAME.map; if (x < 0 || y < 0 || x >= m.w || y >= m.h) return true;
   if (SOLID_TILES.has(m.grid[y][x])) return true;
-  const o = objAt(x, y); if (o && o.t !== 'water') return true; if (o && o.t === 'water') return true;
+  if (objAt(x, y)) return true;      // every object (water included) blocks movement
+
   if (npcAt(x, y)) return true;
   return false;
 }

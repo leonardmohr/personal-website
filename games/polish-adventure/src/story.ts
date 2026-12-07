@@ -500,9 +500,9 @@ const NPC_LIST: Record<string, any[]> = {
   ],
 };
 
-// Hook map-entry callbacks. These need to run after MAPS is built (it is: world.ts top-level).
+// Hook map-entry callbacks. The world runs `map.onEnter?.()` so only maps
+// with real logic need an entry — home doesn't, so it's left undefined.
 MAPS.school.onEnter = async () => { if (!GAME.flags.starter) await anatolaIntro(); };
-MAPS.home.onEnter = async () => {};
 
 // Expose to world.ts via setters.
 setTalkTable(TALK);

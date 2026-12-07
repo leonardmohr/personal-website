@@ -378,7 +378,6 @@ export const OBJ: any = {
   lamp(x: Ctx, ox: number, oy: number) {
     R(x, ox + 7, oy - 6, 2, 22, '#404858'); R(x, ox + 4, oy - 10, 8, 5, '#404858'); R(x, ox + 5, oy - 9, 6, 3, '#f8e888'); R(x, ox + 5, oy + 14, 6, 2, '#303840');
   },
-  well(_x: Ctx, _ox: number, _oy: number) { /* placeholder */ },
 };
 
 // ---------- Buildings ----------

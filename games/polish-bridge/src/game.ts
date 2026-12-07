@@ -12,7 +12,7 @@ import type { Question, Ctx, TopicSlug } from '../../shared/src/types';
 import { InputController } from './input';
 import { SFX } from './audio';
 import {
-  SW, SH, BRIDGE_W, BRIDGE_TOP_Y, BASE_GAP, GAP_GROWTH, MAX_GAP, PLAYER_SCREEN_X,
+  SW, SH, BRIDGE_W, BRIDGE_TOP_Y, BASE_GAP, GAP_GROWTH, MAX_GAP, PLAYER_SCREEN_X, FLAME_PEAK_Y,
   bridgeLeftX,
   drawCave, drawPit, drawBridge, drawBridgePrompt, drawPlayer, drawLives, drawScore, drawTimerBar,
   drawBanner, drawParticles, drawGameOver, drawLetterTemplate,
@@ -545,10 +545,10 @@ export class Game {
       const prevY = this.playerY;
       this.playerY += 0.25 + t * 0.04;
       this.playerX += Math.sin(t * 0.25) * 0.4;
-      const FLAME_TOP = 128;
-      if (prevY < FLAME_TOP && this.playerY >= FLAME_TOP) {
+      // Impact flash + shake at the moment the body enters the flames.
+      if (prevY < FLAME_PEAK_Y && this.playerY >= FLAME_PEAK_Y) {
         this.flash = 0.8; this.shake = 8;
-        this.burst(this.playerX, FLAME_TOP, 18, ['#fff2b0', '#f8d040', '#f06030']);
+        this.burst(this.playerX, FLAME_PEAK_Y, 18, ['#fff2b0', '#f8d040', '#f06030']);
       }
     }
 
@@ -591,11 +591,11 @@ export class Game {
     const drift = this.driftPixels();
     for (let i = low; i <= high; i++) {
       const bx = bridgeLeftX(i, i === this.bridgeIndex + 1 ? drift : 0);
-      const state =
+      // 'next' is the one being targeted; bridges further ahead render the same
+      // way so the path reads as one continuous "unvisited" section.
+      const state: 'past' | 'current' | 'next' =
         i < this.bridgeIndex ? 'past' :
-        i === this.bridgeIndex ? 'current' :
-        i === this.bridgeIndex + 1 ? 'next' :
-        'next';
+        i === this.bridgeIndex ? 'current' : 'next';
       const isCheckpoint = i > 0 && i % BRIDGES_PER_LEVEL === 0;
       drawBridge(ctx, bx, this.cameraX, isCheckpoint ? 'checkpoint' : state);
     }

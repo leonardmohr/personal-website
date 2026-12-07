@@ -89,7 +89,7 @@ function buildPages(pl: string | null, en: string | null, maxLines: number): Arr
   const inner = SW - 4 - 16;
   const lines: Array<{ t: string; c: string }> = [];
   if (pl) lines.push(...wrapText(pl, inner).map(t => ({ t, c: 'n' })));
-  if (en && (GAME.opts.hints || !pl)) lines.push(...wrapText(pl ? en : en, inner).map(t => ({ t, c: pl ? 'h' : 'n' })));
+  if (en && (GAME.opts.hints || !pl)) lines.push(...wrapText(en, inner).map(t => ({ t, c: pl ? 'h' : 'n' })));
   const pages: Array<Array<{ t: string; c: string }>> = [];
   for (let i = 0; i < lines.length; i += maxLines) pages.push(lines.slice(i, i + maxLines));
   if (!pages.length) pages.push([]);
