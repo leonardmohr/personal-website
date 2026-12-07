@@ -5,7 +5,6 @@ export const SH = 160;
 export const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 
 export const CANCEL: unique symbol = Symbol('cancel') as any;
-export type CancelT = typeof CANCEL;
 
 export const GAME: any = {
   mode: 'title', frame: 0, map: null, mapId: null,

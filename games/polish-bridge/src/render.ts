@@ -12,8 +12,8 @@ export const SH = 160;
 export const BRIDGE_W       = 56;   // width of a bridge in world pixels
 export const BRIDGE_TOP_Y   = 68;   // top edge of a bridge; deep void below so falls feel real
 export const BRIDGE_H       = 6;    // bridge thickness
-export const BRIDGE_LEG_H   = 4;    // short decorative stubs; bridges are "floating" platforms
-export const PIT_TOP_Y      = 136;  // top of fiery pit (background)
+const BRIDGE_LEG_H          = 4;    // short decorative stubs; bridges are "floating" platforms
+const PIT_TOP_Y             = 136;  // top of fiery pit (background)
 export const FLAME_PEAK_Y   = 128;  // highest the flame tips reach (pitTop - flameCap)
 export const BASE_GAP       = 36;   // starting gap between bridges
 export const GAP_GROWTH     = 1.4;  // per bridge
@@ -30,13 +30,12 @@ function P(ctx: Ctx, x: number, y: number, c: string) {
   ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, 1, 1);
 }
 
-// Each bridge's left-edge world X.
+// Each bridge's left-edge world X. `drift` offsets non-zero bridges when the
+// timer is ticking (visually sliding them away from the player).
 export function bridgeLeftX(index: number, drift: number): number {
   let x = 20;
-  for (let i = 0; i < index; i++) {
-    x += BRIDGE_W + (BASE_GAP + i * GAP_GROWTH);
-  }
-  return x + (index === 0 ? 0 : 0) + (index > 0 ? drift : 0);
+  for (let i = 0; i < index; i++) x += BRIDGE_W + (BASE_GAP + i * GAP_GROWTH);
+  return index > 0 ? x + drift : x;
 }
 
 // ---------- Backgrounds ----------
@@ -360,20 +359,6 @@ export function drawGameOver(ctx: Ctx, score: number, bridge: number, frame: num
     const r = 'Press Enter to retry';
     drawText(ctx, r, ((SW - measure(r)) / 2) | 0, 112, 'w', { shadow: false });
   }
-}
-
-export function drawWinScreen(ctx: Ctx, score: number, combo: number, lives: number, frame: number) {
-  R(ctx, 0, 0, SW, SH, 'rgba(8,12,24,0.9)');
-  const title = 'GRATULACJE';
-  drawText(ctx, title, ((SW - measure(title) * 2) / 2) | 0, 24, 'y', { scale: 2 });
-  drawText(ctx, 'You crossed every bridge!', ((SW - measure('You crossed every bridge!')) / 2) | 0, 52, 'h', { shadow: false });
-  const lines = [
-    `Wynik:   ${score}`,
-    `Combo:   ×${combo}`,
-    `Życia:   ${lives}/3`,
-  ];
-  lines.forEach((l, i) => drawText(ctx, l, ((SW - measure(l)) / 2) | 0, 72 + i * LINE_H, 'w', { shadow: false }));
-  if (Math.floor(frame / 30) % 2 === 0) drawText(ctx, 'Press Enter to play again', ((SW - measure('Press Enter to play again')) / 2) | 0, 124, 'w', { shadow: false });
 }
 
 // ========== PAUSE OVERLAY ==========

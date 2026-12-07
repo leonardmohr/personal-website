@@ -66,6 +66,7 @@ export function diffMark(user: string, ans: string): string {
   return out;
 }
 
+/** "Dzień dobry" → "D____ d____" — first letter of every word, rest as _. */
 export function hintFor(ans: string): string {
-  return ans.split(' ').map(w => w[0] + '_'.repeat(Math.max(0, w.length - 1))).join(' ');
+  return ans.split(' ').map(w => w ? w[0] + '_'.repeat(w.length - 1) : '').join(' ');
 }

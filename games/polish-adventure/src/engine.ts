@@ -13,7 +13,7 @@ ctx.imageSmoothingEnabled = false;
 export const typein = document.getElementById('typein') as HTMLInputElement;
 
 // ---------- input ----------
-export const KEYMAP: Record<string, string> = {
+const KEYMAP: Record<string, string> = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   KeyZ: 'a', Enter: 'a', Space: 'a', KeyX: 'b', Escape: 'b', Backspace: 'b',

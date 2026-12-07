@@ -301,6 +301,7 @@ export class Game {
     this.lives = START_LIVES;
     this.combo = 0;
     this.boss = null;
+    this.playMusic(null);        // if we died mid-boss, kill the boss music
     this.currentQ = pickBridgeQuestion({ bridgeIndex: this.bridgeIndex, topic: this.topic });
     this.playerX = bridgeLeftX(this.bridgeIndex, 0) + BRIDGE_W / 2;
     this.playerY = BRIDGE_TOP_Y;

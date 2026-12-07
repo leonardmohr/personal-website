@@ -70,12 +70,12 @@ const CH_SIDE = [
 ];
 const CH_SIDE_W = ["....opppppo.....", "...opppopppo....", "..okkko.okkko...", "..ooooo.ooooo..."];
 
-export const FEM: any = {
+const FEM: any = {
   front: { 8: "..ohssssssssho..", 9: "..ohoossssooho..", 10: "..ohcccsscccho.." },
   back: { 8: "..ohhhhhhhhhho..", 9: "..ohhhhhhhhhho..", 10: "..ohhhhhhhhhho..", 11: "..occhhhhhhcco.." },
   side: { 8: "...osssshhhho...", 9: "....oosssohho...", 10: "....occccchho..." },
 };
-export const BASEPAL: Record<string, string> = { o: '#303040', s: '#f8c8a0', S: '#d8a078', e: '#202028', w: '#f8f8f8', k: '#504048' };
+const BASEPAL: Record<string, string> = { o: '#303040', s: '#f8c8a0', S: '#d8a078', e: '#202028', w: '#f8f8f8', k: '#504048' };
 
 export function shade(hex: string, f: number): string {
   const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -485,7 +485,7 @@ function face(b: PixBuf, lx: number, rx: number, ey: number, o: any = {}) {
   if (o.blush) { b.rect(lx - 3, ey + 3, 2, 1, '#f090a0'); b.rect(rx + 3, ey + 3, 2, 1, '#f090a0'); }
 }
 
-export const CREATURE_DRAW: Record<string, (b: PixBuf, back: boolean, f: number) => string> = {
+const CREATURE_DRAW: Record<string, (b: PixBuf, back: boolean, f: number) => string> = {
   pierozek(b, back, f) {
     b.ell(28, 40, 22, 15, '#f4dcae', { clip: (x: number, y: number) => y <= 46 });
     for (let i = 0; i <= 8; i++) { const a = Math.PI + (i / 8) * Math.PI; const cx = 28 + Math.cos(a) * 21, cy = 41 + Math.sin(a) * 14; b.ell(cx, cy, 3, 3, '#e8c48a', { flat: true }); }

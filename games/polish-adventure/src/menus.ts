@@ -2,7 +2,7 @@
 import { SND, initMusic } from './audio';
 import { R, P, creatureSprite, iconSprite, charSprite } from './graphics';
 import {
-  PHRASES, OBJ_COLORS, SENTENCES, DAYS, DAYS_EN, DAYS_W, NUMS, COLORS,
+  PHRASES, SENTENCES, DAYS, DAYS_EN, DAYS_W, NUMS, COLORS,
   SPECIES, SPECIES_ORDER,
 } from '../../shared/src/content';
 import { GAME, UI, BT, SW, SH, IS_TOUCH, pressed, held } from './state';
@@ -10,10 +10,10 @@ import {
   ctx, panel, drawBox, drawInput, drawMenu, drawToast, menu, say, toast, btnp,
   updateBox, updateMenu, pumpWaits, pumpBtnWaiters, waitA, bootEngine, wait, narr,
 } from './engine';
-import { drawText, measure, wrapText, stripTags, LINE_H } from '../../shared/src/font';
+import { drawText, measure, wrapText, stripTags } from '../../shared/src/font';
 import {
   MAPS, NPCDEF, NPCS, loadMap, drawWorld, updatePlayer, updateNPCs, tickWorld,
-  runScript, warp, rerenderMap, fadeTo, renderMap, setStartMenu, setSaveGame,
+  runScript, warp, fadeTo, renderMap, setStartMenu, setSaveGame,
 } from './world';
 import { introScene, wireStory, wildEncounter } from './story';
 import { drawBattle, battle, makeCreature, setBattleSaveGame, record } from './battle';

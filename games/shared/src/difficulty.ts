@@ -108,7 +108,7 @@ export function pickBossQuestions(level: number, topic: TopicSlug | 'random'): Q
   return picks.map(itemToQuestion);
 }
 
-/** Boss display info by level. */
+/** Returned by {@link bossFor} — stays exported so consumers can type the result. */
 export interface BossInfo {
   level: number;
   name: string;
@@ -117,7 +117,7 @@ export interface BossInfo {
   accent: string;     // secondary sprite color
 }
 
-export const BOSSES: readonly BossInfo[] = [
+const BOSSES: readonly BossInfo[] = [
   { level: 1, name: 'PIEROŻEK XL', nameEn: 'Giant Dumpling',  color: '#f0d890', accent: '#b89050' },
   { level: 2, name: 'DZIONEK XL',  nameEn: 'Giant Day',       color: '#f8d040', accent: '#d08020' },
   { level: 3, name: 'CYFERKA XL',  nameEn: 'Giant Number',    color: '#60b8f0', accent: '#3070c0' },

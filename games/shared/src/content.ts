@@ -8,8 +8,6 @@ export const DAYS_ACC = ['poniedziałek','wtorek','środę','czwartek','piątek'
 export const DAYS_W   = ['w poniedziałek','we wtorek','w środę','w czwartek','w piątek','w sobotę','w niedzielę'];
 export const DAYS_LOC = ['poniedziałku','wtorku','środzie','czwartku','piątku','sobocie','niedzieli'];
 export const DAYS_EN  = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-// tutor's mapping: pon-żółty, wt-zielony, śr-czerwony, czw-niebieski, pt-brązowy, sob-czarny, nd-biały
-export const DAY_COLOR_IDX = [0, 1, 2, 3, 4, 5, 6];
 
 export interface ColorDef { pl: string; en: string; hex: string; fem: string }
 export const COLORS: ColorDef[] = [

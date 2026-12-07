@@ -6,7 +6,7 @@ const ALT_MAP: Record<string, string> = {
   KeyA: 'ą', KeyC: 'ć', KeyE: 'ę', KeyL: 'ł', KeyN: 'ń', KeyO: 'ó', KeyS: 'ś', KeyX: 'ź', KeyZ: 'ż',
 };
 
-export interface TypingState {
+interface TypingState {
   active: boolean;
   value: string;
   focused: boolean;

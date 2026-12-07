@@ -89,7 +89,7 @@ export const MAPS: any = {
       { t: 'pillar', x: 0, y: 6, w: 4, h: 1 }, { t: 'pillar', x: 7, y: 6, w: 4, h: 1 }, { t: 'gate', x: 4, y: 6, w: 3, h: 1, color: '#8a5a30', flag: 'gate2', talk: 'gate2' },
       { t: 'poster', x: 2, y: 12, talk: 'poster' }, { t: 'weights', x: 0, y: 3 }, { t: 'weights', x: 10, y: 3 }, { t: 'machine', x: 0, y: 8 }, { t: 'machine', x: 10, y: 8 }, { t: 'weights', x: 9, y: 13 }] },
 };
-export const SOLID_TILES = new Set(['T', '~', 'F', 'W', 'w']);
+const SOLID_TILES = new Set(['T', '~', 'F', 'W', 'w']);
 
 // ---------- NPC runtime ----------
 // NPC_LIST is defined by story.ts; a late-binding getter breaks the cycle.

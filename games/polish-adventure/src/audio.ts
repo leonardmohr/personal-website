@@ -103,7 +103,7 @@ export const SND: any = {
   setMusic(this: any, on: boolean) { this.musicOn = on; if (this.musBus) this.musBus.gain.value = on ? 0.42 : 0; },
 };
 
-export const DRUMS: any = {
+const DRUMS: any = {
   k(t: number) { SND.tone(150, 0.09, { wave: 'triangle', slide: 40, vol: 0.5, at: t, bus: SND.musBus }); },
   s(t: number) { SND.noise(0.1, { freq: 1800, vol: 0.22, at: t, bus: SND.musBus, q: 0.6 }); },
   h(t: number) { SND.noise(0.03, { freq: 8000, type: 'highpass', vol: 0.09, at: t, bus: SND.musBus }); },
@@ -164,7 +164,7 @@ export const SFX: any = {
   title(this: any) { this.seq(['C5', 'G5', 'C6', 'E6', 'G6'], 0.06, { wave: 0.25, vol: 0.11 }); },
 };
 
-export const CREATURE_CRY: Record<string, { f: number; s: number; v: number }> = {
+const CREATURE_CRY: Record<string, { f: number; s: number; v: number }> = {
   pierozek: { f: 520, s: 760, v: 9 }, kropelka: { f: 900, s: 1300, v: 12 }, listek: { f: 640, s: 480, v: 7 },
   kolorek: { f: 700, s: 1400, v: 14 }, dzionek: { f: 820, s: 1100, v: 5 }, cyferka: { f: 1000, s: 700, v: 18 },
   slowko: { f: 450, s: 900, v: 20 }, bananek: { f: 380, s: 620, v: 8 }, smok: { f: 180, s: 90, v: 6 },
@@ -253,5 +253,5 @@ function buildMusic(): Record<string, any> {
   return T;
 }
 
-export let MUSIC: Record<string, any> = {};
+let MUSIC: Record<string, any> = {};
 export function initMusic(): void { MUSIC = buildMusic(); }

@@ -2,7 +2,7 @@
 // Mounts DOM elements once; caller passes the shared key-state refs so pointer
 // events feed into the same `pressed` set the keyboard handlers use.
 
-export interface TouchWiring {
+interface TouchWiring {
   // Set/record that the main game loop reads. Button names: up/down/left/right/a/b/start.
   held: Record<string, boolean>;
   pressed: Set<string>;
@@ -10,7 +10,7 @@ export interface TouchWiring {
   onFirstTouch?: () => void;
 }
 
-export interface DiacriticWiring {
+interface DiacriticWiring {
   // Called when a diacritic button is tapped. Caller is responsible for
   // inserting it into the typed input and refocusing it.
   onInsert: (ch: string) => void;
