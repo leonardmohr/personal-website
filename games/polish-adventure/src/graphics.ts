@@ -188,7 +188,7 @@ export function drawPath(x: Ctx, ox: number, oy: number, tx: number, ty: number,
   }
   if (nb) { if (!nb.u) R(x, ox, oy, 16, 1, COL.pathE); if (!nb.d) R(x, ox, oy + 15, 16, 1, COL.pathE); if (!nb.l) R(x, ox, oy, 1, 16, COL.pathE); if (!nb.r) R(x, ox + 15, oy, 1, 16, COL.pathE); }
 }
-export function drawStone(x: Ctx, ox: number, oy: number, tx: number, ty: number) {
+export function drawStone(x: Ctx, ox: number, oy: number, _tx: number, ty: number) {
   R(x, ox, oy, 16, 16, COL.stone);
   const off = (ty % 2) * 4;
   R(x, ox, oy + 7, 16, 1, COL.stoneD); R(x, ox, oy + 15, 16, 1, COL.stoneD);
@@ -206,7 +206,7 @@ export function drawTree(x: Ctx, ox: number, oy: number, tx: number, ty: number)
   c(7.5 | 0, 6, 7, COL.treeO); c(7, 6, 6, COL.treeD); c(7, 5, 5, COL.tree); c(5, 3, 2, COL.treeL); P(x, ox + 4, oy + 2, '#7ccc6c');
   P(x, ox + 10, oy + 8, COL.treeD); P(x, ox + 3, oy + 8, COL.treeD);
 }
-export function drawWater(x: Ctx, ox: number, oy: number, tx: number, ty: number, frame: number, nb: any) {
+export function drawWater(x: Ctx, ox: number, oy: number, _tx: number, _ty: number, frame: number, nb: any) {
   R(x, ox, oy, 16, 16, COL.water);
   const s = frame ? 3 : 0;
   for (const [wx, wy] of [[2, 4], [9, 11]]) { R(x, ox + ((wx + s) % 14), oy + wy, 4, 1, COL.waterL); P(x, ox + ((wx + s) % 14) + 4, oy + wy - 1, COL.waterL); }
@@ -223,7 +223,7 @@ export function drawWallTop(x: Ctx, ox: number, oy: number, theme: any) {
   R(x, ox, oy, 16, 2, d);
 }
 export function drawWallLow(x: Ctx, ox: number, oy: number, theme: any) {
-  const [b, s, d] = theme || ['#f0dcb0', '#e0c898', '#806048'];
+  const [b, s] = theme || ['#f0dcb0', '#e0c898', '#806048'];
   R(x, ox, oy, 16, 16, b); for (let i = 1; i < 16; i += 4) R(x, ox + i, oy, 1, 9, s);
   R(x, ox, oy + 9, 16, 7, '#b08058'); R(x, ox, oy + 9, 16, 1, '#d8a878'); R(x, ox, oy + 15, 16, 1, '#704830');
   for (let i = 3; i < 16; i += 5) R(x, ox + i, oy + 10, 1, 5, '#906040');
@@ -325,7 +325,7 @@ export const OBJ: any = {
   pillar(x: Ctx, ox: number, oy: number) {
     R(x, ox + 2, oy, 12, 16, '#b8c0d0'); R(x, ox + 2, oy, 12, 2, '#e0e4ec'); R(x, ox + 2, oy + 14, 12, 2, '#7880a0'); R(x, ox + 2, oy, 1, 16, '#e0e4ec'); R(x, ox + 13, oy, 1, 16, '#7880a0');
   },
-  gate(x: Ctx, ox: number, oy: number, w: number, h: number, o: any) {
+  gate(x: Ctx, ox: number, oy: number, w: number, _h: number, o: any) {
     const c = o.color || '#e04040';
     for (let i = 0; i < w; i++) {
       const gx = ox + i * 16;
@@ -487,7 +487,7 @@ function face(b: PixBuf, lx: number, rx: number, ey: number, o: any = {}) {
 
 const CREATURE_DRAW: Record<string, (b: PixBuf, back: boolean, f: number) => string> = {
   pierozek(b, back, f) {
-    b.ell(28, 40, 22, 15, '#f4dcae', { clip: (x: number, y: number) => y <= 46 });
+    b.ell(28, 40, 22, 15, '#f4dcae', { clip: (_x: number, y: number) => y <= 46 });
     for (let i = 0; i <= 8; i++) { const a = Math.PI + (i / 8) * Math.PI; const cx = 28 + Math.cos(a) * 21, cy = 41 + Math.sin(a) * 14; b.ell(cx, cy, 3, 3, '#e8c48a', { flat: true }); }
     b.ell(17, 47, 4, 2, '#c08850', { flat: true }); b.ell(39, 47, 4, 2, '#c08850', { flat: true });
     if (!back) { face(b, 21, 33, 34, { blush: true }); }
@@ -506,7 +506,7 @@ const CREATURE_DRAW: Record<string, (b: PixBuf, back: boolean, f: number) => str
   listek(b, back) {
     const ang = -0.5, ca = Math.cos(ang), sa = Math.sin(ang);
     b.fill((x, y) => { const dx = x - 28, dy = y - 30; const u = dx * ca - dy * sa, v = dx * sa + dy * ca; return (u / 21) ** 2 + (v / 13) ** 2 <= 1 && !(u > 15 && Math.abs(v) < 2 && false); },
-      (x, y) => { const dx = x - 28, dy = y - 30; const u = dx * ca - dy * sa, v = dx * sa + dy * ca; return v > 6 ? '#4c9a34' : (Math.abs(v) < 0.8 ? '#3e8a2c' : '#78c850'); });
+      (x, y) => { const dx = x - 28, dy = y - 30; const v = dx * sa + dy * ca; return v > 6 ? '#4c9a34' : (Math.abs(v) < 0.8 ? '#3e8a2c' : '#78c850'); });
     for (let i = 0; i < 6; i++) { b.rect(11 - i, 39 + i, 2, 1, '#7a5430'); }
     if (!back) face(b, 22, 32, 28, { blush: true });
     b.ell(23, 43, 3, 2, '#3a7a2a', { flat: true }); b.ell(34, 40, 3, 2, '#3a7a2a', { flat: true });
