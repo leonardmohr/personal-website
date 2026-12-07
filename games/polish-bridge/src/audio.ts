@@ -187,7 +187,6 @@ export const SFX = {
     o.start(t0); o.stop(t0 + 1.0);
   },
   tick() { tone(1200, 0.03, 'square', 0.25); },
-  type() { tone(600, 0.015, 'square', 0.2); },
   checkpoint() {
     const notes = [523, 659, 784, 1047];
     notes.forEach((f, i) => setTimeout(() => tone(f, 0.12, 'square', 0.4), i * 80));

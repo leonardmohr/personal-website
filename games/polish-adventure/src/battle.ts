@@ -22,7 +22,7 @@ function resetBT() {
     enemy: null, me: null, eX: 0, mX: 0, eY: 0, mY: 0, eHide: false, mHide: false,
     eFlash: 0, mFlash: 0, eShake: 0, mShake: 0,
     trainer: null, tX: 200, showTrainer: false, asking: null, combo: 0, fx: [],
-    eHpShown: 0, mHpShown: 0, bg: 0, wild: false, flame: 0,
+    eHpShown: 0, mHpShown: 0, bg: 0, wild: false, flame: 0, recent: [],
   });
 }
 resetBT();
@@ -31,7 +31,6 @@ function lead() { return GAME.team.find((c: any) => c.hp > 0); }
 
 function pickQuestion(deckName: string): any {
   const deck = deckFor(deckName);
-  BT.recent = BT.recent || [];
   let best: any = null, bestW = -1;
   for (let tries = 0; tries < 12; tries++) {
     const qq = deck[Math.floor(Math.random() * deck.length)];
