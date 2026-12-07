@@ -1,5 +1,7 @@
 # build output
 dist/
+public/polish-games/adventure/
+public/polish-games/bridge/
 
 # generated types
 .astro/
@@ -22,3 +24,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# claude-code session state (per-user)
+.claude/

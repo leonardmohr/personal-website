@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mostki: Polish Bridge Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="hd band">
+  <div class="wrap">
+    <a class="brand" href="/polish-games/">
+      <span>MOST<b>KI</b></span>
+    </a>
+  </div>
+</header>
+<div class="scallop"></div>
+<main class="band">
+  <div class="wrap">
+    <a class="back" href="/polish-games/">← wszystkie gry</a>
+    <div class="gametop">
+      <div>
+        <p class="title">Mostki</p>
+        <p class="sub">Przetłumacz, żeby skoczyć na następny most.</p>
+      </div>
+    </div>
+    <div class="screen-wrap">
+      <canvas id="screen" width="240" height="160"></canvas>
+      <input id="typein" type="text"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             lang="pl" enterkeyhint="send" aria-label="Type your answer in Polish">
+      <button id="pause-btn" class="pause-overlay" type="button" aria-label="Pause (Ctrl+P)">⏸</button>
+    </div>
+    <p class="help">
+      <kbd>Enter</kbd> type answer · <kbd>Esc</kbd> cancel · <kbd>Ctrl</kbd>+<kbd>P</kbd> pause ·
+      <kbd>Alt</kbd>+<kbd>a c e l n o s z x</kbd> = ą ć ę ł ń ó ś ż ź
+    </p>
+  </div>
+</main>
+<script src="./lessons.js"></script>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

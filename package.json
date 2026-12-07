@@ -4,10 +4,11 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run build:games && astro build",
+    "build:games": "npm --prefix games/polish-adventure run build && npm --prefix games/polish-bridge run build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && cd .. && firebase deploy --only hosting"
+    "deploy": "npm run build && cd .. && firebase deploy --only hosting"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.38.1",

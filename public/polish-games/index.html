@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polish games · leonardmohr.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined subset of the shared game stylesheet. Pure HTML, no build step. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f12);--ink:light-dark(#1b1416,#f7eef0);--mute:light-dark(#655a5e,#c7b7bc);--line:light-dark(#ece1e4,#3d2830);--card:light-dark(#fff,#2a191e);--band:light-dark(#d4213d,#8c1329);--red:light-dark(#c81e38,#ff7a8c);--onred:light-dark(#fff,#1a0f12);--gold:light-dark(#f2b400,#ffcf40);--focus:light-dark(#1f4fbf,#9db8ff)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hd{background:var(--band);color:var(--onred);padding-block:12px}
+.wrap{max-width:760px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--onred);text-decoration:none;font:700 19px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;min-height:44px}
+.brand b{color:var(--gold)}
+.scallop{height:10px;background:radial-gradient(circle at 10px 0,var(--band) 9px,transparent 9.5px) 0 0/20px 10px repeat-x}
+main{padding-block:28px 56px}
+h1{font:700 clamp(32px,5.4vw,46px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 8px;text-wrap:balance}
+.lede{color:var(--mute);font-size:16px;margin:0 0 22px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--mute);font-size:15px;text-decoration:none}
+.back:hover{color:var(--red)}
+.cards{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:22px 22px 20px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;color:inherit;box-shadow:0 3px 0 var(--line);transition:border-color .15s,transform .08s}
+.card:hover{border-color:var(--red)}
+.card:active{transform:translateY(1px)}
+.card .num{font:700 42px/1 Unbounded,system-ui,sans-serif;color:var(--red)}
+.card h2{font:700 22px/1.15 Unbounded,system-ui,sans-serif;margin:0}
+.card p{color:var(--mute);margin:0;font-size:15px}
+.card .go{color:var(--red);font-weight:600;margin-top:4px}
+.note{margin-top:34px;color:var(--mute);font-size:14px;line-height:1.5}
+.note code{font:600 13px ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;padding:1px 6px}
+</style>
+</head>
+<body>
+<header class="hd band">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span>POLISH<b>GAMES</b></span>
+    </a>
+  </div>
+</header>
+<div class="scallop"></div>
+<main class="band">
+  <div class="wrap">
+    <a class="back" href="/">← leonardmohr.com</a>
+    <h1>Gry do nauki polskiego.</h1>
+    <p class="lede">Learn Polish by playing. Content comes straight from Leo's tutor lessons — add more to <code>lessons.js</code> and both games pick it up.</p>
+
+    <nav class="cards" aria-label="Polish games">
+      <a class="card" href="/polish-games/adventure/">
+        <div class="num">01</div>
+        <h2>Przygoda</h2>
+        <p>A Pokémon-style adventure in the town of Krokowo. Talk to people, battle word-creatures, collect stickers, earn the Badge of the Week.</p>
+        <div class="go">Zagraj →</div>
+      </a>
+      <a class="card" href="/polish-games/bridge/">
+        <div class="num">02</div>
+        <h2>Mostki</h2>
+        <p>Jump bridge to bridge by typing the Polish translation. Starts with greetings, ramps up to full sentences. Hint mode reveals first letters.</p>
+        <div class="go">Zagraj →</div>
+      </a>
+    </nav>
+
+    <p class="note">More games coming. Edit <code>games/shared/lessons.js</code> to add vocabulary and both games update on next build.</p>
+  </div>
+</main>
+</body>
+</html>

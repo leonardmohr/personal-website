@@ -1,0 +1,2 @@
+/* Thin wrapper over the shared game stylesheet. Any adventure-specific overrides live below. */
+@import '../../shared/src/style.css';

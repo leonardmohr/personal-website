@@ -1,0 +1,219 @@
+/* VOICE focused, uncluttered study toy — the game is the subject; chrome stays out of the way
+   IDEA a Polish-flag red strip across the top, white paper beneath, the pixel screen centered
+   PICTURE the game canvas large on the page; touch controls fade in only when fingers appear
+   COLOUR white paper, Polish red for the header, warm near-black ink, gold for small marks
+   TYPE Unbounded for titles, Lexend for text, pixel font inside the game
+   LAYOUT one column, canvas centered. On phone the same column; overlay controls float at corners */
+
+:root {
+  color-scheme: light dark;
+  --bg:     light-dark(#fff,   #1a0f12);
+  --ink:    light-dark(#1b1416,#f7eef0);
+  --mute:   light-dark(#655a5e,#c7b7bc);
+  --line:   light-dark(#ece1e4,#3d2830);
+  --panel:  light-dark(#faf5f6,#25161b);
+  --card:   light-dark(#fff,   #2a191e);
+  --band:   light-dark(#d4213d,#8c1329);
+  --red:    light-dark(#c81e38,#ff7a8c);
+  --onred:  light-dark(#fff,   #1a0f12);
+  --gold:   light-dark(#f2b400,#ffcf40);
+  --focus:  light-dark(#1f4fbf,#9db8ff);
+  --screen-bg: #000;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark]  { color-scheme: dark  }
+
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100% }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 Lexend, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button, select, input { font: inherit; color: inherit }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+
+/* ---------- Header strip ---------- */
+.band {
+  padding-left:  max(5vw, 16px, env(safe-area-inset-left,  0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.hd { background: var(--band); color: var(--onred); padding-block: 12px }
+.wrap { max-width: 760px; margin: 0 auto }
+.brand {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--onred); text-decoration: none;
+  font: 700 19px/1 Unbounded, system-ui, sans-serif; letter-spacing: -.01em;
+  min-height: 44px;
+}
+.brand b { color: var(--gold) }
+.scallop { height: 10px; background: radial-gradient(circle at 10px 0, var(--band) 9px, transparent 9.5px) 0 0 / 20px 10px repeat-x }
+
+/* ---------- Page body ---------- */
+main { padding-block: 22px 56px }
+h1 { font: 700 clamp(28px, 4.8vw, 42px)/1.05 Unbounded, system-ui, sans-serif; letter-spacing: -.02em; margin: 6px 0 8px; text-wrap: balance }
+.lede { color: var(--mute); font-size: 16px; margin: 0 0 22px }
+.back {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; color: var(--mute); font-size: 15px; text-decoration: none;
+}
+.back:hover { color: var(--red) }
+
+/* ---------- Game screen ---------- */
+.screen-wrap {
+  position: relative;
+  /* dvh shrinks when the mobile keyboard pops up so the canvas stays visible. */
+  width: min(720px, calc(100vw - 32px), calc((100dvh - 220px) * 1.5));
+  aspect-ratio: 3/2;
+  margin: 10px auto 0;
+  background: var(--screen-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
+}
+#screen {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  touch-action: manipulation;
+}
+#typein {
+  position: absolute; display: none; z-index: 2;
+  background: transparent; border: 0; outline: 0;
+  color: transparent; caret-color: transparent;
+  font-size: 16px; padding: 0 0 0 12%;
+  cursor: text;
+}
+
+/* ---------- Pause button, overlayed on top-left of the canvas ---------- */
+.pause-overlay {
+  position: absolute; z-index: 3;
+  top:  4px; left: 4px;
+  width: 26px; height: 26px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(10, 8, 20, 0.55);
+  color: var(--onred);
+  font: 700 14px/1 Lexend, system-ui, sans-serif;
+  cursor: pointer; touch-action: manipulation;
+  display: grid; place-items: center;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.pause-overlay:hover { background: rgba(20, 16, 36, 0.75); border-color: rgba(255, 255, 255, 0.4) }
+.pause-overlay:active { transform: translateY(1px) }
+.pause-overlay[aria-pressed="true"] { background: var(--red); border-color: var(--red) }
+
+/* ---------- Floating touch overlay ---------- */
+/* Hidden on pointer devices (desktop with mouse). Appears on coarse-pointer only. */
+.touch {
+  position: fixed; z-index: 20; pointer-events: none;
+  opacity: 0; transition: opacity .18s;
+}
+@media (pointer: coarse) {
+  .touch { opacity: 1 }
+  .touch button { pointer-events: auto }
+}
+
+.touch.dpad { left: max(12px, env(safe-area-inset-left, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: 132px; height: 132px }
+.touch.dpad button {
+  position: absolute; width: 44px; height: 44px; border: 0; border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 65%, transparent); color: var(--onred);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35);
+  cursor: pointer; touch-action: none;
+}
+.touch.dpad [data-btn=up]    { left: 44px; top:    0 }
+.touch.dpad [data-btn=down]  { left: 44px; bottom: 0 }
+.touch.dpad [data-btn=left]  { left:   0;  top:   44px }
+.touch.dpad [data-btn=right] { right:  0;  top:   44px }
+.touch.dpad .mid { position: absolute; left: 44px; top: 44px; width: 44px; height: 44px; background: color-mix(in srgb, var(--ink) 65%, transparent); pointer-events: none }
+
+.touch.ab { right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(28px, env(safe-area-inset-bottom, 0px)); width: 140px; height: 120px }
+.touch.ab button {
+  position: absolute; width: 60px; height: 60px; border: 0; border-radius: 50%;
+  background: var(--red); color: var(--onred);
+  font: 700 18px/1 Unbounded, system-ui, sans-serif;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .35);
+  cursor: pointer; touch-action: none;
+}
+.touch.ab [data-btn=a] { right: 0; top: 0 }
+.touch.ab [data-btn=b] { left:  0; bottom: 0; background: color-mix(in srgb, var(--ink) 65%, transparent) }
+
+.touch.start {
+  right: max(16px, env(safe-area-inset-right, 0px));
+  top: max(76px, env(safe-area-inset-top, 0px));
+  pointer-events: none;
+}
+.touch.start button {
+  pointer-events: auto;
+  background: var(--panel); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 999px;
+  font: 600 12px/1 Lexend, system-ui, sans-serif; letter-spacing: .08em;
+  padding: 6px 12px; min-height: 32px; cursor: pointer;
+}
+
+.touch button.on { filter: brightness(1.25) }
+.touch button:active { transform: translateY(1px) }
+
+/* ---------- Diacritics strip (both games, only when typing) ---------- */
+.diacritics {
+  display: none;
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  gap: 4px; padding: 6px 8px;
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+}
+body.typing .diacritics { display: flex }
+.diacritics button {
+  width: 36px; height: 36px; border: 0; border-radius: 8px;
+  background: var(--card); color: var(--ink);
+  font: 700 18px/1 Lexend, system-ui, sans-serif;
+  cursor: pointer; touch-action: manipulation;
+}
+.diacritics button:hover  { background: var(--line) }
+.diacritics button:active { transform: translateY(1px) }
+
+/* ---------- Hub-page cards ---------- */
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 18px }
+@media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr } }
+.card {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 8px;
+  padding: 22px 22px 20px;
+  border: 1.5px solid var(--line); border-radius: 22px;
+  background: var(--card); text-decoration: none; color: inherit;
+  box-shadow: 0 3px 0 var(--line);
+  transition: border-color .15s, transform .08s;
+}
+.card:hover  { border-color: var(--red) }
+.card:active { transform: translateY(1px) }
+.card .num   { font: 700 42px/1 Unbounded, system-ui, sans-serif; color: var(--red) }
+.card h2     { font: 700 22px/1.15 Unbounded, system-ui, sans-serif; margin: 0 }
+.card p      { color: var(--mute); margin: 0; font-size: 15px }
+.card .go    { color: var(--red); font-weight: 600; margin-top: 4px }
+
+/* ---------- Game chrome (above canvas) ---------- */
+.gametop {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 10px 0 2px;
+}
+.gametop .title { font: 700 20px/1.2 Unbounded, system-ui, sans-serif; margin: 0 }
+.gametop .sub   { color: var(--mute); font-size: 14px; margin: 0 }
+.gametop .ctl {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; min-width: 44px; padding: 6px 12px;
+  border: 1.5px solid var(--line); border-radius: 999px;
+  background: var(--bg); color: var(--ink); cursor: pointer;
+  font: 600 14px/1 Lexend, system-ui, sans-serif;
+}
+.gametop .ctl[aria-pressed=true] { background: var(--red); border-color: var(--red); color: var(--onred) }
+
+/* ---------- Small helpers ---------- */
+.help { max-width: 760px; margin: 18px auto 0; color: var(--mute); font-size: 13px; text-align: center; padding: 0 16px }
+.help kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; background: var(--panel); color: var(--ink); border-radius: 5px; padding: 2px 6px; border: 1px solid var(--line) }
+@media (pointer: coarse) { .help { display: none } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
