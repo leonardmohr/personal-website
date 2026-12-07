@@ -72,6 +72,15 @@ export function pumpWaits() {
 
 const btnWaiters: Array<(v?: any) => void> = [];
 export function waitA(): Promise<void> { return new Promise(r => btnWaiters.push(r)); }
+// A on the touch pad (or anything else that lands in `pressed`) submits the
+// typed answer, same as Enter. Runs before the box/menu updates so the press
+// can't also advance a dialog box shown behind the input. Ignores an empty
+// field so a stray tap doesn't throw away a turn.
+export function pumpTyping() {
+  if (!UI.input || !UI.input.active || !anyA()) return;
+  pressed.delete('a');
+  if (typein.value.trim()) submitTyping();
+}
 export function pumpBtnWaiters() {
   if (anyA() && btnWaiters.length) { pressed.delete('a'); const r = btnWaiters.shift()!; r(); }
 }
@@ -221,6 +230,15 @@ export function bootEngine() {
     if (e.key === 'Enter') { e.preventDefault(); submitTyping(); return; }
     if (e.key === 'Escape') { e.preventDefault(); if (UI.input.cancelable) { const r = UI.input.resolve; closeTyping(); r(CANCEL); } return; }
     if (e.key === 'Tab') { e.preventDefault(); return; }
+  });
+  // The ↵ drawn at the right end of the field sits under the transparent
+  // <input>, so catch taps on that end of the input itself.
+  typein.addEventListener('pointerdown', e => {
+    if (!UI.input || !UI.input.active) return;
+    const box = typein.getBoundingClientRect(), r = inputRect();
+    if (e.clientX < box.right - box.width * (22 / r.w)) return;
+    e.preventDefault();
+    if (typein.value.trim()) submitTyping(); else focusTyping();
   });
   typein.addEventListener('input', () => { if (UI.input) { UI.input.value = typein.value; SND.sfx('key'); } });
   typein.addEventListener('blur', () => { if (UI.input) UI.input.focused = false; });

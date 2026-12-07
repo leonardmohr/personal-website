@@ -8,7 +8,7 @@ import {
 import { GAME, UI, BT, SW, SH, IS_TOUCH, pressed, held } from './state';
 import {
   ctx, panel, drawBox, drawInput, drawMenu, drawToast, menu, say, toast, btnp,
-  updateBox, updateMenu, pumpWaits, pumpBtnWaiters, waitA, bootEngine, wait, narr,
+  updateBox, updateMenu, pumpWaits, pumpTyping, pumpBtnWaiters, waitA, bootEngine, wait, narr,
 } from './engine';
 import { drawText, measure, wrapText, stripTags } from '../../shared/src/font';
 import {
@@ -353,6 +353,7 @@ function drawWipe() {
 function update() {
   GAME.frame++;
   pumpWaits();
+  pumpTyping();
   pumpBtnWaiters();
   tickWorld();
   if (UI.menu) updateMenu();
